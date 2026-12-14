@@ -10,62 +10,87 @@
 <meta name="description" content="Pitch AxeGuard · PetroShield · SENAI GranPrix 2026. XR + Zero Trust + SOC Agêntico para O&G." />
 <style>
 /* =============================================================
-   1. DESIGN TOKENS — Option D Holographic (canônico)
-   Ref: 13_style_guide_option_D_holographic.md
-   Paleta: bg deep blue-purple · indigo #6366F1 dominante ·
-           cyan #00D4FF de apoio · matrix-green só em SOC/sucesso
+   1. DESIGN TOKENS — PetroShield Visual Identity (Holographic + Gold Circuit)
+   Ref: visuals.jpg · palette canônica Hackathon 2047 · PetroShield.
+   Paleta: bg green-void · Neon Matrix Green #00FF41 dominante ·
+           Fire Petroleum Orange #FF6200 de destaque ·
+           Terminal Cyan #00FFFF de apoio · Gold Circuit de alta tecnologia
    ============================================================= */
 :root {
-  /* Background — deep blue-purple dark */
-  --bg-primary: #0A0E27;
-  --bg-secondary: #131836;
-  --bg-tertiary: #1F2447;
-  --bg-glass: rgba(31, 36, 71, 0.6);
-  --bg-glass-strong: rgba(19, 24, 54, 0.85);
-  --bg-overlay: rgba(10, 14, 39, 0.85);
-  --bg-atmosphere: radial-gradient(ellipse at top, #131836 0%, #0A0E27 70%);
-  --bg-spotlight: radial-gradient(circle at 50% 35%, #1F2447 0%, #0A0E27 65%);
+  /* Background — Deep Void Green ("sempre em suma verde") */
+  --bg-primary: #050B05;
+  --bg-secondary: #0A150A;
+  --bg-tertiary: #11240F;
+  --bg-glass: rgba(10, 30, 12, 0.62);
+  --bg-glass-strong: rgba(8, 22, 9, 0.88);
+  --bg-overlay: rgba(5, 11, 5, 0.85);
+  --bg-atmosphere:
+    radial-gradient(ellipse at 30% 0%, rgba(0, 255, 65, 0.10) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 100%, rgba(255, 98, 0, 0.06) 0%, transparent 60%),
+    linear-gradient(180deg, #0A150A 0%, #050B05 70%);
+  --bg-spotlight:
+    radial-gradient(circle at 50% 38%, rgba(0, 255, 65, 0.13) 0%, transparent 65%),
+    radial-gradient(circle at 80% 18%, rgba(212, 160, 23, 0.10) 0%, transparent 55%),
+    linear-gradient(180deg, #0A150A 0%, #050B05 70%);
 
-  /* Brand — iridescente: indigo dominante, cyan de apoio */
-  --brand: #6366F1;
-  --brand-cyan: #00D4FF;
+  /* Brand — Matrix Green dominante (PetroShield) + Orange Petroleum + Cyan + Gold */
+  --brand: #00FF41;
+  --brand-orange: #FF6200;
+  --brand-cyan: #00FFFF;
   --brand-matrix: #00FF41;
-  --brand-text: #8B8CF9;
-  --brand-iridescent: linear-gradient(135deg, #6366F1, #00D4FF);
-  --brand-dim: rgba(99, 102, 241, 0.45);
-  --brand-faint: rgba(99, 102, 241, 0.08);
-  --brand-faint-2: rgba(99, 102, 241, 0.14);
-  --brand-cyan-faint: rgba(0, 212, 255, 0.08);
-  --brand-glow: 0 0 24px rgba(99, 102, 241, 0.4);
-  --brand-glow-strong: 0 0 48px rgba(99, 102, 241, 0.6);
-  --brand-glow-soft: 0 0 16px rgba(99, 102, 241, 0.25);
-  --brand-iridescent-glow: rgba(99, 102, 241, 0.5);
-  --brand-cyan-glow: rgba(0, 212, 255, 0.5);
-  --brand-matrix-glow: rgba(0, 255, 65, 0.45);
-  --glow-cyan: 0 0 24px rgba(0, 212, 255, 0.5);
-  --glow-cyan-strong: 0 0 48px rgba(0, 212, 255, 0.75);
-  --glow-matrix: 0 0 20px rgba(0, 255, 65, 0.45);
+  --brand-gold: #D4A017;
+  --brand-gold-bright: #FFC83D;
+  --brand-amber: #FF9500;
+  --brand-text: #9EFFB7;
+  --brand-iridescent: linear-gradient(135deg, #00FF41 0%, #D4A017 60%, #FF6200 100%);
+  --brand-dim: rgba(0, 255, 65, 0.5);
+  --brand-faint: rgba(0, 255, 65, 0.10);
+  --brand-faint-2: rgba(0, 255, 65, 0.18);
+  --brand-orange-faint: rgba(255, 98, 0, 0.10);
+  --brand-cyan-faint: rgba(0, 255, 255, 0.10);
+  --brand-gold-faint: rgba(212, 160, 23, 0.18);
+  --brand-gold-faint-2: rgba(255, 200, 61, 0.12);
+  --brand-glow: 0 0 24px rgba(0, 255, 65, 0.55);
+  --brand-glow-strong: 0 0 48px rgba(0, 255, 65, 0.75);
+  --brand-glow-soft: 0 0 16px rgba(0, 255, 65, 0.30);
+  --brand-glow-orange: 0 0 24px rgba(255, 98, 0, 0.55);
+  --brand-glow-orange-strong: 0 0 48px rgba(255, 98, 0, 0.7);
+  --brand-glow-gold: 0 0 20px rgba(212, 160, 23, 0.55);
+  --brand-glow-gold-strong: 0 0 38px rgba(255, 200, 61, 0.7);
+  --brand-iridescent-glow: rgba(0, 255, 65, 0.55);
+  --brand-cyan-glow: rgba(0, 255, 255, 0.55);
+  --brand-matrix-glow: rgba(0, 255, 65, 0.55);
+  --brand-orange-glow: rgba(255, 98, 0, 0.55);
+  --glow-cyan: 0 0 24px rgba(0, 255, 255, 0.6);
+  --glow-cyan-strong: 0 0 48px rgba(0, 255, 255, 0.85);
+  --glow-matrix: 0 0 24px rgba(0, 255, 65, 0.55);
+  --glow-gold: 0 0 18px rgba(212, 160, 23, 0.5);
 
   /* Text (off-white premium + gradações) */
-  --text-primary: #F8F9FB;
-  --text-secondary: #C7CAD9;
-  --text-tertiary: #8A8EA6;  /* ajuste AA vs #7B7F95 do guide: 4.64:1 sobre surface #1F2447 */
-  --text-disabled: #3F4262;
-  --text-inverse: #0A0E27;
-  --text-iridescent: linear-gradient(135deg, #6366F1, #00D4FF);
+  --text-primary: #F8FFF6;
+  --text-secondary: #CFDFCB;
+  --text-tertiary: #86A085;
+  --text-disabled: #2A4030;
+  --text-inverse: #050B05;
+  --text-iridescent: linear-gradient(135deg, #00FF41 0%, #FF6200 100%);
+  --highlight-white: #FFFFFF;
 
-  /* Borders */
-  --border: rgba(99, 102, 241, 0.18);
-  --border-strong: rgba(248, 249, 251, 0.18);
-  --border-brand: rgba(99, 102, 241, 0.3);
-  --border-brand-strong: rgba(99, 102, 241, 0.55);
-  --border-iridescent: linear-gradient(135deg, #6366F1, #00D4FF);
+  /* Borders — gold circuit traces + matrix-green edges */
+  --border: rgba(0, 255, 65, 0.22);
+  --border-strong: rgba(248, 255, 246, 0.22);
+  --border-brand: rgba(0, 255, 65, 0.45);
+  --border-brand-strong: rgba(0, 255, 65, 0.7);
+  --border-gold: rgba(212, 160, 23, 0.55);
+  --border-gold-strong: rgba(255, 200, 61, 0.8);
+  --border-orange: rgba(255, 98, 0, 0.45);
+  --border-cyan: rgba(0, 255, 255, 0.35);
+  --border-iridescent: linear-gradient(135deg, #00FF41 0%, #D4A017 60%, #FF6200 100%);
 
   /* Status */
   --danger: #FF4757;
-  --warning: #FFD33D;
+  --warning: #FF9500;
   --success: #00FF41;
-  --info: #00D4FF;
+  --info: #00FFFF;
   --danger-bg: rgba(255, 71, 87, 0.12);
   --success-bg: rgba(0, 255, 65, 0.12);
 
@@ -98,7 +123,7 @@
 html, body {
   height: 100vh;
   width: 100vw;
-  background: #000;
+  background: #050B05;  /* PetroShield Deep Void Green (sempre em suma verde) */
   color: var(--text-primary);
   font-family: var(--font-body);
   overflow: hidden;
@@ -148,8 +173,8 @@ button { font-family: inherit; cursor: pointer; }
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.035) 1px, transparent 1px);
   background-size: 50px 50px;
   pointer-events: none;
   animation: grid-scan 8s linear infinite;
@@ -209,8 +234,8 @@ button { font-family: inherit; cursor: pointer; }
 
 /* Subtle glow pulse — only on hero KPI (não flashing) */
 @keyframes glow-pulse-soft {
-  0%, 100% { text-shadow: 0 0 24px rgba(99, 102, 241, 0.4); }
-  50%      { text-shadow: 0 0 48px rgba(0, 212, 255, 0.55); }
+  0%, 100% { text-shadow: 0 0 24px rgba(0, 255, 65, 0.4); }
+  50%      { text-shadow: 0 0 48px rgba(0, 255, 255, 0.55); }
 }
 
 /* =============================================================
@@ -260,7 +285,7 @@ button { font-family: inherit; cursor: pointer; }
   font-family: var(--font-mono);
   font-weight: 900;
   color: var(--text-primary);
-  text-shadow: 0 0 32px rgba(99, 102, 241, 0.45), 0 0 64px rgba(0, 212, 255, 0.22);
+  text-shadow: 0 0 32px rgba(0, 255, 65, 0.45), 0 0 64px rgba(0, 255, 255, 0.22);
   letter-spacing: -0.03em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -303,7 +328,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .glass--brand {
   border-color: var(--border-brand);
-  background: linear-gradient(180deg, rgba(99, 102, 241, 0.06) 0%, rgba(19, 24, 54, 0.55) 60%);
+  background: linear-gradient(180deg, rgba(0, 255, 65, 0.06) 0%, rgba(14, 27, 14, 0.55) 60%);
   box-shadow: var(--brand-glow);
 }
 .glass--brand-soft {
@@ -334,7 +359,7 @@ button { font-family: inherit; cursor: pointer; }
   align-items: center;
   gap: 16px;
   padding: 12px 20px;
-  background: rgba(10, 14, 39, 0.7);
+  background: rgba(5, 11, 5, 0.7);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
@@ -490,14 +515,17 @@ button { font-family: inherit; cursor: pointer; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: var(--s-6);
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--text-tertiary);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   padding-top: var(--s-4);
+  padding-right: 150px;   /* afasta o .slide-counter fixo (canto inferior direito) */
   border-top: 1px solid var(--border);
 }
+.s1-footer span:last-child { text-align: right; }
 .s1-footer .mx { color: var(--brand-text); font-weight: 700; }
 
 /* ----- SLIDE 2 — HOOK caso (12s) ----- */
@@ -973,7 +1001,7 @@ button { font-family: inherit; cursor: pointer; }
   align-items: baseline;
   gap: 16px;
   padding: 12px 14px;
-  background: rgba(99, 102, 241, 0.05);
+  background: rgba(0, 255, 65, 0.05);
   border-left: 2px solid var(--brand);
   border-radius: 4px;
 }
@@ -1219,7 +1247,7 @@ button { font-family: inherit; cursor: pointer; }
 /* ZT banner — gradient apenas no background (não no texto) */
 .s8-zt {
   padding: var(--s-5) var(--s-6);
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.14) 0%, rgba(0, 212, 255, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(0, 255, 65, 0.14) 0%, rgba(0, 255, 255, 0.05) 100%);
   border: 1px solid var(--border-brand);
   border-radius: 12px;
   display: grid;
@@ -1849,8 +1877,8 @@ button { font-family: inherit; cursor: pointer; }
    ============================================================= */
 :root {
   --bg-iridescent-glow:
-    radial-gradient(circle at 30% 70%, rgba(99, 102, 241, 0.18) 0%, transparent 50%),
-    radial-gradient(circle at 70% 30%, rgba(0, 212, 255, 0.16) 0%, transparent 50%);
+    radial-gradient(circle at 30% 70%, rgba(0, 255, 65, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 70% 30%, rgba(0, 255, 255, 0.16) 0%, transparent 50%);
   --bg-danger-glow:
     radial-gradient(circle at 50% 42%, rgba(255, 71, 87, 0.15) 0%, transparent 55%),
     radial-gradient(circle at 78% 22%, rgba(255, 211, 61, 0.09) 0%, transparent 50%);
@@ -1860,8 +1888,8 @@ button { font-family: inherit; cursor: pointer; }
 /* --- Atmosfera: grade mascarada + scanlines + vignette --- */
 .slide::before {
   background-image:
-    linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at 50% 50%, black 30%, transparent 82%);
   -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 30%, transparent 82%);
@@ -1875,7 +1903,7 @@ button { font-family: inherit; cursor: pointer; }
   mix-blend-mode: screen;
   background: repeating-linear-gradient(180deg,
     transparent 0, transparent 3px,
-    rgba(0, 212, 255, 0.02) 3px, rgba(0, 212, 255, 0.02) 4px);
+    rgba(0, 255, 255, 0.02) 3px, rgba(0, 255, 255, 0.02) 4px);
 }
 .slide { box-shadow: inset 0 0 280px rgba(0, 0, 0, 0.5); }
 
@@ -1883,9 +1911,12 @@ button { font-family: inherit; cursor: pointer; }
 .slide[data-slide="4"],
 .slide[data-slide="7"],
 .slide[data-slide="8"],
-.slide[data-slide="9"],
-.slide[data-slide="10"],
-.slide[data-slide="11"] {
+.slide[data-slide="11"],
+.slide[data-slide="13"],
+.slide[data-slide="14"],
+.slide[data-slide="15"],
+.slide[data-slide="16"],
+.slide[data-slide="17"] {
   background: var(--bg-iridescent-glow), var(--bg-primary);
 }
 .slide[data-slide="5"] { background: var(--bg-danger-glow), var(--bg-primary); }
@@ -1939,7 +1970,7 @@ button { font-family: inherit; cursor: pointer; }
   font-family: var(--font-mono);
   font-weight: 700;
   letter-spacing: -0.025em;
-  text-shadow: 0 0 30px rgba(0, 212, 255, 0.18);
+  text-shadow: 0 0 30px rgba(0, 255, 255, 0.18);
 }
 .s8-title { font-size: 52px; }
 
@@ -1962,8 +1993,8 @@ button { font-family: inherit; cursor: pointer; }
 /* --- Tags --- */
 .s8-pillar-tag, .s11-phase-tag, .s11-badge {
   color: var(--brand-cyan);
-  background: rgba(0, 212, 255, 0.05);
-  border: 1px solid rgba(0, 212, 255, 0.22);
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.22);
   border-radius: 4px;
   padding: 3px 10px;
   letter-spacing: 0.1em;
@@ -1972,7 +2003,7 @@ button { font-family: inherit; cursor: pointer; }
 .s8-pillar-tag, .s11-phase-tag { padding: 3px 10px; }
 
 /* --- Reserva do topo para o chrome --- */
-.s3, .s4, .s5, .s6, .s7, .s8, .s9, .s10, .s11 { padding-top: 60px; }
+.s3, .s4, .s5, .s6, .s7, .s8, .s9, .s10, .s11, .lc { padding-top: 60px; }
 
 /* --- Cursor de terminal no slide final --- */
 .term-cursor {
@@ -1982,7 +2013,7 @@ button { font-family: inherit; cursor: pointer; }
   background: var(--brand-cyan);
   vertical-align: middle;
   margin-left: 10px;
-  box-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+  box-shadow: 0 0 12px rgba(0, 255, 255, 0.6);
   animation: term-blink 1s steps(2) infinite;
 }
 @keyframes term-blink { 50% { opacity: 0; } }
@@ -1998,7 +2029,7 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--brand-cyan);
-  text-shadow: 0 0 30px rgba(0, 212, 255, 0.45);
+  text-shadow: 0 0 30px rgba(0, 255, 255, 0.45);
 }
 .s11-vapor {
   font-family: var(--font-mono);
@@ -2009,6 +2040,787 @@ button { font-family: inherit; cursor: pointer; }
   color: var(--success);
   text-shadow: 0 0 18px rgba(0, 255, 65, 0.35);
 }
+.s8-pillar li.hl {
+  color: var(--brand-cyan);
+  font-weight: 700;
+}
+
+/* =============================================================
+   13. BR CHIP STAMP — slide 6 only (Petrobras · PetroShield)
+   High-tech gold circuit anchor. Single placement, never repeated.
+   ============================================================= */
+.br-chip-stamp {
+  position: absolute;
+  bottom: 128px;
+  right: 108px;
+  width: 236px;
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 0 28px rgba(212, 160, 23, 0.65))
+    drop-shadow(0 0 64px rgba(0, 255, 65, 0.28))
+    drop-shadow(0 8px 22px rgba(0, 0, 0, 0.55));
+  transform: rotate(-4deg);
+  animation: br-chip-float 6s ease-in-out infinite;
+}
+@keyframes br-chip-float {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50%      { transform: rotate(-4deg) translateY(-8px); }
+}
+
+/* High-tech gold corner trace (decorative circuit lines) */
+.br-chip-trace {
+  position: absolute;
+  bottom: 108px;
+  right: 372px;
+  width: 300px;
+  height: 300px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* Gold circuit accent on Petrobras column header (slide 6) */
+.s6-col--br .s6-col-h {
+  position: relative;
+}
+/* Faint gold ring on Petrobras surface card — keeps BR/petrobras call-out */
+.s6-col--br .s6-col-h::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--brand-gold-bright) 0%, var(--brand-orange) 100%);
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 0 16px rgba(255, 200, 61, 0.45);
+}
+
+/* =============================================================
+   APÊNDICE — SLIDES 12 · 13 · 14 (evidência · impacto · mercado)
+   Slides de apoio à argumentação (Q&A / banca). Não entram nos 202 s
+   do corte de 3 min narrated — o roteiro de fala cobre os slides 1-11.
+   ============================================================= */
+.s12, .s13, .s14 { display: flex; flex-direction: column; }
+.s12-head, .s13-head, .s14-head { text-align: center; margin-bottom: var(--s-5); }
+.s12-eyebrow, .s13-eyebrow, .s14-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--brand-text);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-3);
+}
+.s12-title, .s13-title, .s14-title {
+  font-family: var(--font-display);
+  font-size: 58px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+.s12-title .hi, .s13-title .hi, .s14-title .hi {
+  color: var(--brand);
+  text-shadow: var(--brand-glow-soft);
+}
+.s12-foot, .s13-foot, .s14-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-6);
+  padding-top: var(--s-3);
+  font-size: 17px;
+  color: var(--text-tertiary);
+}
+.s12-foot .accent, .s13-foot .accent, .s14-foot .accent {
+  color: var(--brand-text);
+  font-weight: 700;
+}
+.s11-appendix {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  padding-bottom: var(--s-2);
+}
+.s12-foot .src, .s13-foot .src, .s14-foot .src {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+/* ----- SLIDE 12 — Prova de cobertura ----- */
+.s12-flow {
+  display: grid;
+  grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr;
+  align-items: stretch;
+  margin-bottom: var(--s-4);
+}
+.s12-step {
+  padding: 24px 18px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.s12-step .n {
+  font-family: var(--font-display);
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--brand);
+  text-shadow: var(--brand-glow-soft);
+}
+.s12-step .l {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.s12-step .d { font-size: 15px; line-height: 1.35; color: var(--text-tertiary); }
+.s12-step--last {
+  border-color: var(--border-gold);
+  background: linear-gradient(180deg, var(--brand-gold-faint-2) 0%, var(--bg-glass) 70%);
+}
+.s12-step--last .n { color: var(--brand-gold-bright); text-shadow: var(--brand-glow-gold); }
+.s12-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--brand-text);
+}
+.s12-mach {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  margin-bottom: var(--s-4);
+}
+.s12-mach b { color: var(--brand-text); font-weight: 700; }
+.s12-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: var(--s-4);
+}
+.s12-chip {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-brand);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+}
+.s12-chip b { color: var(--brand-text); font-weight: 700; }
+
+/* ----- SLIDE 13 — Antes x Depois ----- */
+.s13-pairs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: var(--s-5);
+  flex: 1;
+  align-content: center;
+}
+.s13-pair { display: grid; grid-template-rows: auto auto auto; gap: 14px; }
+.s13-box {
+  padding: 26px 20px;
+  border-radius: 12px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.s13-box .t {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 10px;
+}
+.s13-box .v {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text-secondary);
+}
+.s13-box .d { font-size: 15px; color: var(--text-tertiary); margin-top: 10px; }
+.s13-box--after {
+  border-color: var(--border-brand-strong);
+  background: linear-gradient(180deg, var(--brand-faint-2) 0%, var(--bg-glass) 70%);
+}
+.s13-box--after .v { color: var(--brand); text-shadow: var(--brand-glow-soft); }
+.s13-arrow { text-align: center; font-size: 30px; color: var(--brand-text); line-height: 1; }
+
+/* ----- SLIDE 14 — Infográfico de mercado ----- */
+.s14-fx {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 26px;
+  flex: 1;
+  min-height: 0;
+  margin-bottom: var(--s-4);
+}
+.s14-card {
+  padding: 22px 26px;
+  border-radius: 12px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: space-between;
+}
+.s14-card-h {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brand-text);
+}
+.s14-funnel { display: flex; flex-direction: column; gap: 18px; flex: 1; justify-content: space-evenly; }
+.s14-fbar { display: grid; grid-template-columns: 62px 1fr auto; align-items: center; gap: 16px; }
+.s14-fbar .tag {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
+}
+.s14-fbar .track {
+  height: 54px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.s14-fbar .fill {
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--brand) 0%, rgba(0, 255, 65, 0.30) 100%);
+  box-shadow: var(--brand-glow-soft);
+}
+.s14-fbar .val {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--brand);
+  white-space: nowrap;
+}
+.s14-fbar--som .fill { background: linear-gradient(90deg, var(--brand-gold-bright) 0%, rgba(212, 160, 23, 0.30) 100%); box-shadow: var(--brand-glow-gold); }
+.s14-fbar--som .val { color: var(--brand-gold-bright); }
+.s14-fnote { font-size: 14px; line-height: 1.45; color: var(--text-tertiary); }
+.s14-fnote .accent { color: var(--brand-text); font-weight: 700; }
+.s14-bars { display: flex; flex-direction: column; gap: 20px; flex: 1; justify-content: space-evenly; }
+.s14-bar { display: grid; grid-template-columns: 206px 1fr auto; align-items: center; gap: 16px; }
+.s14-bar .nm { font-size: 17px; font-weight: 600; color: var(--text-secondary); line-height: 1.25; }
+.s14-bar .nm small { display: block; font-size: 13px; font-weight: 400; color: var(--text-tertiary); margin-top: 4px; }
+.s14-bar .track {
+  height: 48px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.s14-bar .fill {
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(134, 160, 133, 0.9) 0%, rgba(134, 160, 133, 0.32) 100%);
+}
+.s14-bar .vl {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-align: right;
+  white-space: nowrap;
+}
+.s14-bar--win .nm { color: var(--text-primary); font-size: 19px; }
+.s14-bar--win .fill { background: linear-gradient(90deg, var(--brand) 0%, rgba(0, 255, 65, 0.30) 100%); box-shadow: var(--brand-glow-strong); }
+.s14-bar--win .vl { color: var(--brand); font-size: 23px; }
+.s14-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: var(--s-4); }
+.s14-chip {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border-brand);
+  background: var(--brand-faint);
+}
+.s14-chip .k {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-text);
+}
+.s14-chip .v { font-size: 18px; font-weight: 600; color: var(--text-primary); margin-top: 6px; }
+
+/* Print (PDF) — slides de apêndice legíveis em fundo branco */
+@media print {
+  .s12-step, .s12-chip, .s13-box, .s14-card, .s14-chip {
+    background: #fff !important;
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
+  }
+  .s12-title, .s13-title, .s14-title, .s12-step .n, .s13-box .v, .s14-fbar .val,
+  .s14-bar--win .vl, .s12-title .hi, .s13-title .hi, .s14-title .hi {
+    color: #000 !important;
+    text-shadow: none !important;
+  }
+}
+
+/* =============================================================
+   14. SLIDE 1 — LOGO PETROSHIELD (canto direito, nunca sobre texto)
+   ============================================================= */
+.s1-logo {
+  position: absolute;
+  top: 50%;
+  right: var(--s-12);
+  transform: translateY(-50%);
+  width: 336px;
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 14px;
+  border: 1px solid var(--border-gold);
+  box-shadow:
+    0 0 40px rgba(212, 160, 23, 0.35),
+    0 0 90px rgba(0, 255, 65, 0.18),
+    0 20px 60px rgba(0, 0, 0, 0.65);
+  animation: logo-breathe 7s ease-in-out infinite;
+}
+@keyframes logo-breathe {
+  0%, 100% { filter: brightness(1) saturate(1); }
+  50%      { filter: brightness(1.14) saturate(1.18); }
+}
+.s1-logo-tag {
+  position: absolute;
+  top: 50%;
+  right: var(--s-12);
+  transform: translateY(calc(-50% + 258px));
+  z-index: 2;
+  pointer-events: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--brand-gold-bright);
+  text-shadow: 0 0 14px rgba(255, 200, 61, 0.6);
+}
+/* Estreita o grid de stats para não invadir a coluna da logo */
+.s1-stat-grid { max-width: 1150px; }
+
+/* =============================================================
+   15. SLIDE 3 — 3 COLUNAS (GANHOS | VIDEO | PERDAS)
+   Vídeo 720x1280 (9:16) no centro; cards flanqueando
+   ============================================================= */
+.s3-grid {
+  display: grid;
+  grid-template-columns: 1fr 330px 1fr;
+  gap: 26px;
+  flex: 1;
+  min-height: 0;
+  margin-bottom: var(--s-5);
+}
+.s3-video {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-brand);
+  box-shadow:
+    0 0 32px rgba(0, 255, 65, 0.28),
+    0 0 70px rgba(0, 0, 0, 0.6);
+}
+.s3-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.s3-video::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(212, 160, 23, 0.55), inset 0 0 60px rgba(0, 0, 0, 0.45);
+}
+.s3-video::after {
+  content: 'XR · SUPERFÍCIE ATACADA';
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 3;
+  padding: 14px 16px;
+  background: linear-gradient(180deg, transparent 0%, rgba(5, 11, 5, 0.94) 58%);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand-orange);
+  text-shadow: 0 0 12px rgba(255, 98, 0, 0.7);
+}
+.s3-card {
+  justify-content: center;
+  gap: var(--s-5);
+  align-self: center;   /* card compacta e centralizada; o vídeo é o herói da linha */
+  padding: var(--s-8) var(--s-6);
+}
+
+/* =============================================================
+   16. SLIDE 6 — BACKDROP TUBULAÇÃO (full-bleed + scrim verde)
+   ============================================================= */
+.s6-pipeline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  filter: saturate(1.15) contrast(1.06);
+}
+.s6::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 11, 5, 0.92) 0%, rgba(5, 11, 5, 0.60) 38%, rgba(5, 11, 5, 0.95) 100%),
+    radial-gradient(circle at 50% 45%, rgba(0, 255, 65, 0.10) 0%, transparent 66%);
+}
+.s6 > *:not(.s6-pipeline) { position: relative; z-index: 2; }
+
+/* =============================================================
+   17. NOVO SLIDE (entre 8 e 9) — SOC AGENTIC PLAYGROUND
+   Página de respiro: fundo verde + imagem a 75%
+   ============================================================= */
+.soc-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px var(--s-12) var(--s-8);
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(0, 255, 65, 0.14) 0%, transparent 62%),
+    radial-gradient(circle at 84% 14%, rgba(212, 160, 23, 0.13) 0%, transparent 55%),
+    linear-gradient(180deg, #0A150A 0%, #050B05 72%);
+}
+.soc-wrap {
+  position: relative;
+  width: 75%;
+  height: 76%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.soc-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+  background: linear-gradient(180deg, rgba(14, 27, 14, 0.92) 0%, rgba(5, 11, 5, 0.96) 100%);
+  box-shadow:
+    0 0 60px rgba(212, 160, 23, 0.30),
+    0 0 130px rgba(0, 255, 65, 0.16),
+    0 30px 90px rgba(0, 0, 0, 0.7);
+}
+.soc-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.soc-frame::before,
+.soc-frame::after {
+  content: '';
+  position: absolute;
+  width: 34px; height: 34px;
+  border: 2px solid var(--brand-gold-bright);
+  z-index: 3;
+  pointer-events: none;
+}
+.soc-frame::before { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+.soc-frame::after  { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+/* Wash verde sobre a imagem: funde o azul do diagrama na paleta PetroShield
+   sem perder legibilidade do texto técnico. */
+.soc-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(ellipse at 50% 46%,
+    rgba(0, 255, 65, 0.11) 0%,
+    rgba(0, 255, 65, 0.03) 58%,
+    rgba(5, 11, 5, 0.30) 100%);
+}
+.soc-caption {
+  position: absolute;
+  left: 50%;
+  bottom: -38px;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brand-text);
+  white-space: nowrap;
+  text-shadow: 0 0 16px rgba(0, 255, 65, 0.4);
+}
+
+/* =============================================================
+   18. LEAN CANVAS — MODELO DE VIABILIDADE ECONÔMICA
+   Introduz o bloco financeiro. Números de 19_VIABILIDADE_ECONOMICA_MODELO.md
+   ============================================================= */
+.lc {
+  display: flex;
+  flex-direction: column;
+  padding: 60px var(--s-8) var(--s-4);   /* 60px reserva o topo para o term-chrome */
+}
+.lc-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-6);
+  margin-bottom: var(--s-4);
+}
+.lc-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--brand-cyan);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: var(--s-2);
+}
+.lc-eyebrow::before { content: '$ '; color: var(--brand); }
+.lc-title {
+  font-family: var(--font-mono);
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--text-primary);
+  text-shadow: 0 0 26px rgba(0, 255, 65, 0.28);
+}
+
+/* Faixa de KPIs — a conta que ninguém faz */
+.lc-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: var(--s-4);
+}
+.lc-kpi {
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--brand-faint) 0%, var(--bg-glass) 80%);
+  border: 1px solid var(--border-brand);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lc-kpi--loss { border-color: rgba(255, 71, 87, 0.4); background: linear-gradient(180deg, rgba(255,71,87,0.12) 0%, var(--bg-glass) 80%); }
+.lc-kpi--gain { border-color: var(--border-gold); background: linear-gradient(180deg, rgba(212,160,23,0.14) 0%, var(--bg-glass) 80%); }
+.lc-kpi .v {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+  text-shadow: 0 0 18px rgba(0, 255, 65, 0.35);
+}
+.lc-kpi--loss .v { color: var(--danger); text-shadow: 0 0 18px rgba(255, 71, 87, 0.35); }
+.lc-kpi--gain .v { color: var(--brand-gold-bright); text-shadow: 0 0 18px rgba(255, 200, 61, 0.4); }
+.lc-kpi .k {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+/* Grade do canvas — 5 colunas + faixa de custo/receita */
+.lc-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: 1fr auto;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+.lc-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+/* Blocos esticam para preencher a altura da linha do grid */
+.lc-col > .lc-block { flex: 1 1 auto; }
+.lc-block {
+  position: relative;
+  padding: 14px 16px 16px;
+  border-radius: 10px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+.lc-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 12px; right: 12px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--brand) 50%, transparent 100%);
+  opacity: 0.75;
+}
+.lc-block--hl { border-color: var(--border-brand); background: linear-gradient(180deg, var(--brand-faint-2) 0%, var(--bg-glass) 75%); }
+.lc-block--hl::before { background: linear-gradient(90deg, transparent 0%, var(--brand-gold-bright) 50%, transparent 100%); }
+.lc-block--cost { border-color: rgba(255, 71, 87, 0.35); }
+.lc-block--cost::before { background: linear-gradient(90deg, transparent 0%, var(--danger) 50%, transparent 100%); }
+.lc-block--rev { border-color: var(--border-gold); }
+.lc-block--rev::before { background: linear-gradient(90deg, transparent 0%, var(--brand-gold-bright) 50%, transparent 100%); }
+
+.lc-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--brand-text);
+}
+.lc-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-top: -7px;
+}
+.lc-block--hl .lc-name { color: var(--brand-gold-bright); }
+.lc-block--cost .lc-name { color: var(--danger); }
+.lc-block--rev .lc-name { color: var(--brand-gold-bright); }
+
+.lc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lc-list li {
+  position: relative;
+  padding-left: 15px;
+  font-size: 15px;
+  line-height: 1.42;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.lc-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--brand);
+  font-weight: 700;
+}
+.lc-list li b { color: var(--text-primary); font-weight: 700; }
+.lc-list li .hl { color: var(--brand-gold-bright); font-weight: 700; }
+.lc-list li .warn { color: var(--brand-orange); font-weight: 700; }
+
+/* Bloco de valor único — o coração do canvas */
+.lc-uvp { gap: 12px; justify-content: space-between; }
+.lc-uvp .big {
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+.lc-uvp .big em {
+  font-style: normal;
+  color: var(--brand);
+  text-shadow: 0 0 16px rgba(0, 255, 65, 0.4);
+}
+.lc-uvp .net {
+  margin-top: auto;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(212, 160, 23, 0.12);
+  border: 1px solid var(--border-gold);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brand-gold-bright);
+  text-align: center;
+  text-shadow: 0 0 12px rgba(255, 200, 61, 0.4);
+}
+
+/* Faixa inferior: custo x receita */
+.lc-bottom {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.lc-bottom .lc-block { flex-direction: row; align-items: center; gap: 18px; }
+.lc-bottom .lc-block .lc-cols {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 190px;
+}
+.lc-bottom .lc-list { flex-direction: row; gap: 20px; flex: 1; }
+.lc-bottom .lc-list li { font-size: 12.5px; }
+
+/* Rodapé — impacto no operador */
+.lc-foot {
+  margin-top: var(--s-3);
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border-gold);
+  background: linear-gradient(90deg, rgba(212, 160, 23, 0.12) 0%, rgba(0, 255, 65, 0.06) 100%);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+.lc-foot .accent { color: var(--brand-gold-bright); font-weight: 800; }
+.lc-foot .ico { font-size: 22px; line-height: 1; }
 
 </style>
 </head>
@@ -2024,7 +2836,7 @@ button { font-family: inherit; cursor: pointer; }
 </div>
 
 <!-- Slide counter (bottom-right) -->
-<div class="slide-counter"><span class="now" id="now">01</span> / 11</div>
+<div class="slide-counter"><span class="now" id="now">01</span> / 18</div>
 
 <!-- Navigation dots (bottom-center) -->
 <div class="nav-bar" id="navBar">
@@ -2043,6 +2855,10 @@ button { font-family: inherit; cursor: pointer; }
         <span class="kpi-hero anim-counter" data-count="197" data-suffix="">000</span>
         <span class="kpi-unit">DIAS</span>
       </div>
+
+      <!-- LOGO PETROSHIELD — canto direito, fora da área de texto -->
+      <img class="s1-logo" src="assets/petroshield-logo.jpg" alt="PetroShield — Proteção de nível fórmula 1 para o ouro negro" />
+      <div class="s1-logo-tag">PETROSHIELD · GP 2026</div>
 
       <div class="s1-stat-grid anim anim-3">
         <div>
@@ -2072,8 +2888,8 @@ button { font-family: inherit; cursor: pointer; }
       </div>
 
       <div class="s1-footer anim anim-5">
-        <span>SLIDE 01 / 11 · <span class="mx">AxeGuard</span> — XR + Zero Trust para O&amp;G</span>
-        <span>OIL &amp; GAS · ENTERPRISE · 2026</span>
+        <span>SLIDE 01 / 18 · <span class="mx">AxeGuard</span> — XR + Zero Trust para O&amp;G</span>
+        <span>OIL &amp; GAS · ENTERPRISE · 2026 · BASE: 19 CASOS REAIS</span>
       </div>
     </div>
   </section>
@@ -2086,7 +2902,7 @@ button { font-family: inherit; cursor: pointer; }
       <div class="s2-divider anim anim-3"></div>
 
       <div class="s2-block anim anim-4">
-        <div class="s2-line"><span class="num">01</span>Um fornecedor legítimo.</div>
+        <div class="s2-line"><span class="num">01</span>SA Exploration (Everest · 90 GB).</div>
         <div class="s2-line"><span class="num">02</span>Credenciais válidas.</div>
         <div class="s2-line"><span class="num">03</span>Acesso autorizado.</div>
       </div>
@@ -2116,7 +2932,14 @@ button { font-family: inherit; cursor: pointer; }
           </ul>
         </div>
 
-        <div class="s3-card s3-card--loss anim anim-4">
+        <!-- VÍDEO — chip AXI no centro, entre os dois blocos -->
+        <div class="s3-video anim anim-4">
+          <video src="assets/axi-chip.mp4"
+                 poster="assets/axi-chip-poster.jpg"
+                 autoplay muted loop playsinline preload="auto"></video>
+        </div>
+
+        <div class="s3-card s3-card--loss anim anim-5">
           <h3>PERDAS</h3>
           <ul class="s3-list">
             <li>Cinco novos vetores de ataque</li>
@@ -2126,7 +2949,7 @@ button { font-family: inherit; cursor: pointer; }
         </div>
       </div>
 
-      <div class="s3-foot anim anim-5">
+      <div class="s3-foot anim anim-6">
         XR industrial é a maior <span class="accent">exposição da próxima década</span>.
       </div>
     </div>
@@ -2250,6 +3073,9 @@ button { font-family: inherit; cursor: pointer; }
   <!-- =============== SLIDE 6 — Vulnerabilidades (22s) =============== -->
   <section class="slide" data-slide="6">
     <div class="slide-content s6">
+      <!-- BACKDROP — tubulação de dados com escudo energético -->
+      <img class="s6-pipeline" src="assets/pipeline-shield.jpg" alt="" aria-hidden="true" />
+
       <div class="s6-head">
         <div class="s6-eyebrow anim anim-1">CONTEXTO BR · CASOS ATIVOS</div>
         <h2 class="s6-title anim anim-2">VULNERABILIDADES DA INDÚSTRIA NACIONAL</h2>
@@ -2265,11 +3091,11 @@ button { font-family: inherit; cursor: pointer; }
           <div class="s6-item"><span class="name">OceanPact</span><span class="desc">Ransomware offshore</span></div>
           <div class="s6-item"><span class="name">Oceânica</span><span class="desc">VPN vendor sem MFA</span></div>
           <div class="s6-item"><span class="name">REPETRO</span><span class="desc">Credencial compartilhada</span></div>
-          <div class="s6-item"><span class="name">Fornecedor sísmica</span><span class="desc">Exfiltração DoH</span></div>
+          <div class="s6-item"><span class="name">SA Exploration</span><span class="desc">Exfiltração DoH (90 GB)</span></div>
         </div>
 
-        <!-- Coluna Petrobras -->
-        <div class="s6-col anim anim-4">
+        <!-- Coluna Petrobras — BR gold circuit stamp -->
+        <div class="s6-col s6-col--br anim anim-4">
           <div class="s6-col-h">
             <h3>PETROBRAS · SUPERFÍCIE</h3>
             <span class="meta">62% VIA FORNECEDOR</span>
@@ -2279,6 +3105,18 @@ button { font-family: inherit; cursor: pointer; }
           <div class="s6-item"><span class="name">DLP signature</span><span class="desc">Cego a chunked DoH</span></div>
           <div class="s6-item"><span class="name">SOC reativo</span><span class="desc">MTTD 197 dias</span></div>
         </div>
+
+        <!-- BR CHIP — único lugar onde a logo aparece no deck inteiro -->
+        <img class="br-chip-stamp" src="assets/br-chip-front.png" alt="BR — Brasil · PetroShield gold circuit stamp" />
+        <svg class="br-chip-trace" viewBox="0 0 320 320" fill="none" aria-hidden="true">
+          <path d="M 320 0 L 140 0 L 110 30 L 110 80 L 80 110 L 0 110" stroke="#D4A017" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.8"/>
+          <path d="M 320 30 L 160 30" stroke="#FFC83D" stroke-width="1" opacity="0.55"/>
+          <circle cx="140" cy="0" r="3.5" fill="#D4A017"/>
+          <circle cx="110" cy="80" r="3.5" fill="#D4A017"/>
+          <circle cx="80"  cy="110" r="3.5" fill="#D4A017"/>
+          <circle cx="0"   cy="110" r="3.5" fill="#D4A017"/>
+          <text x="220" y="22" fill="#9EFFB7" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2" opacity="0.7">BR ▸ PETROSHIELD</text>
+        </svg>
       </div>
 
       <div class="s6-foot anim anim-5">
@@ -2394,7 +3232,7 @@ button { font-family: inherit; cursor: pointer; }
 
       <div class="s7-foot anim anim-8">
         <span>O gap não é técnica — <span class="accent">é composição</span>.</span>
-        <span>SEM VAPORWARE · APENAS COTS COMPOSTO</span>
+        <span>8/8 PADRÕES COM RESPOSTA · SEM VAPORWARE · COTS COMPOSTO</span>
       </div>
     </div>
   </section>
@@ -2419,6 +3257,7 @@ button { font-family: inherit; cursor: pointer; }
           <ul>
             <li>OAuth + PKCE + TPM 2.0</li>
             <li>Biometria celular</li>
+            <li class="hl">Zero digitação no ar</li>
           </ul>
           <div class="s8-pillar-foot"><strong>👤 Operador</strong> vê facilidade + segurança.</div>
         </div>
@@ -2466,8 +3305,32 @@ button { font-family: inherit; cursor: pointer; }
     </div>
   </section>
 
-  <!-- =============== SLIDE 9 — CORE: Proxy de Camada 7 + SOC (18s) =============== -->
+  <!-- =============== SLIDE 9 — NOVO · SOC Agêntico Playground (respiro visual) =============== -->
   <section class="slide" data-slide="9">
+    <div class="slide-content soc-hero">
+      <div class="soc-wrap anim anim-1">
+        <div class="soc-frame">
+          <img src="assets/soc-architecture.jpg" alt="Agentic AI SOC Playground — Arquitetura Multi-Agent LangGraph: Data Ingestion, subgrafos Monitor/Detect/Analyse, Incident Response, Hunt, memória externa e observabilidade" />
+        </div>
+        <div class="soc-caption">Agentic AI SOC Playground · Multi-Agent LangGraph</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== SLIDE 10 — Detecção e Resposta Autônoma do SOC =============== -->
+  <section class="slide" data-slide="10">
+    <div class="slide-content soc-hero">
+      <div class="soc-wrap anim anim-1">
+        <div class="soc-frame">
+          <img src="assets/soc_deteccao_resposta_autonoma.png" alt="Detecção e Resposta Autônoma do SOC — detecção contínua, correlação de sinais e resposta autônoma com contenção" />
+        </div>
+        <div class="soc-caption">Detecção e Resposta Autônoma · SOC Agêntico</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== SLIDE 11 — CORE: Proxy de Camada 7 + SOC (18s) =============== -->
+  <section class="slide" data-slide="11">
     <div class="slide-content s9">
       <div class="s9-head">
         <div class="s9-eyebrow anim anim-1">CORE · CAMADA 7 · ZERO TRUST INTELLIGENCE</div>
@@ -2498,13 +3361,172 @@ button { font-family: inherit; cursor: pointer; }
 
       <div class="s9-foot anim anim-7">
         <span>DLP e SOC <span class="accent">n&atilde;o s&atilde;o duas camadas</span> — s&atilde;o o mesmo produto: o proxy decide, o SOC l&ecirc; a decis&atilde;o, os dois aprendem juntos.</span>
-        <span>COTS REAL · NO LOCK-IN</span>
+        <a href="https://petroshield-hub.netlify.app/" target="_blank" rel="noopener" style="color:#00FF41;text-decoration:none;border:1px solid rgba(0,255,65,0.45);padding:4px 10px;border-radius:4px;font-weight:700;">▶ ABRIR DEMO AO VIVO (HUB + 3 APPS) ↗</a>
       </div>
     </div>
   </section>
 
-  <!-- =============== SLIDE 10 — Custo de Oportunidade (20s) =============== -->
-  <section class="slide" data-slide="10">
+  <!-- =============== SLIDE 12 — LEAN CANVAS · MODELO DE VIABILIDADE ECONÔMICA =============== -->
+  <section class="slide" data-slide="12">
+    <div class="slide-content lc">
+      <div class="lc-head anim anim-1">
+        <div>
+          <div class="lc-eyebrow">MODELO DE VIABILIDADE ECONÔMICA · INTRODUÇÃO</div>
+          <h2 class="lc-title">LEAN CANVAS — ONDE O DINHEIRO ENTRA E SAI</h2>
+        </div>
+      </div>
+
+      <!-- A conta que ninguém faz: perdas evitadas vs. custo -->
+      <div class="lc-kpis anim anim-2">
+        <div class="lc-kpi lc-kpi--loss">
+          <span class="v">R$ 40M</span>
+          <span class="k">Perda anual esperada sem proteção (EAL)</span>
+        </div>
+        <div class="lc-kpi lc-kpi--loss">
+          <span class="v">R$ 18,86M</span>
+          <span class="k">TCO 3 anos (setup + recorrente)</span>
+        </div>
+        <div class="lc-kpi lc-kpi--gain">
+          <span class="v">R$ 101,1M</span>
+          <span class="k">Economia líquida acumulada · 3 anos</span>
+        </div>
+        <div class="lc-kpi lc-kpi--gain">
+          <span class="v">2,3 meses</span>
+          <span class="k">Payback · 1 incidente evitado = 9,9&times;</span>
+        </div>
+      </div>
+
+      <div class="lc-grid anim anim-3">
+        <!-- COL 1 -->
+        <div class="lc-col">
+          <div class="lc-block">
+            <div class="lc-num">01</div>
+            <div class="lc-name">Problema</div>
+            <ul class="lc-list">
+              <li>XR/VR/AR em inspeção e engenharia abre <b>5 vetores</b> — óculos sem MDM, credencial digitada no ar, vendor único</li>
+              <li>Proteger esse ambiente exige <span class="warn">MDM + TPM + PKCE + DLP simultâneos</span> — nenhum isolado resolve</li>
+              <li>Operador humano gerindo manualmente: <b>0,4 incidente/ano</b> a R$ 100M cada</li>
+            </ul>
+          </div>
+          <div class="lc-block">
+            <div class="lc-num">ALT</div>
+            <div class="lc-name">Alternativas existentes</div>
+            <ul class="lc-list">
+              <li>SOC tradicional: <span class="warn">R$ 50k/mês</span>, MTTD em dias</li>
+              <li>Mitigação reativa: R$ 500k por crise</li>
+              <li>Firewall clássico: não segmenta OT de IT</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- COL 2 -->
+        <div class="lc-col">
+          <div class="lc-block">
+            <div class="lc-num">02</div>
+            <div class="lc-name">Solução</div>
+            <ul class="lc-list">
+              <li>DLP Proxy de <b>Camada 7</b> no caminho de toda saída — inclusive do headset</li>
+              <li>Zero Trust L7: SCADA bloqueado, engenharia em read-only com watermark</li>
+              <li>SOC Agêntico: <span class="hl">MTTD de 197 dias → 12 s</span>, resposta automática</li>
+            </ul>
+          </div>
+          <div class="lc-block">
+            <div class="lc-num">03</div>
+            <div class="lc-name">Métricas-chave</div>
+            <ul class="lc-list">
+              <li>EAL evitado: <b>R$ 40M/ano</b> (cenário base)</li>
+              <li>Payback: <b>2,3 meses</b> · NPV 3a: <b>R$ 80,55M</b></li>
+              <li>Custo evitado: <b>R$ 120M</b> em 3 anos</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- COL 3 — coração -->
+        <div class="lc-col">
+          <div class="lc-block lc-block--hl lc-uvp">
+            <div class="lc-num">04</div>
+            <div class="lc-name">Proposta de Valor Única</div>
+            <div class="big">Transformar <em>R$ 40M/ano</em> de perda esperada em economia recorrente — sem tirar o operador do campo.</div>
+            <ul class="lc-list">
+              <li>Mãos livres preservadas: <b>zero digitação no ar</b>, biometria no próprio celular</li>
+              <li>Automação libera o inspetor para o <span class="hl">julgamento técnico</span>, não para apagar log</li>
+            </ul>
+            <div class="net">R$ 120M evitados − R$ 18,86M investidos = <b>R$ 101,1M</b></div>
+          </div>
+        </div>
+
+        <!-- COL 4 -->
+        <div class="lc-col">
+          <div class="lc-block">
+            <div class="lc-num">05</div>
+            <div class="lc-name">Vantagem injusta</div>
+            <ul class="lc-list">
+              <li>Compõe COTS que <b>ninguém entrega junto</b>: DLP L7 + Zero Trust XR + SOC LangGraph</li>
+              <li>Threat model Petrobras pronto: regex próprio, geofencing, know-your-asset</li>
+              <li>Arquitetura validada no caso Bacia de Campos</li>
+            </ul>
+          </div>
+          <div class="lc-block">
+            <div class="lc-num">06</div>
+            <div class="lc-name">Canais</div>
+            <ul class="lc-list">
+              <li>Venda diretatop-down: <b>CISO + CFO</b> do setor O&amp;G</li>
+              <li>Piloto 90 dias, 1 refinaria, risco zero</li>
+              <li>CIMATEC/SENAI como integradora</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- COL 5 -->
+        <div class="lc-col">
+          <div class="lc-block">
+            <div class="lc-num">07</div>
+            <div class="lc-name">Segmentos de clientes</div>
+            <ul class="lc-list">
+              <li><b>Petrobras</b> e as 5 majors</li>
+              <li>Refinarias e bacias offshore</li>
+              <li>Operadores de VR/XR em inspeção, turnaround e engenharia</li>
+              <li>Fabricantes de equipamento com suporte em campo</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- FAIXA INFERIOR -->
+        <div class="lc-bottom">
+          <div class="lc-block lc-block--cost">
+            <div class="lc-cols">
+              <div class="lc-num">08</div>
+              <div class="lc-name">Estrutura de custos</div>
+            </div>
+            <ul class="lc-list">
+              <li>Setup Ano 0: <b>R$ 2,5M</b></li>
+              <li>Recorrente: <b>R$ 420k/mês</b></li>
+              <li>Zero CAPEX físico relevante — VPC, proxy e MDM</li>
+            </ul>
+          </div>
+          <div class="lc-block lc-block--rev">
+            <div class="lc-cols">
+              <div class="lc-num">09</div>
+              <div class="lc-name">Fluxos de receita</div>
+            </div>
+            <ul class="lc-list">
+              <li>Contrato anual operated + taxa de implantação</li>
+              <li>Expansão por refinaria e por classe de ativo</li>
+              <li>Serviço SOC 24/7 como linha recorrente</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="lc-foot anim anim-4">
+        <span class="ico">🛡️</span>
+        <span>No campo, o operador <span class="accent">não perde a mão livre</span> — ganha biometria em vez de senha. Na empresa, cada ano sem projeto custa <span class="accent">R$ 40M</span> de perda esperada.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== SLIDE 13 — Custo de Oportunidade (20s) =============== -->
+  <section class="slide" data-slide="13">
     <div class="slide-content s10">
       <div class="s10-head">
         <div class="s10-eyebrow anim anim-1">VIABILIDADE ECON&Ocirc;MICA · CUSTO DE OPORTUNIDADE</div>
@@ -2557,8 +3579,8 @@ button { font-family: inherit; cursor: pointer; }
     </div>
   </section>
 
-  <!-- =============== SLIDE 11 — CTA + Viability (23s) =============== -->
-  <section class="slide" data-slide="11">
+  <!-- =============== SLIDE 13 — CTA + Viability (23s) =============== -->
+  <section class="slide" data-slide="14">
     <div class="slide-content s11">
       <div class="s11-head">
         <div class="s11-eyebrow anim anim-1">CONVITE · PILOTO ENTERPRISE</div>
@@ -2575,7 +3597,7 @@ button { font-family: inherit; cursor: pointer; }
         <div class="s11-phase anim anim-5">
           <div class="s11-phase-tag">FASE 02</div>
           <h4>Setup</h4>
-          <p>4 camadas + SOC em cloud Petrobras.</p>
+          <p>MDM + OAuth2 + DLP + VNet + SOC no cloud Petrobras.</p>
         </div>
         <div class="s11-phase anim anim-6">
           <div class="s11-phase-tag">FASE 03</div>
@@ -2599,7 +3621,7 @@ button { font-family: inherit; cursor: pointer; }
             <span class="num anim-counter" data-count="47" data-suffix="">00</span>
             <span class="x">&times; ROI</span>
           </div>
-          <div class="s11-roi-label">ROI DE EXPOSI&ccedil;&Atilde;O &middot; R$ 354M &divide; R$ 7,5M</div>
+          <div class="s11-roi-label">ROI DE EXPOSI&ccedil;&Atilde;O &middot; R$ 354M &divide; R$ 7,54M (Ano 1)</div>
           <div class="s11-roi-sub">Payback <strong>2,3 meses</strong> (cen&aacute;rio base)</div>
           <div class="s11-vapor">Não é vaporware.</div>
           <div class="s11-badges">
@@ -2629,6 +3651,211 @@ button { font-family: inherit; cursor: pointer; }
       <div class="s11-tagline anim anim-10">
         De <span class="accent">197 dias</span> para <span class="accent">12 segundos</span>. De <span class="accent">US$ 5M</span> para <span class="accent">R$ 1</span>.
       </div>
+
+      <div class="s11-appendix anim anim-11">
+        Apêndice · 12 Evidência (19 casos → 8 padrões → 0 sem resposta) · 13 Antes × Depois · 14 Mercado
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== SLIDE 14 — APÊNDICE · Evidência (de onde veio a arquitetura) =============== -->
+  <section class="slide" data-slide="15">
+    <div class="slide-content s12">
+      <div class="s12-head">
+        <div class="s12-eyebrow anim anim-1">APÊNDICE · EVIDÊNCIA · DE ONDE VEIO A ARQUITETURA</div>
+        <h2 class="s12-title anim anim-2">NÃO INVENTAMOS OS ATAQUES. <span class="hi">ANALISAMOS 19 CASOS REAIS.</span></h2>
+      </div>
+
+      <div class="s12-flow">
+        <div class="s12-step anim anim-3">
+          <div class="n">19</div>
+          <div class="l">Casos reais</div>
+          <div class="d">5 globais · 7 LATAM/BR · 7 Petrobras</div>
+        </div>
+        <div class="s12-arrow anim anim-3">→</div>
+        <div class="s12-step anim anim-4">
+          <div class="n">8</div>
+          <div class="l">Padrões sistêmicos</div>
+          <div class="d">Extraídos dos casos, não da imaginação</div>
+        </div>
+        <div class="s12-arrow anim anim-4">→</div>
+        <div class="s12-step anim anim-5">
+          <div class="n">8/8</div>
+          <div class="l">Padrões com resposta</div>
+          <div class="d">Cada padrão mapeado para um mecanismo de defesa</div>
+        </div>
+        <div class="s12-arrow anim anim-5">→</div>
+        <div class="s12-step s12-step--last anim anim-6">
+          <div class="n">0</div>
+          <div class="l">Vetor sem cobertura</div>
+          <div class="d">Nenhum vetor observado em produção fica sem defesa</div>
+        </div>
+      </div>
+
+      <div class="s12-mach anim anim-6">
+        <b>4 CAMADAS AXEGUARD</b> · MDM · OAUTH2 DEVICE FLOW · DLP PROXY · VNET ENCLAVE
+        &nbsp;+&nbsp; <b>2 TRANSVERSAIS</b> · PATCH ORCHESTRATION · SBOM/SLSA
+      </div>
+
+      <div class="s12-chips anim anim-7">
+        <span class="s12-chip"><b>01</b> Fornecedor como arma → MDM + OAuth2</span>
+        <span class="s12-chip"><b>02</b> Tokens como credencial → OAuth2 + TPM</span>
+        <span class="s12-chip"><b>03</b> Gap OT/IT → DLP Proxy L7</span>
+        <span class="s12-chip"><b>04</b> Exfiltração alternativa → DLP + UEBA</span>
+        <span class="s12-chip"><b>05</b> Patch deferred → Patch Orchestration</span>
+        <span class="s12-chip"><b>06</b> Ransomware → SOC Agêntico</span>
+        <span class="s12-chip"><b>07</b> Dispositivos de borda → MDM + hardening</span>
+        <span class="s12-chip"><b>08</b> Supply chain de software → SBOM + SLSA</span>
+      </div>
+
+      <div class="s12-foot anim anim-8">
+        <span>Os <span class="accent">5 vetores</span> do slide 04 são a projeção executiva; os <span class="accent">8 padrões</span> são a taxonomia completa dos 19 casos.</span>
+        <span class="src">Fonte: Research_Attacks_Cases/00_INDEX.md · 07_Sintese_TCC.md §4.2</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== SLIDE 15 — APÊNDICE · Antes x Depois =============== -->
+  <section class="slide" data-slide="16">
+    <div class="slide-content s13">
+      <div class="s13-head">
+        <div class="s13-eyebrow anim anim-1">APÊNDICE · IMPACTO · ANTES × DEPOIS</div>
+        <h2 class="s13-title anim anim-2">A DIFERENÇA É DE <span class="hi">ORDEM DE GRANDEZA</span></h2>
+      </div>
+
+      <div class="s13-pairs">
+        <div class="s13-pair anim anim-3">
+          <div class="s13-box">
+            <div class="t">Antes · MTTD da indústria O&G</div>
+            <div class="v">197 dias</div>
+            <div class="d">para detectar um ataque</div>
+          </div>
+          <div class="s13-arrow">↓</div>
+          <div class="s13-box s13-box--after">
+            <div class="t">Depois · SOC Agêntico AxeGuard</div>
+            <div class="v">12 s</div>
+            <div class="d">detecção + resposta automática</div>
+          </div>
+        </div>
+
+        <div class="s13-pair anim anim-4">
+          <div class="s13-box">
+            <div class="t">Antes · Caso Bacia de Campos</div>
+            <div class="v">90 GB</div>
+            <div class="d">sísmica 3D exfiltrada em 72 h</div>
+          </div>
+          <div class="s13-arrow">↓</div>
+          <div class="s13-box s13-box--after">
+            <div class="t">Depois · DLP Proxy (regex + UEBA)</div>
+            <div class="v">0 GB</div>
+            <div class="d">bloqueado no canal, antes da saída</div>
+          </div>
+        </div>
+
+        <div class="s13-pair anim anim-5">
+          <div class="s13-box">
+            <div class="t">Antes · Custo do incidente</div>
+            <div class="v">US$ 15–25M</div>
+            <div class="d">dano, resposta e conformidade</div>
+          </div>
+          <div class="s13-arrow">↓</div>
+          <div class="s13-box s13-box--after">
+            <div class="t">Depois · Com o piloto de 90 dias</div>
+            <div class="v">US$ 0</div>
+            <div class="d">risco residual zero no piloto</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s13-foot anim anim-7">
+        <span>Não é 10% melhor. É <span class="accent">ordem de grandeza</span>: de 197 dias para 12 segundos, de 90 GB para zero, de US$ 25 milhões para zero.</span>
+        <span class="src">Base: caso Bacia de Campos · SA Exploration</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== SLIDE 16 — APÊNDICE · Mercado =============== -->
+  <section class="slide" data-slide="17">
+    <div class="slide-content s14">
+      <div class="s14-head">
+        <div class="s14-eyebrow anim anim-1">APÊNDICE · MERCADO · ATRATIVIDADE (CRITÉRIO D)</div>
+        <h2 class="s14-title anim anim-2">US$ 32 BI DE MERCADO. <span class="hi">NINGUÉM CONCORRENTE COBRE O NOSSO ESPAÇO.</span></h2>
+      </div>
+
+      <div class="s14-fx">
+        <div class="s14-card anim anim-3">
+          <div class="s14-card-h">Mercado endereçável · CAGR 11,3% a.a.</div>
+          <div class="s14-funnel">
+            <div class="s14-fbar">
+              <span class="tag">TAM</span>
+              <div class="track"><div class="fill" style="width: 100%;"></div></div>
+              <span class="val">US$ 32bi</span>
+            </div>
+            <div class="s14-fbar">
+              <span class="tag">SAM</span>
+              <div class="track"><div class="fill" style="width: 25%;"></div></div>
+              <span class="val">US$ 8bi</span>
+            </div>
+            <div class="s14-fbar s14-fbar--som">
+              <span class="tag">SOM</span>
+              <div class="track"><div class="fill" style="width: 11%;"></div></div>
+              <span class="val">US$ 800M</span>
+            </div>
+          </div>
+          <div class="s14-fnote">Cibersegurança industrial global (TAM) · O&amp;G + infraestrutura crítica (SAM) · 5 majors + Petrobras nos 2 primeiros anos (SOM).</div>
+          <div class="s14-fnote">Barras em escala comprimida para leitura — o SOM real é <span class="accent">2,5% do TAM</span>. Não precisamos de mercado grande: precisamos de um recorte que ninguém atende.</div>
+        </div>
+
+        <div class="s14-card anim anim-4">
+          <div class="s14-card-h">Quanto custa defender a refinaria por ano</div>
+          <div class="s14-bars">
+            <div class="s14-bar">
+              <div class="nm">Projeto custom<small>18 meses · risco de execução</small></div>
+              <div class="track"><div class="fill" style="width: 100%;"></div></div>
+              <div class="vl">~R$ 50M+</div>
+            </div>
+            <div class="s14-bar">
+              <div class="nm">Palo Alto + CrowdStrike + Splunk<small>Não cobre XR · não cobre DLP Petrobras</small></div>
+              <div class="track"><div class="fill" style="width: 60%;"></div></div>
+              <div class="vl">~R$ 30M/ano</div>
+            </div>
+            <div class="s14-bar">
+              <div class="nm">Microsoft Defender + SIEM<small>Não cobre DLP Petrobras-specific</small></div>
+              <div class="track"><div class="fill" style="width: 30%;"></div></div>
+              <div class="vl">~R$ 15M/ano</div>
+            </div>
+            <div class="s14-bar s14-bar--win">
+              <div class="nm">AXEGUARD<small>Cobre XR + DLP Petrobras-specific</small></div>
+              <div class="track"><div class="fill" style="width: 18%;"></div></div>
+              <div class="vl">R$ 5–10M/ano</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s14-strip anim anim-5">
+        <div class="s14-chip"><div class="k">Âncora</div><div class="v">Petrobras · R$ 600bi+</div></div>
+        <div class="s14-chip"><div class="k">Clientes alinhados</div><div class="v">Shell · BP · Total · Equinor</div></div>
+        <div class="s14-chip"><div class="k">Cobertura</div><div class="v">XR + DLP Petrobras-specific</div></div>
+        <div class="s14-chip"><div class="k">Time-to-market</div><div class="v">Setup em 90 dias</div></div>
+      </div>
+
+      <div class="s14-foot anim anim-6">
+        <span>3–6× mais barato que a soma de produtos enterprise que entregam <span class="accent">menos</span> cobertura.</span>
+        <span class="src">Fonte: session_traction_ask · 19_Viabilidade_Economica_Modelo</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== SLIDE 17 — ENCERRAMENTO · SOC Agêntico: Resposta Autônoma =============== -->
+  <section class="slide" data-slide="18">
+    <div class="slide-content soc-hero">
+      <div class="soc-wrap anim anim-1">
+        <div class="soc-frame">
+          <img src="assets/soc_agentico_resposta_autonoma.png" alt="SOC Agêntico — Resposta Autônoma: da detecção à contenção automática" />
+        </div>
+        <div class="soc-caption">SOC Agêntico · Resposta Autônoma</div>
+      </div>
     </div>
   </section>
 
@@ -2655,9 +3882,16 @@ button { font-family: inherit; cursor: pointer; }
     'sector/br-o-g',
     'mitigation/matrix',
     'proposal/zero-stack',
+    'soc/agentic-playground',
+    'soc/deteccao-autonoma',
     'core/l7-proxy',
+    'economics/lean-canvas',
     'economics/opportunity-cost',
-    'invite/pilot-90d'
+    'invite/pilot-90d',
+    'appendix/evidence',
+    'appendix/before-after',
+    'appendix/market',
+    'soc/agentic-resposta'
   ];
   slides.forEach((s, i) => {
     const c = document.createElement('div');
