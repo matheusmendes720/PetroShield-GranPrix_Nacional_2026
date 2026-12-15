@@ -2822,6 +2822,107 @@ button { font-family: inherit; cursor: pointer; }
 .lc-foot .accent { color: var(--brand-gold-bright); font-weight: 800; }
 .lc-foot .ico { font-size: 22px; line-height: 1; }
 
+/* =============================================================
+   LIVE IFRAME STAGE + NANO BANANA CONCEPT STRIP (TCC STUDIO)
+   ============================================================= */
+.iframe-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 14px;
+  padding-bottom: 42px;
+}
+.iframe-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  background: rgba(8, 14, 22, 0.92);
+  border: 1px solid rgba(0, 255, 65, 0.35);
+  border-radius: 10px;
+}
+.iframe-bar-left h2 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+  margin: 0;
+}
+.iframe-bar-left p {
+  font-size: 13px;
+  color: #9EFFB7;
+  margin: 2px 0 0;
+}
+.iframe-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.iframe-switch-btn, .iframe-ext-link {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid rgba(0, 242, 255, 0.45);
+  background: rgba(0, 242, 255, 0.12);
+  color: #00F2FF;
+  transition: all 0.2s;
+}
+.iframe-switch-btn.active {
+  border-color: #00FF41;
+  background: rgba(0, 255, 65, 0.18);
+  color: #00FF41;
+}
+.iframe-ext-link {
+  border-color: rgba(212, 160, 23, 0.5);
+  background: rgba(212, 160, 23, 0.12);
+  color: #FFC83D;
+}
+.iframe-frame-wrap {
+  flex: 1;
+  min-height: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 242, 255, 0.28);
+  background: #05070a;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65);
+}
+.iframe-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #05070a;
+}
+.nano-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+.nano-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(6, 10, 15, 0.85);
+  border: 1px solid rgba(212, 160, 23, 0.35);
+}
+.nano-card img {
+  width: 44px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.nano-card span {
+  font-size: 11px;
+  color: #d6e4f0;
+  line-height: 1.3;
+}
 </style>
 </head>
 <body>
@@ -2833,10 +2934,11 @@ button { font-family: inherit; cursor: pointer; }
 <div class="hint">
   <span><kbd>←</kbd><kbd>→</kbd> NAVIGATE</span>
   <span><kbd>F11</kbd> FULLSCREEN</span>
+  <a href="./canvas.html" target="_blank" style="color:#00FF41;text-decoration:none;font-weight:700;">CANVAS ↗</a>
 </div>
 
 <!-- Slide counter (bottom-right) -->
-<div class="slide-counter"><span class="now" id="now">01</span> / 18</div>
+<div class="slide-counter"><span class="now" id="now">01</span> / 22</div>
 
 <!-- Navigation dots (bottom-center) -->
 <div class="nav-bar" id="navBar">
@@ -3125,6 +3227,26 @@ button { font-family: inherit; cursor: pointer; }
     </div>
   </section>
 
+  <!-- =============== MOMENTO IFRAME 1 — HUB + SOC-SYS =============== -->
+  <section class="slide" data-slide="live-1">
+    <div class="slide-content iframe-stage">
+      <div class="iframe-bar">
+        <div class="iframe-bar-left">
+          <h2>LIVE DEMO 01 · HUB UNIFICADO &amp; SOC-SYS TELEMETRIA</h2>
+          <p>Visibilidade contínua de entropia de pacotes e ciclo operacional em 8 estágios fechando o ponto cego</p>
+        </div>
+        <div class="iframe-controls">
+          <button type="button" class="iframe-switch-btn active" onclick="switchDemo1('https://petroshield-hub.netlify.app/', this)">1. HUB CENTRAL</button>
+          <button type="button" class="iframe-switch-btn" onclick="switchDemo1('https://petroshield-hub.netlify.app/soc-sys/', this)">2. SOC-SYS TELEMETRIA</button>
+          <a class="iframe-ext-link" href="https://petroshield-hub.netlify.app/soc-sys/" target="_blank" rel="noopener">ABRIR ↗</a>
+        </div>
+      </div>
+      <div class="iframe-frame-wrap">
+        <iframe id="iframe-demo-1" class="iframe-frame" src="https://petroshield-hub.netlify.app/" title="PetroShield Unified Hub and SOC-sys" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
   <!-- =============== SLIDE 7 — Mitigação (18s) =============== -->
   <section class="slide" data-slide="7">
     <div class="slide-content s7">
@@ -3362,6 +3484,42 @@ button { font-family: inherit; cursor: pointer; }
       <div class="s9-foot anim anim-7">
         <span>DLP e SOC <span class="accent">n&atilde;o s&atilde;o duas camadas</span> — s&atilde;o o mesmo produto: o proxy decide, o SOC l&ecirc; a decis&atilde;o, os dois aprendem juntos.</span>
         <a href="https://petroshield-hub.netlify.app/" target="_blank" rel="noopener" style="color:#00FF41;text-decoration:none;border:1px solid rgba(0,255,65,0.45);padding:4px 10px;border-radius:4px;font-weight:700;">▶ ABRIR DEMO AO VIVO (HUB + 3 APPS) ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== MOMENTO IFRAME 2 — AXE-GUARD AGENTES =============== -->
+  <section class="slide" data-slide="live-2">
+    <div class="slide-content iframe-stage">
+      <div class="iframe-bar">
+        <div class="iframe-bar-left">
+          <h2>LIVE DEMO 02 · AXE-GUARD SHELL MULTIAGENTE</h2>
+          <p>6 agentes autônomos LangGraph (Supervisor, Edge_DLP, Threat_Hunter, RAG_Intel, Recovery, C-Level) em tempo real</p>
+        </div>
+        <div class="iframe-controls">
+          <a class="iframe-ext-link" href="https://petroshield-hub.netlify.app/axe-guard/" target="_blank" rel="noopener">ABRIR AXE-GUARD ↗</a>
+        </div>
+      </div>
+      <div class="iframe-frame-wrap">
+        <iframe class="iframe-frame" src="https://petroshield-hub.netlify.app/axe-guard/" title="PetroShield AXE-Guard Shell" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== MOMENTO IFRAME 3 — FINANCE-CYBERSEC 3 ABAS CTO =============== -->
+  <section class="slide" data-slide="live-3">
+    <div class="slide-content iframe-stage">
+      <div class="iframe-bar">
+        <div class="iframe-bar-left">
+          <h2>LIVE DEMO 03 · FINANCE-CYBERSEC (VISÃO CTO · ZERO MOCK)</h2>
+          <p>Aba 1: Financeira &amp; Perdas (ROI 6,4× · VPL R$ 80,55M) · Aba 2: Cadeia &amp; XR Sandbox · Aba 3: Infra IT (43,92 TB/mês · -83,2%/TB)</p>
+        </div>
+        <div class="iframe-controls">
+          <a class="iframe-ext-link" href="https://petroshield-hub.netlify.app/petroshield-finance/" target="_blank" rel="noopener">ABRIR FINANCE ↗</a>
+        </div>
+      </div>
+      <div class="iframe-frame-wrap">
+        <iframe class="iframe-frame" src="https://petroshield-hub.netlify.app/petroshield-finance/" title="PetroShield Finance-CyberSec CTO Dashboard" loading="lazy"></iframe>
       </div>
     </div>
   </section>
@@ -3859,6 +4017,39 @@ button { font-family: inherit; cursor: pointer; }
     </div>
   </section>
 
+  <!-- =============== MOMENTO IFRAME 4 — DOCS VIVOS + NANO BANANA CONCEPTS =============== -->
+  <section class="slide" data-slide="live-4">
+    <div class="slide-content iframe-stage">
+      <div class="iframe-bar">
+        <div class="iframe-bar-left">
+          <h2>DOCUMENTAÇÃO VIVA TECH &amp; NEGÓCIO + STORYBOARD VEO 3</h2>
+          <p>Portal completo com Table of Contents, Economia de Dados, Riscos, Roadmap 90d &amp; Arte Conceitual 9:16</p>
+        </div>
+        <div class="iframe-controls">
+          <a class="iframe-switch-btn active" href="./canvas.html" target="_blank" rel="noopener">CANVAS 10m/5m/3m ↗</a>
+          <a class="iframe-ext-link" href="https://petroshield-hub.netlify.app/docs/" target="_blank" rel="noopener">ABRIR /DOCS/ ↗</a>
+        </div>
+      </div>
+      <div class="iframe-frame-wrap" style="min-height: 460px;">
+        <iframe class="iframe-frame" src="https://petroshield-hub.netlify.app/docs/" title="PetroShield Live Documentation Portal" loading="lazy"></iframe>
+      </div>
+      <div class="nano-strip">
+        <div class="nano-card">
+          <img src="assets/scene_01_bacia_campos_threat.png" alt="Cena 1 Bacia de Campos" />
+          <span><strong>Cena 1 (Veo 3):</strong> Bacia de Campos 90 GB interceptados</span>
+        </div>
+        <div class="nano-card">
+          <img src="assets/scene_02_xr_dlp_hologram.png" alt="Cena 2 XR DLP" />
+          <span><strong>Cena 2 (Veo 3):</strong> Óculos XR + Escudo DLP L7</span>
+        </div>
+        <div class="nano-card">
+          <img src="assets/scene_03_agentic_soc_shield.png" alt="Cena 3 SOC Agentico" />
+          <span><strong>Cena 3 (Veo 3):</strong> 6 Agentes SOC &amp; Escudo R$ 120M</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </div>
 
 <script>
@@ -3880,18 +4071,22 @@ button { font-family: inherit; cursor: pointer; }
     'surface/5-vectors',
     'anchor/timeline',
     'sector/br-o-g',
+    'live/hub-and-soc-sys',
     'mitigation/matrix',
     'proposal/zero-stack',
     'soc/agentic-playground',
     'soc/deteccao-autonoma',
     'core/l7-proxy',
+    'live/axe-guard-agents',
+    'live/finance-cto-3-tabs',
     'economics/lean-canvas',
     'economics/opportunity-cost',
     'invite/pilot-90d',
     'appendix/evidence',
     'appendix/before-after',
     'appendix/market',
-    'soc/agentic-resposta'
+    'soc/agentic-resposta',
+    'live/docs-and-veo3'
   ];
   slides.forEach((s, i) => {
     const c = document.createElement('div');
@@ -3970,12 +4165,23 @@ button { font-family: inherit; cursor: pointer; }
     }
   });
 
-  // Click anywhere on slide → next
+  // Click anywhere on slide → next (except controls & interactive iframes)
   deck.addEventListener('click', (e) => {
     if (e.target.closest('.nav-bar') || e.target.closest('.brand-mark') ||
-        e.target.closest('.hint')    || e.target.closest('.slide-counter')) return;
+        e.target.closest('.hint')    || e.target.closest('.slide-counter') ||
+        e.target.closest('.iframe-stage') || e.target.closest('a') ||
+        e.target.closest('button')) return;
     next();
   });
+
+  window.switchDemo1 = function (url, btn) {
+    const frame = document.getElementById('iframe-demo-1');
+    if (frame) frame.src = url;
+    if (btn && btn.parentElement) {
+      btn.parentElement.querySelectorAll('.iframe-switch-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  };
 
   // Viewport scale
   function scale() {
@@ -4006,8 +4212,13 @@ button { font-family: inherit; cursor: pointer; }
     });
   }
 
-  // Initial counter
-  runCounters(slides[0]);
+  // Initial counter + #slide-N hash support
+  const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+  if (hashMatch) {
+    goTo(parseInt(hashMatch[1], 10) - 1);
+  } else {
+    runCounters(slides[0]);
+  }
 })();
 </script>
 </body>

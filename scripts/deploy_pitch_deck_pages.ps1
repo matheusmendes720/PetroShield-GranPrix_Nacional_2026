@@ -26,6 +26,9 @@ try {
 
     Get-ChildItem -Force $Wt | Where-Object { $_.Name -ne ".git" } | Remove-Item -Recurse -Force
     Copy-Item (Join-Path $Src "index.html") (Join-Path $Wt "index.html") -Force
+    if (Test-Path (Join-Path $Src "canvas.html")) {
+        Copy-Item (Join-Path $Src "canvas.html") (Join-Path $Wt "canvas.html") -Force
+    }
     if (Test-Path (Join-Path $Src "assets")) {
         Copy-Item (Join-Path $Src "assets") (Join-Path $Wt "assets") -Recurse -Force
     }
