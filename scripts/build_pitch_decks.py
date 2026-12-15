@@ -131,7 +131,7 @@ def load_timeline(key: str) -> dict:
 
 def strip_injected(html: str) -> str:
     for a, b in ((BAR_START, BAR_END), (TP_START, TP_END)):
-        html = re.sub(re.escape(a) + r".*?" + re.escape(b), "", html, flags=re.S)
+        html = re.sub(r"\n?" + re.escape(a) + r".*?" + re.escape(b), "", html, flags=re.S)
     return html
 
 
