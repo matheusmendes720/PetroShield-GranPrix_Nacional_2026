@@ -1,0 +1,42 @@
+name: "Pitch · Refinamento página-a-página (deck 3m / 5m / 10m)"
+description: "Cluster de ajustes de conteúdo, narração, visual ou Hyperframes para páginas do pitch deck."
+title: "[Deck vXm] <slide / bloco> — <resumo>"
+labels: ["cluster:pitch-decks", "grill-me"]
+body:
+  - type: dropdown
+    id: version
+    attributes:
+      label: Versão(ões) afetada(s)
+      multiple: true
+      options: ["v3m (final live)", "v5m (treino)", "v10m (master YouTube/TTS)", "master 22 slides"]
+    validations: { required: true }
+  - type: input
+    id: slides
+    attributes:
+      label: Slide(s)
+      description: Número no deck da versão (ex.: v3m #7) ou chave (live-3, s12).
+    validations: { required: true }
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema visual / narrativo (lista)
+      description: Um item por linha. Seja específico (proporção, hierarquia, legibilidade, tempo de fala).
+    validations: { required: true }
+  - type: textarea
+    id: narration
+    attributes:
+      label: Trecho da fala afetado
+      description: Cole o trecho do roteiro e o tempo (ex.: 0:54–1:34).
+  - type: textarea
+    id: desired
+    attributes:
+      label: Resultado desejado
+      description: Referência visual, analogia, movimento (Hyperframes), cor/gradiente, ordem dos elementos.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      value: |
+        - [ ] Cabe no tempo da versão
+        - [ ] Sigla traduzida na hora
+        - [ ] Número bate com data/petroshield_verified_model.json

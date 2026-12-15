@@ -2926,6 +2926,17 @@ button { font-family: inherit; cursor: pointer; }
 </style>
 </head>
 <body>
+<!-- VERSION-BAR:START --><style>
+.ver-bar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;gap:6px;
+  align-items:center;padding:5px 8px;border-radius:8px;background:rgba(6,10,15,.88);
+  border:1px solid rgba(0,242,255,.3);backdrop-filter:blur(6px);font-family:'JetBrains Mono',monospace}
+.ver-bar a{font-size:11px;font-weight:700;letter-spacing:.8px;text-decoration:none;padding:4px 9px;border-radius:5px;
+  color:#8fa6bf;border:1px solid transparent}
+.ver-bar a:hover{color:#00f2ff;border-color:rgba(0,242,255,.4)}
+.ver-bar a.cur{color:#00ff41;border-color:#00ff41;background:rgba(0,255,65,.12)}
+.ver-bar .sep{width:1px;height:14px;background:rgba(255,255,255,.18)}
+</style><div class="ver-bar" id="verBar"><a href="v3m/">3M</a><a href="v5m/">5M</a><a href="v10m/">10M</a><span class="sep"></span><a class="cur" href="index.html">FULL</a><a href="canvas.html">CANVAS</a></div><!-- VERSION-BAR:END -->
+
 
 <!-- Brand mark (top-left) -->
 <div class="brand-mark">AXEGUARD<span class="sep">/</span>PETROSHIELD<span class="sep">/</span><span class="mx">GP 2026</span></div>
