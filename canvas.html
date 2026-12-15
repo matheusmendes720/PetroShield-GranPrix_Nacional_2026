@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetroShield · Live Storyboard Canvas &amp; Veo 3 Visual Studio</title>
+  <style>
+    :root {
+      --bg: #060a0f;
+      --surface: #0d1520;
+      --border: rgba(0, 242, 255, 0.22);
+      --green: #00ff41;
+      --cyan: #00f2ff;
+      --gold: #d4a017;
+      --red: #ff3131;
+      --text: #e6f1ff;
+      --muted: #8ca3ba;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at top right, rgba(0, 255, 65, 0.08), transparent 35%),
+                  radial-gradient(circle at bottom left, rgba(0, 242, 255, 0.08), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Inter, system-ui, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(6, 10, 15, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand h1 { font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; }
+    .brand p { font-size: 11px; color: var(--muted); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--muted); padding: 8px 14px; border-radius: 6px; cursor: pointer;
+      font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: rgba(0, 255, 65, 0.14); border-color: var(--green); color: var(--green);
+      box-shadow: 0 0 14px rgba(0, 255, 65, 0.18);
+    }
+    .actions { display: flex; gap: 8px; }
+    .action-link {
+      text-decoration: none; padding: 8px 12px; border-radius: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+      border: 1px solid var(--cyan); color: var(--cyan); background: rgba(0, 242, 255, 0.08);
+    }
+    .action-link.gold { border-color: var(--gold); color: var(--gold); background: rgba(212, 160, 23, 0.08); }
+    main { max-width: 1380px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 28px; }
+    .summary-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+    }
+    .stat-card .k { font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); }
+    .stat-card .v { font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--green); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(410px, 1fr)); gap: 18px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card.has-iframe { border-color: rgba(0, 255, 65, 0.45); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge {
+      font-size: 10px; padding: 3px 8px; border-radius: 4px; font-weight: 700; letter-spacing: 0.8px;
+      background: rgba(0, 242, 255, 0.14); color: var(--cyan); border: 1px solid rgba(0,242,255,0.3);
+    }
+    .badge.iframe { background: rgba(0, 255, 65, 0.16); color: var(--green); border-color: rgba(0,255,65,0.4); }
+    .card h3 { font-size: 15px; color: #fff; }
+    .meta-row { font-size: 11px; color: var(--gold); }
+    .spoken {
+      background: rgba(0,0,0,0.45); border-left: 3px solid var(--green); padding: 12px;
+      border-radius: 6px; font-size: 13px; color: #f2f8ff;
+    }
+    .justif { font-size: 11.5px; color: var(--muted); }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .card-foot a { color: var(--cyan); font-size: 11px; text-decoration: none; font-weight: 600; }
+    .veo-section h2 { font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .veo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .veo-card {
+      background: var(--surface); border: 1px solid rgba(212, 160, 23, 0.35); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .veo-card img { width: 100%; height: 340px; object-fit: cover; display: block; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .veo-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .veo-prompt {
+      font-size: 11px; color: var(--muted); background: rgba(0,0,0,0.4); padding: 10px;
+      border-radius: 6px; max-height: 120px; overflow-y: auto;
+    }
+    .copy-btn {
+      align-self: flex-start; background: rgba(212,160,23,0.15); border: 1px solid var(--gold);
+      color: var(--gold); padding: 5px 10px; border-radius: 4px; font-size: 10px; cursor: pointer; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>PetroShield <span style="color:var(--green)">·</span> Live Storyboard Canvas</h1>
+      <p class="mono">TCC Studio · 10m Master / 5m Rehearsal / 3m Final Live + 4 Embedded Iframes + Nano Banana &amp; Veo 3</p>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-track="3m">3 Min (Final + Vídeo 2m)</button>
+      <button class="tab-btn" data-track="5m">5 Min (Treino Solo)</button>
+      <button class="tab-btn" data-track="10m">10 Min (YouTube / TTS)</button>
+    </div>
+    <div class="actions">
+      <a class="action-link" href="./index.html" target="_blank">Abrir Pitch Deck (22 Slides) ↗</a>
+      <a class="action-link gold" href="https://petroshield-hub.netlify.app/docs/" target="_blank">Live Docs /docs/ ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="summary-bar" id="summaryBar"></section>
+    <section class="grid" id="storyboardGrid"></section>
+
+    <section class="veo-section">
+      <h2>Concept Art (Nano Banana 9:16) &amp; Prompts Prontos para Veo 3</h2>
+      <div class="veo-grid">
+        <article class="veo-card">
+          <img src="assets/scene_01_bacia_campos_threat.png" alt="Scene 1 - Bacia de Campos Exfiltration Intercepted" />
+          <div class="veo-body">
+            <h3>Cena 1 (0:12–0:25) · Bacia de Campos &amp; Exfiltração DoH</h3>
+            <p class="veo-prompt mono" id="p1">Vertical 9:16 cinematic scientific visualization, ultra-detailed dark obsidian atmosphere. An offshore Brazilian deepwater oil platform in Bacia de Campos at night, surrounded by translucent holographic ocean bathymetry and glowing cyan 3D seismic reservoir layers beneath the seabed. Crimson-red encrypted data packets pulse upward through a fiber-optic tunnel toward a distant dark cloud, while a golden-emerald geometric shield grid snaps into place, intercepting and freezing the red stream mid-air. Unreal Engine 5 scientific aesthetic, #060A0F, #00F2FF, #D4A017, #FF3131, no text, 8s.</p>
+            <button class="copy-btn mono" onclick="copyPrompt('p1', this)">Copiar Prompt Veo 3</button>
+          </div>
+        </article>
+        <article class="veo-card">
+          <img src="assets/scene_02_xr_dlp_hologram.png" alt="Scene 2 - Industrial XR Smart Glasses + Layer-7 DLP Shield" />
+          <div class="veo-body">
+            <h3>Cena 2 (0:40–0:55) · Óculos XR &amp; Alfândega DLP Camada 7</h3>
+            <p class="veo-prompt mono" id="p2">Vertical 9:16 cinematic scientific illustration, futuristic industrial refinery control floor at dusk. Close-up three-quarter portrait of a Brazilian offshore engineer wearing sleek industrial AR smart glasses. Floating in front of the visor is a luminous emerald-green holographic prism (Layer-7 DLP firewall). Raw glowing gold telemetry particles enter one side and emerge as uniform cyan encrypted cubes flowing into an isolated private cloud ring. #060A0F, #00FF41, #00F2FF, #D4A017, no text, 8s.</p>
+            <button class="copy-btn mono" onclick="copyPrompt('p2', this)">Copiar Prompt Veo 3</button>
+          </div>
+        </article>
+        <article class="veo-card">
+          <img src="assets/scene_03_agentic_soc_shield.png" alt="Scene 3 - Autonomous 6-Agent SOC Core" />
+          <div class="veo-body">
+            <h3>Cena 3 (1:00–1:15) · SOC Agêntico (6 Agentes) &amp; Escudo Financeiro</h3>
+            <p class="veo-prompt mono" id="p3">Vertical 9:16 cinematic data-art visualization, deep obsidian space (#060A0F). Six glowing hexagonal neural nodes in a symmetric constellation connected by pulsing cyan and matrix-green laser filaments, orbiting a central golden sovereign shield core above miniature holographic silhouettes of offshore FPSO vessels and industrial pipelines, turning warning red nodes emerald green within seconds. #00FF41, #00F2FF, #D4A017, no text, 8s.</p>
+            <button class="copy-btn mono" onclick="copyPrompt('p3', this)">Copiar Prompt Veo 3</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TRACKS = {
+      '3m': {
+        label: '3:00 Min Final (+ 2:00 Vídeo = 5:00 Total)',
+        totalTime: '180s (3:00)',
+        words: '344 palavras (~2,4 pal/s)',
+        iframes: '4 Inserções Ao Vivo',
+        segments: [
+          { slide: 1, time: '0:00 – 0:38', title: 'Prólogo Global & Bacia de Campos', intonation: 'Grave e incisivo · pausa 0,5s em 322', justification: 'Abre com dor (197d/322d BR), cita atacantes reais (Sandworm, DarkSide, Everest/SA Exploration) e prejuízo (US$ 15-25M).', spoken: 'Cento e noventa e sete dias para descobrir uma invasão — no Brasil, trezentos e vinte e dois. Foi assim que o grupo russo Sandworm causou dez bilhões no NotPetya, o DarkSide parou a Colonial Pipeline via VPN sem segundo fator, e em novembro de 2025 o Everest invadiu a SA Exploration na Bacia de Campos, vazando noventa gigabytes sísmicos em setenta e duas horas: até vinte e cinco milhões de dólares de impacto.' },
+          { slide: 7, time: '0:38 – 0:54', title: 'LIVE DEMO 01 · Hub + SOC-sys', iframe: 'https://petroshield-hub.netlify.app/ (+ /soc-sys/)', intonation: 'Direto ao alternar Hub -> SOC-sys', justification: 'Prova visibilidade imediata do SOC antes de explicar a arquitetura.', spoken: 'Para fechar essa cegueira, nosso Hub PetroShield unifica três módulos ao vivo. Aqui no SOC-sys, nosso SOC — Centro de Operações de Segurança — monitora pacotes e anomalias de infraestrutura em tempo real.' },
+          { slide: 12, time: '0:54 – 1:34', title: 'Mecanismo 4 Camadas & LIVE DEMO 02 · AXE-Guard', iframe: 'https://petroshield-hub.netlify.app/axe-guard/', intonation: 'Didático nos 4 passos · traduzindo cada sigla na hora', justification: 'Explica MDM, QR+TPM, Proxy DLP ("alfândega") e SOC Agêntico (12s) validado nos logs ao vivo.', spoken: 'Com óculos XR em plataformas, o risco multiplica. O PetroShield fecha todas as camadas em noventa dias: MDM trava o aparelho; QR Code com chip TPM impede cópia de sessão; Proxy DLP mascara segredos como P-74 e senhas antes da IA privada; e nosso SOC Agêntico cruza a matriz MITRE para isolar redes industriais SCADA em doze segundos. Vejam ao vivo no AXE-Guard os seis agentes neutralizando ameaças.' },
+          { slide: 15, time: '1:34 – 2:24', title: 'LIVE DEMO 03 · Finance-CyberSec (3 Abas CTO)', iframe: 'https://petroshield-hub.netlify.app/petroshield-finance/', intonation: 'Executivo de CTO · destacando 6,4x, 2,3m e -83,2%/TB', justification: 'Sustenta viabilidade financeira e volume real (43,92 TB/mês) sem dados mockados.', spoken: 'E a conta fecha no Finance-CyberSec, com zero dados mockados. Na Aba Financeira, TCO em três anos de R$ 18,86M contra R$ 120M evitados: VPL de R$ 80,55M, ROI 6,4x e payback em 2,3 meses. Na Aba Negócio/XR, o proxy mascara a P-74 na hora entre 180 óculos. Na Aba Infra IT, processamos 43,92 TB/mês a R$ 9.563/TB — 83% mais barato que um SIEM legado.' },
+          { slide: 22, time: '2:24 – 3:00', title: '47×, LIVE DEMO 04 · Docs & Deixa Vídeo 2:00', iframe: 'https://petroshield-hub.netlify.app/docs/', intonation: 'Punch final + deixa cronometrada para o vídeo', justification: 'Fecha com 47×, roadmap 90d, documentação viva e entrega para o vídeo pronto.', spoken: 'Isso representa quarenta e sete vezes de retorno sobre exposição no primeiro ano, implantação em noventa dias e documentação viva completa publicada aqui no portal. De cento e noventa e sete dias para doze segundos. Agora, assistam em dois minutos à nossa operação completa em ação.' }
+        ]
+      },
+      '5m': {
+        label: '5:00 Min Treino Solo (Cadência & Dicção)',
+        totalTime: '300s (5:00)',
+        words: '603 palavras (~2,4 pal/s)',
+        iframes: '4 Inserções Ao Vivo',
+        segments: [
+          { slide: 1, time: '0:00 – 0:55', title: 'Prólogo Global & Engenharia Reversa Campos', intonation: 'Firme · enfatizar 62% via terceiros', justification: 'Conecta NotPetya, SolarWinds, Norsk Hydro e Colonial à SA Exploration, Oceânica e OceanPact.', spoken: '197 dias global, 322 no Brasil; 62% via fornecedores. Sandworm (US$ 10B+ NotPetya), APT29 (US$ 100M+ SolarWinds), Norsk Hydro (US$ 70M+), Colonial Pipeline (VPN sem MFA). Em nov/2025, Everest invadiu a SA Exploration e exfiltrou 90 GB da Bacia de Campos via DoH (US$ 15-25M).' },
+          { slide: 7, time: '0:55 – 1:20', title: 'LIVE DEMO 01 · Hub + SOC-sys', iframe: 'https://petroshield-hub.netlify.app/ (+ /soc-sys/)', intonation: 'Objetivo', justification: 'Mostra o monitoramento contínuo do SOC.', spoken: 'No Hub PetroShield abrimos o SOC-sys: nosso Centro de Operações de Segurança monitorando pacotes e anomalias em tempo real.' },
+          { slide: 12, time: '1:20 – 2:15', title: '4 Camadas COTS + LIVE DEMO 02 · AXE-Guard', iframe: 'https://petroshield-hub.netlify.app/axe-guard/', intonation: 'Didático', justification: 'Detalha MDM+SBOM, QR+TPM, Proxy DLP 14ms, Enclave e LangGraph.', spoken: 'MDM Kiosk + SBOM, OAuth2 QR com chip TPM 2.0, Proxy DLP L7 mascarando P-74 em 14ms antes do Enclave privado, e SOC Agêntico LangGraph isolando SCADA em 12 segundos — como veem ao vivo no AXE-Guard.' },
+          { slide: 15, time: '2:15 – 3:45', title: 'LIVE DEMO 03 · Finance-CyberSec (3 Abas CTO)', iframe: 'https://petroshield-hub.netlify.app/petroshield-finance/', intonation: 'Executivo', justification: 'Percorre com calma as 3 abas CTO sem mock.', spoken: 'No Finance-CyberSec: Aba 1 Financeira (TCO R$ 18,86M vs R$ 120M evitados, VPL R$ 80,55M, ROI 6,4x, payback 2,3 meses); Aba 2 Negócio/XR (sandbox DLP ao vivo na P-74 entre 180 XR); Aba 3 Infra IT (R$ 2,5M setup, R$ 420k/mês, 43,92 TB/mês a R$ 9.563/TB, -83,2% vs SIEM).' },
+          { slide: 22, time: '3:45 – 5:00', title: 'Lean Canvas, 47× & LIVE DEMO 04 · Docs Vivos', iframe: 'https://petroshield-hub.netlify.app/docs/', intonation: 'Confiante', justification: 'Apresenta 5,9 TB -> 4 MB, 47× e roadmap 90d.', spoken: '5,9 TB reduzidos a 4 MB, ROI de exposição 47x no Ano 1, roadmap de 90 dias e Documentação Viva no portal /docs/. De 197 dias para 12 segundos.' }
+        ]
+      },
+      '10m': {
+        label: '10:00 Min Master (YouTube / TTS / Hyperframes)',
+        totalTime: '600s (10:00)',
+        words: '1.641 palavras (~2,3 pal/s)',
+        iframes: '4 Inserções Ao Vivo',
+        segments: [
+          { slide: 1, time: '0:00 – 1:15', title: 'Hook 197d & Anatomia Global (Países/Grupos)', intonation: 'Pausado e analítico', justification: 'Geopolítica completa + como cada empresa teria evitado.', spoken: '197 dias global / 322 Brasil. Sandworm (Rússia/NotPetya US$ 10B+), APT29 (Rússia/SolarWinds US$ 100M+), LockerGoga (Norsk Hydro US$ 70M+), DarkSide (Colonial Pipeline 6d), Cl0p (MOVEit/Shell 2.700+ orgs).' },
+          { slide: 5, time: '1:15 – 2:45', title: 'Engenharia Reversa Bacia de Campos & Petrobras', intonation: 'Investigativo', justification: 'SA Exploration (Everest, 90 GB/72h, DoH Moldávia, PETR4 -1,2%) + Oceânica (R$ 4,2B) + OceanPact (R$ 3,2B) + MuddyWater/Storm-1175/CrystalX.', spoken: 'Nov/2025 Bacia de Campos: SA Exploration comprometida via phishing e senha VPN em .txt; 90 GB exfiltrados em 72h a 1,25 GB/h via DoH; impacto US$ 15-25M e PETR4 -1,2%.' },
+          { slide: 7, time: '2:45 – 3:45', title: 'LIVE DEMO 01 · Hub + SOC-sys', iframe: 'https://petroshield-hub.netlify.app/ (+ /soc-sys/)', intonation: 'Demonstrativo', justification: 'Entropia de pacotes e ciclo de 8 estágios.', spoken: 'Hub unificado abrindo o SOC-sys com telemetria contínua em 8 estágios.' },
+          { slide: 11, time: '3:45 – 5:25', title: 'Paradoxo XR & Arquitetura Físico-Virtual (4 Camadas)', intonation: 'Didático profundo', justification: 'Traduz COTS, MDM, SBOM, OAuth2 QR+TPM, Proxy DLP 14ms, Enclave VNet e LangGraph.', spoken: 'MDM Kiosk + SBOM → OAuth2 QR Code + TPM 2.0 → Proxy DLP FastAPI+SpaCy (14ms) → Azure OpenAI VNet Enclave No-Train → SOC Agêntico LangGraph (12s).' },
+          { slide: 12, time: '5:25 – 6:10', title: 'LIVE DEMO 02 · AXE-Guard Shell', iframe: 'https://petroshield-hub.netlify.app/axe-guard/', intonation: 'Ágil', justification: '6 agentes ao vivo + matriz MITRE ICS.', spoken: 'Supervisor, Edge_DLP, Threat_Hunter, RAG_Intel, Recovery_Engine e CLevel_Reporter operando em tempo real.' },
+          { slide: 15, time: '6:10 – 8:20', title: 'LIVE DEMO 03 · Finance-CyberSec (3 Abas CTO)', iframe: 'https://petroshield-hub.netlify.app/petroshield-finance/', intonation: 'CTO / Diretoria', justification: 'Disseca TCO R$ 18,86M, EAL R$ 120M, VPL R$ 80,55M, 43,92 TB/mês e R$ 9.563/TB.', spoken: 'Aba 1 Financeira + Aba 2 Negócio/XR (180 wearables + sandbox P-74) + Aba 3 Infra IT (R$ 2,5M setup + R$ 420k/mês, -83,2% vs SIEM de R$ 30M/ano).' },
+          { slide: 22, time: '8:20 – 10:00', title: 'Lean Canvas, Riscos, Roadmap & LIVE DEMO 04 · Docs', iframe: 'https://petroshield-hub.netlify.app/docs/', intonation: 'Inspirador & transparente', justification: 'Break-even EAL R$ 6,29M/ano, limite de hardware em fábrica, roadmap 90d e portal /docs/.', spoken: '5,9 TB -> 4,17 MB, ROI exposição 47x, fronteira de break-even R$ 6,29M/ano, roadmap 90 dias e Documentação Viva em /docs/.' }
+        ]
+      }
+    };
+
+    function renderTrack(key) {
+      const t = TRACKS[key];
+      document.getElementById('summaryBar').innerHTML = `
+        <div class="stat-card"><div class="k">Trilha Ativa</div><div class="v">${t.label}</div></div>
+        <div class="stat-card"><div class="k">Duração Alvo</div><div class="v mono">${t.totalTime}</div></div>
+        <div class="stat-card"><div class="k">Volume de Fala</div><div class="v mono">${t.words}</div></div>
+        <div class="stat-card"><div class="k">Protótipos Embutidos</div><div class="v mono" style="color:var(--cyan)">${t.iframes}</div></div>
+      `;
+      document.getElementById('storyboardGrid').innerHTML = t.segments.map((s, idx) => `
+        <article class="card ${s.iframe ? 'has-iframe' : ''}">
+          <div class="card-top">
+            <span class="badge mono">SLIDE ${String(s.slide).padStart(2, '0')} · ${s.time}</span>
+            ${s.iframe ? `<span class="badge iframe mono">IFRAME AO VIVO</span>` : `<span class="badge mono">BLOCO ${idx + 1}</span>`}
+          </div>
+          <h3>${s.title}</h3>
+          <div class="meta-row mono">Entonação: ${s.intonation}</div>
+          ${s.iframe ? `<div class="meta-row mono" style="color:var(--green)">Embed: ${s.iframe}</div>` : ''}
+          <div class="spoken">${s.spoken}</div>
+          <p class="justif"><strong>Justificativa:</strong> ${s.justification}</p>
+          <div class="card-foot">
+            <a href="./index.html#slide-${s.slide}" target="_blank">Abrir Slide ${s.slide} no Deck ↗</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTrack(btn.dataset.track);
+      });
+    });
+
+    window.copyPrompt = (id, btn) => {
+      const txt = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(txt);
+      const orig = btn.textContent;
+      btn.textContent = '✓ Copiado!';
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    };
+
+    renderTrack('3m');
+  </script>
+</body>
+</html>
