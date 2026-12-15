@@ -1,0 +1,179 @@
+{
+  "project": "PetroShield / AxeGuard TCC Studio",
+  "tracks": {
+    "10m": [
+      {
+        "slide": 1,
+        "title": "Hook 197 Dias & Contexto Global",
+        "startSec": 0,
+        "endSec": 75,
+        "intonation": "Grave, pausado, enfatizar 197 dias / 322 Brasil e paises atacantes (Russia APT29/Sandworm, DarkSide, Cl0p)",
+        "justification": "Estabelece urgencia global e mostra que 62% dos ataques em energia entram via fornecedores.",
+        "spokenText": "Cento e noventa e sete dias. Esse e o tempo medio global para descobrir uma invasao; no Brasil, trezentos e vinte e dois dias. Sessenta e dois por cento das violacoes em energia entram via fornecedores: Sandworm da Russia no NotPetya (US$ 10B+), APT29 na SolarWinds (US$ 100M+), LockerGoga na Norsk Hydro (US$ 70M+), DarkSide na Colonial Pipeline via VPN sem MFA e Cl0p no MOVEit."
+      },
+      {
+        "slide": 5,
+        "title": "Engenharia Reversa Bacia de Campos (SA Exploration)",
+        "startSec": 75,
+        "endSec": 165,
+        "intonation": "Narrativa investigativa, ritmo crescente ate os 90 GB em 72h",
+        "justification": "Disseca a anatomia real do caso Petrobras/SA Exploration (Everest, Nov 2025) e fornecedores Oceanica e OceanPact.",
+        "spokenText": "Em novembro de 2025, na Bacia de Campos, o grupo Everest invadiu a fornecedora SA Exploration via phishing e senha de VPN da Petrobras em texto claro. Em 72 horas, 90 GB de dados sismicos do pre-sal sairam por DNS-over-HTTPS rumo a Moldavia: impacto modelado de US$ 15M a 25M e queda de 1,2% em PETR4 no dia."
+      },
+      {
+        "slide": 7,
+        "title": "LIVE DEMO 01 · Hub Central + SOC-sys",
+        "startSec": 165,
+        "endSec": 225,
+        "iframeUrl": "https://petroshield-hub.netlify.app/",
+        "altIframeUrl": "https://petroshield-hub.netlify.app/soc-sys/",
+        "intonation": "Confiante e demonstrativo ao alternar Hub -> SOC-sys",
+        "justification": "Mostra visibilidade imediata de pacotes e ciclo SOC antes de explicar as 4 camadas.",
+        "spokenText": "No PetroShield Unified Hub conectamos tres aplicacoes. Abrindo o SOC-sys, nosso Centro de Operacoes de Segurança monitora entropia de pacotes e o ciclo em oito estagios em tempo real."
+      },
+      {
+        "slide": 11,
+        "title": "Arquitetura 4 Camadas COTS + Proxy DLP L7 + SOC Agentico",
+        "startSec": 225,
+        "endSec": 325,
+        "intonation": "Didatico, traduzindo cada sigla na hora (MDM, QR/TPM, DLP alfandega, SCADA, MITRE)",
+        "justification": "Explica do fisico ao virtual como barramos as 5 superficies de ataque XR sem aprisionamento.",
+        "spokenText": "Em quatro camadas prontas de mercado (COTS) em 90 dias: MDM trava o oculos XR em modo quiosque com SBOM; OAuth2 Device Flow com QR Code e chip TPM 2.0 impede copia de sessao; Proxy DLP L7 mascara P-74, poco Tupi e senhas em 14ms antes do Enclave VNet; e o SOC Agentico LangGraph isola redes OT SCADA em 12 segundos."
+      },
+      {
+        "slide": 12,
+        "title": "LIVE DEMO 02 · AXE-Guard Shell Multiagente",
+        "startSec": 325,
+        "endSec": 370,
+        "iframeUrl": "https://petroshield-hub.netlify.app/axe-guard/",
+        "intonation": "Ritmo agil apontando logs à esquerda e matriz MITRE à direita",
+        "justification": "Valida o diagrama do SOC Agentico com os logs ao vivo logo em seguida.",
+        "spokenText": "Vejam o AXE-Guard Shell ao vivo: seis agentes autonomos monitorando portas industriais e convertendo cada bloqueio em economia operacional na matriz MITRE."
+      },
+      {
+        "slide": 15,
+        "title": "LIVE DEMO 03 · Finance-CyberSec (3 Abas CTO)",
+        "startSec": 370,
+        "endSec": 500,
+        "iframeUrl": "https://petroshield-hub.netlify.app/petroshield-finance/",
+        "intonation": "Tom executivo de CTO apresentando numeros auditados",
+        "justification": "Sustenta viabilidade financeira e eficiencia por terabyte (43,92 TB/mes) sem dados mockados.",
+        "spokenText": "No Finance-CyberSec em tres abas CTO: Aba 1 Financeira mostra TCO 3 anos de R$ 18,86M contra R$ 120M evitados, VPL de R$ 80,55M, ROI 6,4x e payback de 2,3 meses. Aba 2 Negocio/XR testa ao vivo a redacao DLP na P-74 entre 180 oculos XR. Aba 3 Infra IT detalha R$ 2,5M setup e R$ 420k/mes para 43,92 TB/mes a R$ 9.563/TB, 83,2% mais barato que SIEM legado."
+      },
+      {
+        "slide": 22,
+        "title": "Lean Canvas, Roadmap 90d & LIVE DEMO 04 · Docs Vivos",
+        "startSec": 500,
+        "endSec": 600,
+        "iframeUrl": "https://petroshield-hub.netlify.app/docs/",
+        "intonation": "Fechamento inspirador e objetivo",
+        "justification": "Entrega ROI de exposicao 47x, transparencia de riscos, roadmap 90d e documentacao viva navegavel.",
+        "spokenText": "Fechamos com exposicao de 5,9 TB reduzida a 4,17 MB, ROI de exposicao de 47x no Ano 1, roadmap de 90 dias e nossa Documentacao Viva de Negocio e Tecnologia no portal /docs/. De 197 dias para 12 segundos."
+      }
+    ],
+    "5m": [
+      {
+        "slide": 1,
+        "title": "Prólogo Global & Bacia de Campos",
+        "startSec": 0,
+        "endSec": 55,
+        "intonation": "Firme, enfatizar 197d / 322d e SA Exploration",
+        "justification": "Contexto global resumido + engenharia reversa Bacia de Campos.",
+        "spokenText": "197 dias global, 322 no Brasil; 62% via fornecedores. Sandworm (US$ 10B+ NotPetya), APT29 (US$ 100M+ SolarWinds), Norsk Hydro (US$ 70M+), Colonial Pipeline (VPN sem MFA). Em nov/2025, Everest invadiu a SA Exploration e exfiltrou 90 GB da Bacia de Campos via DoH (US$ 15-25M)."
+      },
+      {
+        "slide": 7,
+        "title": "LIVE DEMO 01 · Hub + SOC-sys",
+        "startSec": 55,
+        "endSec": 80,
+        "iframeUrl": "https://petroshield-hub.netlify.app/",
+        "altIframeUrl": "https://petroshield-hub.netlify.app/soc-sys/",
+        "intonation": "Objetivo, clicando direto para SOC-sys",
+        "justification": "Demonstra monitoramento continuo apos citar vulnerabilidades Petrobras.",
+        "spokenText": "No Hub PetroShield abrimos o SOC-sys: nosso Centro de Operacoes de Seguranca monitorando pacotes e anomalias em tempo real."
+      },
+      {
+        "slide": 12,
+        "title": "4 Camadas + LIVE DEMO 02 · AXE-Guard",
+        "startSec": 80,
+        "endSec": 135,
+        "iframeUrl": "https://petroshield-hub.netlify.app/axe-guard/",
+        "intonation": "Didatico nos 4 passos e rapido nos logs",
+        "justification": "Explica o mecanismo e comprova com logs reais do AXE-Guard.",
+        "spokenText": "MDM Kiosk + SBOM, OAuth2 QR com chip TPM 2.0, Proxy DLP L7 mascarando P-74 em 14ms antes do Enclave privado, e SOC Agentico LangGraph isolando SCADA em 12 segundos — como veem ao vivo no AXE-Guard."
+      },
+      {
+        "slide": 15,
+        "title": "LIVE DEMO 03 · Finance-CyberSec (3 Abas CTO)",
+        "startSec": 135,
+        "endSec": 225,
+        "iframeUrl": "https://petroshield-hub.netlify.app/petroshield-finance/",
+        "intonation": "Executivo, destacando ROI 6,4x e 83,2% economia por TB",
+        "justification": "Apresenta zero mock em Financeira, Negocio/XR e Infra IT.",
+        "spokenText": "No Finance-CyberSec: Aba 1 Financeira (TCO R$ 18,86M vs R$ 120M evitados, VPL R$ 80,55M, ROI 6,4x, payback 2,3 meses); Aba 2 Negocio/XR (sandbox DLP ao vivo na P-74 entre 180 XR); Aba 3 Infra IT (R$ 2,5M setup, R$ 420k/mes, 43,92 TB/mes a R$ 9.563/TB, -83,2% vs SIEM)."
+      },
+      {
+        "slide": 22,
+        "title": "Lean Canvas, 47x & LIVE DEMO 04 · Docs Vivos",
+        "startSec": 225,
+        "endSec": 300,
+        "iframeUrl": "https://petroshield-hub.netlify.app/docs/",
+        "intonation": "Confiante para fechar os 5 min",
+        "justification": "Fecha com 47x, roadmap 90d e portal de documentacao.",
+        "spokenText": "5,9 TB reduzidos a 4 MB, ROI de exposicao 47x no Ano 1, roadmap de 90 dias e Documentacao Viva no portal /docs/. De 197 dias para 12 segundos."
+      }
+    ],
+    "3m": [
+      {
+        "slide": 1,
+        "title": "Prólogo Global & Bacia de Campos",
+        "startSec": 0,
+        "endSec": 38,
+        "intonation": "Grave e incisivo, pausa de 0,5s em 322",
+        "justification": "Abertura de impacto com atacantes reais e caso Campos.",
+        "spokenText": "Cento e noventa e sete dias para descobrir uma invasao — no Brasil, trezentos e vinte e dois. Foi assim que o grupo russo Sandworm causou dez bilhoes no NotPetya, o DarkSide parou a Colonial Pipeline via VPN sem segundo fator, e em novembro de 2025 o Everest invadiu a SA Exploration na Bacia de Campos, vazando noventa gigabytes sismicos em setenta e duas horas: ate vinte e cinco milhoes de dolares de impacto."
+      },
+      {
+        "slide": 7,
+        "title": "LIVE DEMO 01 · Hub + SOC-sys",
+        "startSec": 38,
+        "endSec": 54,
+        "iframeUrl": "https://petroshield-hub.netlify.app/",
+        "altIframeUrl": "https://petroshield-hub.netlify.app/soc-sys/",
+        "intonation": "Direto, apontando o grafico de pacotes",
+        "justification": "Primeira insercao fracionada mostrando visibilidade SOC.",
+        "spokenText": "Para fechar essa cegueira, nosso Hub PetroShield unifica tres modulos ao vivo. Aqui no SOC-sys, nosso SOC — Centro de Operacoes de Seguranca — monitora pacotes e anomalias de infraestrutura em tempo real."
+      },
+      {
+        "slide": 12,
+        "title": "Mecanismo 4 Camadas & LIVE DEMO 02 · AXE-Guard",
+        "startSec": 54,
+        "endSec": 94,
+        "iframeUrl": "https://petroshield-hub.netlify.app/axe-guard/",
+        "intonation": "Didatico, enumerando 4 camadas com traducao instantanea",
+        "justification": "Mecanismo fisico-virtual + prova visual nos logs do AXE-Guard.",
+        "spokenText": "Com oculos XR em plataformas, o risco multiplica. O PetroShield fecha todas as camadas em noventa dias: MDM trava o aparelho; QR Code com chip TPM impede copia de sessao; Proxy DLP mascara segredos como P-74 e senhas antes da IA privada; e nosso SOC Agentico cruza a matriz MITRE para isolar redes industriais SCADA em doze segundos. Vejam ao vivo no AXE-Guard os seis agentes neutralizando ameacas."
+      },
+      {
+        "slide": 15,
+        "title": "LIVE DEMO 03 · Finance-CyberSec (3 Abas CTO)",
+        "startSec": 94,
+        "endSec": 144,
+        "iframeUrl": "https://petroshield-hub.netlify.app/petroshield-finance/",
+        "intonation": "Executivo, ritmo claro nos numeros-chave",
+        "justification": "Demonstra zero mock nas 3 abas CTO (Financeira, Negocio/XR, Infra IT).",
+        "spokenText": "E a conta fecha no Finance-CyberSec, com zero dados mockados. Na Aba Financeira, TCO em tres anos de dezoito virgula oitenta e seis milhoes contra cento e vinte milhoes evitados: VPL de oitenta virgula cinquenta e cinco milhoes, ROI de seis virgula quatro vezes e payback em dois virgula tres meses. Na Aba Negocio e XR, o proxy mascara a P-74 na hora entre os cento e oitenta oculos. Na Aba Infra IT, processamos quarenta e tres virgula noventa e dois terabytes por mes a nove mil e quinhentos reais por terabyte — oitenta e tres por cento mais barato que um SIEM legado."
+      },
+      {
+        "slide": 22,
+        "title": "47x, LIVE DEMO 04 · Docs & Deixa Vídeo 2:00",
+        "startSec": 144,
+        "endSec": 180,
+        "iframeUrl": "https://petroshield-hub.netlify.app/docs/",
+        "intonation": "Punch final forte + transicao suave para o video",
+        "justification": "Fecha os 3:00 exatos com 47x, docs vivos e play no video de 2:00.",
+        "spokenText": "Isso representa quarenta e sete vezes de retorno sobre exposicao no primeiro ano, implantacao em noventa dias e documentacao viva completa publicada aqui no portal. De cento e noventa e sete dias para doze segundos. Agora, assistam em dois minutos a nossa operacao completa em acao."
+      }
+    ]
+  }
+}
