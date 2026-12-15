@@ -89,6 +89,21 @@ def main() -> int:
         assert "3m" in canvas_html and "5m" in canvas_html and "10m" in canvas_html
         print("OK deck index.html (4 iframes + 3 Nano Banana assets) & canvas.html verified")
 
+        expected = {"3m": 14, "5m": 17, "10m": 22}
+        for key, n in expected.items():
+            vp = DECK_DIR / f"v{key}" / "index.html"
+            assert vp.exists(), f"Missing {vp}"
+            vh = vp.read_text(encoding="utf-8")
+            slides = len(re.findall(r'<section class="slide', vh))
+            assert slides == n, f"v{key}: expected {n} slides, found {slides}"
+            assert re.search(r'id="now">01</span> / %d</div>' % n, vh), f"v{key}: counter != {n}"
+            assert not re.search(r'(src|href|poster)="(assets|diagrams)/', vh), f"v{key}: unprefixed asset path"
+            assert "../assets/" in vh, f"v{key}: missing ../assets/ reference"
+            assert 'id="tpDrawer"' in vh and "'p'" in vh, f"v{key}: teleprompter hook missing"
+            assert 'href="../v3m/"' in vh, f"v{key}: version bar missing"
+            print(f"OK v{key}/index.html: {slides} slides, teleprompter + version bar")
+        assert 'id="verBar"' in idx_html, "index.html missing version bar"
+
     return 0
 
 

@@ -16,6 +16,8 @@ $Remote = "origin"
 $Url = "https://matheusmendes720.github.io/PetroShield-GranPrix_Nacional_2026/"
 
 Set-Location $RepoRoot
+python scripts/build_pitch_decks.py
+if ($LASTEXITCODE -ne 0) { throw "build_pitch_decks.py failed" }
 git fetch $Remote $Branch
 if ($LASTEXITCODE -ne 0) { throw "git fetch failed" }
 
@@ -31,6 +33,11 @@ try {
     }
     if (Test-Path (Join-Path $Src "assets")) {
         Copy-Item (Join-Path $Src "assets") (Join-Path $Wt "assets") -Recurse -Force
+    }
+    foreach ($v in @("v3m", "v5m", "v10m")) {
+        if (Test-Path (Join-Path $Src $v)) {
+            Copy-Item (Join-Path $Src $v) (Join-Path $Wt $v) -Recurse -Force
+        }
     }
     New-Item -ItemType Directory -Path (Join-Path $Wt "diagrams") -Force | Out-Null
     Get-ChildItem (Join-Path $Src "diagrams\*.svg") -ErrorAction SilentlyContinue | ForEach-Object {
@@ -53,9 +60,12 @@ try {
     if (Test-Path $Wt) { Remove-Item -Recurse -Force $Wt -ErrorAction SilentlyContinue }
 }
 
-try {
-    $resp = Invoke-WebRequest -Uri $Url -UseBasicParsing -TimeoutSec 10
-    Write-Host "URL: $Url (HTTP $($resp.StatusCode))" -ForegroundColor Cyan
-} catch {
-    Write-Host "URL: $Url (probe failed: $($_.Exception.Message))" -ForegroundColor Yellow
+foreach ($p in @("", "v3m/", "v5m/", "v10m/", "canvas.html")) {
+    $u = "$Url$p"
+    try {
+        $resp = Invoke-WebRequest -Uri $u -UseBasicParsing -TimeoutSec 10
+        Write-Host "URL: $u (HTTP $($resp.StatusCode))" -ForegroundColor Cyan
+    } catch {
+        Write-Host "URL: $u (probe failed: $($_.Exception.Message))" -ForegroundColor Yellow
+    }
 }

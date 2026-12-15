@@ -1,0 +1,37 @@
+name: "UX/UI · Pacote de problemas visuais"
+description: "Agrupe vários problemas visuais de um app ou slide para tratar de uma vez."
+title: "[UX/UI] <app ou slide> — <tema do pacote>"
+labels: ["cluster:ux-ui", "grill-me"]
+body:
+  - type: dropdown
+    id: target
+    attributes:
+      label: Alvo
+      multiple: true
+      options: ["Hub", "SOC-sys", "AXE-Guard", "Finance-CyberSec", "Docs /docs/", "Pitch deck", "canvas.html"]
+    validations: { required: true }
+  - type: textarea
+    id: problems
+    attributes:
+      label: Lista de problemas (um por linha, com print se possível)
+      placeholder: |
+        1. Aba 2: mapa corta em 1080x580
+        2. KPI do payback fica pequeno no iframe
+    validations: { required: true }
+  - type: dropdown
+    id: viewport
+    attributes:
+      label: Viewport onde ocorre
+      options: ["Iframe 1080x580", "Tela cheia 1920x1080", "Notebook 1366x768", "Mobile"]
+  - type: textarea
+    id: interpretability
+    attributes:
+      label: O que o público deveria entender em 5 segundos?
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+      value: |
+        - [ ] Sem scroll horizontal no viewport alvo
+        - [ ] Hierarquia: título > KPI > detalhe
+        - [ ] Funciona dentro do iframe do deck
