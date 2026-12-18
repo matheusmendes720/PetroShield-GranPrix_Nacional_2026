@@ -2,251 +2,725 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PetroShield · Live Storyboard Canvas &amp; Veo 3 Visual Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PetroShield TCC 15:00 — Portal de Ensaio & Estudo Mobile</title>
   <style>
     :root {
-      --bg: #060a0f;
-      --surface: #0d1520;
-      --border: rgba(0, 242, 255, 0.22);
-      --green: #00ff41;
-      --cyan: #00f2ff;
-      --gold: #d4a017;
-      --red: #ff3131;
-      --text: #e6f1ff;
-      --muted: #8ca3ba;
+      --bg: #040d10;
+      --surface: #071a1d;
+      --surface2: #0c262b;
+      --border: #153c43;
+      --emerald: #00e599;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --text: #e6f4f1;
+      --muted: #94b3b8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      background: radial-gradient(circle at top right, rgba(0, 255, 65, 0.08), transparent 35%),
-                  radial-gradient(circle at bottom left, rgba(0, 242, 255, 0.08), transparent 40%),
-                  var(--bg);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      font-family: 'Segoe UI', Inter, system-ui, sans-serif;
-      line-height: 1.5;
-      min-height: 100vh;
+      line-height: 1.65;
+      padding-bottom: 80px;
     }
-    .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
-    header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(6, 10, 15, 0.92); backdrop-filter: blur(12px);
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(4, 13, 16, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .brand h1 { font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; }
-    .brand p { font-size: 11px; color: var(--muted); }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--muted); padding: 8px 14px; border-radius: 6px; cursor: pointer;
-      font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-      transition: all 0.2s;
+    .brand {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: var(--emerald);
+      white-space: nowrap;
     }
-    .tab-btn.active {
-      background: rgba(0, 255, 65, 0.14); border-color: var(--green); color: var(--green);
-      box-shadow: 0 0 14px rgba(0, 255, 65, 0.18);
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .actions { display: flex; gap: 8px; }
-    .action-link {
-      text-decoration: none; padding: 8px 12px; border-radius: 6px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
-      border: 1px solid var(--cyan); color: var(--cyan); background: rgba(0, 242, 255, 0.08);
+    #clock {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--cyan);
+      background: var(--surface2);
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
     }
-    .action-link.gold { border-color: var(--gold); color: var(--gold); background: rgba(212, 160, 23, 0.08); }
-    main { max-width: 1380px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 28px; }
-    .summary-bar {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;
+    .btn {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .stat-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+    .btn-primary {
+      background: var(--emerald);
+      color: #031512;
+      border-color: var(--emerald);
     }
-    .stat-card .k { font-size: 10px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); }
-    .stat-card .v { font-size: 20px; font-weight: 700; margin-top: 4px; color: var(--green); }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(410px, 1fr)); gap: 18px;
+    /* Drawer TOC */
+    .toc-drawer {
+      display: none;
+      position: fixed;
+      inset: 52px 0 0 0;
+      z-index: 45;
+      background: rgba(4, 13, 16, 0.98);
+      overflow-y: auto;
+      padding: 16px;
     }
-    .card {
-      background: var(--surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
-      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    .toc-drawer.open { display: block; }
+    .toc-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 14px 0 8px;
     }
-    .card.has-iframe { border-color: rgba(0, 255, 65, 0.45); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .toc-drawer a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .toc-num {
+      background: var(--emerald);
+      color: #031512;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+    .toc-label { flex: 1; }
+    .toc-time { color: var(--cyan); font-size: 12px; font-variant-numeric: tabular-nums; }
+    /* Main Container */
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #071a1d, #0a2a30);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--emerald);
+    }
+    .hero p { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .quick-links a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface2);
+      color: var(--cyan);
+      border: 1px solid var(--border);
+    }
+    /* Slide Card */
+    .slide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+      scroll-margin-top: 64px;
+    }
+    .slide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
     .badge {
-      font-size: 10px; padding: 3px 8px; border-radius: 4px; font-weight: 700; letter-spacing: 0.8px;
-      background: rgba(0, 242, 255, 0.14); color: var(--cyan); border: 1px solid rgba(0,242,255,0.3);
+      background: var(--emerald);
+      color: #031512;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
     }
-    .badge.iframe { background: rgba(0, 255, 65, 0.16); color: var(--green); border-color: rgba(0,255,65,0.4); }
-    .card h3 { font-size: 15px; color: #fff; }
-    .meta-row { font-size: 11px; color: var(--gold); }
-    .spoken {
-      background: rgba(0,0,0,0.45); border-left: 3px solid var(--green); padding: 12px;
-      border-radius: 6px; font-size: 13px; color: #f2f8ff;
+    .time-pill {
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
     }
-    .justif { font-size: 11.5px; color: var(--muted); }
-    .card-foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.07); }
-    .card-foot a { color: var(--cyan); font-size: 11px; text-decoration: none; font-weight: 600; }
-    .veo-section h2 { font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-    .veo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
-    .veo-card {
-      background: var(--surface); border: 1px solid rgba(212, 160, 23, 0.35); border-radius: 12px;
-      overflow: hidden; display: flex; flex-direction: column;
+    .ato-tag { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .slide-title { margin: 0 0 12px; font-size: 18px; line-height: 1.3; color: #fff; }
+    .shot-wrap { margin: 0 0 14px; }
+    .shot-wrap img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      cursor: zoom-in;
     }
-    .veo-card img { width: 100%; height: 340px; object-fit: cover; display: block; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .veo-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .veo-prompt {
-      font-size: 11px; color: var(--muted); background: rgba(0,0,0,0.4); padding: 10px;
-      border-radius: 6px; max-height: 120px; overflow-y: auto;
+    .shot-wrap figcaption {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: right;
     }
-    .copy-btn {
-      align-self: flex-start; background: rgba(212,160,23,0.15); border: 1px solid var(--gold);
-      color: var(--gold); padding: 5px 10px; border-radius: 4px; font-size: 10px; cursor: pointer; font-weight: 700;
+    .shot-wrap figcaption a { color: var(--emerald); text-decoration: none; font-weight: 600; }
+    .box-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      margin-bottom: 6px;
     }
+    .outline-box {
+      background: rgba(34, 211, 238, 0.06);
+      border-left: 3px solid var(--cyan);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .outline-box p { margin: 0; }
+    .speech-box {
+      background: rgba(0, 229, 153, 0.05);
+      border-left: 3px solid var(--emerald);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 16.5px;
+      line-height: 1.7;
+    }
+    .speech-box p { margin: 0 0 12px; }
+    .speech-box p:last-child { margin-bottom: 0; }
+    .speech-box strong { color: #ffffff; }
+    .speech-box code {
+      background: var(--surface2);
+      color: var(--emerald);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .qa-box {
+      background: rgba(167, 139, 250, 0.07);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    .qa-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--violet);
+    }
+    .qa-body { margin-top: 8px; color: var(--text); }
+    .qa-body p { margin: 0; }
+    /* Annexes */
+    .annex-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 22px;
+      scroll-margin-top: 64px;
+      font-size: 15px;
+    }
+    .annex-card h2 { color: var(--emerald); font-size: 19px; margin-top: 0; }
+    .annex-card h3 { color: var(--cyan); font-size: 16px; margin-top: 18px; }
+    .annex-card ul { padding-left: 18px; }
+    .annex-card li { margin-bottom: 8px; }
+    .annex-card blockquote {
+      margin: 10px 0;
+      padding: 8px 12px;
+      border-left: 3px solid var(--emerald);
+      background: var(--surface2);
+      border-radius: 0 6px 6px 0;
+      color: var(--muted);
+    }
+    .annex-card code {
+      background: var(--surface2);
+      color: var(--emerald);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .table-wrap { overflow-x: auto; margin: 12px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--surface2); color: var(--emerald); }
+    /* Lightbox */
+    #zoomModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.92);
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    #zoomModal.open { display: flex; }
+    #zoomModal img { max-width: 100%; max-height: 92vh; border-radius: 8px; }
   </style>
 </head>
 <body>
-<!-- VERSION-BAR:START --><div class="actions" style="display:none"></div><div style="position:fixed;bottom:14px;right:14px;z-index:60;display:flex;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px"><a href="v3m/" style="color:#00ff41;border:1px solid #00ff41;padding:6px 10px;border-radius:6px;text-decoration:none;background:rgba(6,10,15,.9)">DECK 3M ↗</a><a href="v5m/" style="color:#00f2ff;border:1px solid #00f2ff;padding:6px 10px;border-radius:6px;text-decoration:none;background:rgba(6,10,15,.9)">DECK 5M ↗</a><a href="v10m/" style="color:#d4a017;border:1px solid #d4a017;padding:6px 10px;border-radius:6px;text-decoration:none;background:rgba(6,10,15,.9)">DECK 10M ↗</a></div><!-- VERSION-BAR:END -->
-
-
-  <header>
-    <div class="brand">
-      <h1>PetroShield <span style="color:var(--green)">·</span> Live Storyboard Canvas</h1>
-      <p class="mono">TCC Studio · 10m Master / 5m Rehearsal / 3m Final Live + 4 Embedded Iframes + Nano Banana &amp; Veo 3</p>
-    </div>
-    <div class="tabs">
-      <button class="tab-btn active" data-track="3m">3 Min (Final + Vídeo 2m)</button>
-      <button class="tab-btn" data-track="5m">5 Min (Treino Solo)</button>
-      <button class="tab-btn" data-track="10m">10 Min (YouTube / TTS)</button>
-    </div>
-    <div class="actions">
-      <a class="action-link" href="./index.html" target="_blank">Abrir Pitch Deck (22 Slides) ↗</a>
-      <a class="action-link gold" href="https://petroshield-hub.netlify.app/docs/" target="_blank">Live Docs /docs/ ↗</a>
+  <header class="topbar">
+    <div class="brand">PETROSHIELD · 15:00</div>
+    <div class="timer-bar">
+      <span id="clock">00:00</span>
+      <button class="btn btn-primary" id="toggleTimer" onclick="toggleTimer()">▶</button>
+      <button class="btn" onclick="resetTimer()">↺</button>
+      <button class="btn" onclick="toggleToc()">☰ Índice</button>
     </div>
   </header>
 
-  <main>
-    <section class="summary-bar" id="summaryBar"></section>
-    <section class="grid" id="storyboardGrid"></section>
+  <nav class="toc-drawer" id="tocDrawer">
+    <div class="toc-section-title">Slides de Produção (01 → 13)</div>
+    <a href="#slide-01" onclick="closeToc()"><span class="toc-num">01</span><span class="toc-label">Ato 0 + 0.1 · Apresentação &amp; DLP ao Vivo (14 ms)</span><span class="toc-time">0:00 – 1:15</span></a>
+<a href="#slide-02" onclick="closeToc()"><span class="toc-num">02</span><span class="toc-label">Ato 1 · Prova Histórica &amp; Porta Sem Corta-Fogo</span><span class="toc-time">1:15 – 2:55</span></a>
+<a href="#slide-03" onclick="closeToc()"><span class="toc-num">03</span><span class="toc-label">Ato 2 · Precedente Petrobras &amp; Envelopes Lacrados (DoH)</span><span class="toc-time">2:55 – 4:15</span></a>
+<a href="#slide-04" onclick="closeToc()"><span class="toc-num">04</span><span class="toc-label">Vídeo 1 · Prólogo Compacto da Solução (3:17)</span><span class="toc-time">4:15 – 7:32</span></a>
+<a href="#slide-05" onclick="closeToc()"><span class="toc-num">05</span><span class="toc-label">Ato 3 · SOC AI-Native, RAG Self-Healing &amp; 4 Camadas COTS</span><span class="toc-time">7:32 – 9:45</span></a>
+<a href="#slide-06" onclick="closeToc()"><span class="toc-num">06</span><span class="toc-label">Ato 3.1 (A) · Demo ao Vivo SOC-sys (15s)</span><span class="toc-time">9:45 – 10:00</span></a>
+<a href="#slide-07" onclick="closeToc()"><span class="toc-num">07</span><span class="toc-label">Ato 3.1 (B) · Demo ao Vivo AXE-Guard (15s)</span><span class="toc-time">10:00 – 10:15</span></a>
+<a href="#slide-08" onclick="closeToc()"><span class="toc-num">08</span><span class="toc-label">Ato 4 · Página Financeira Convergente (CFO/Board)</span><span class="toc-time">10:15 – 11:47</span></a>
+<a href="#slide-09" onclick="closeToc()"><span class="toc-num">09</span><span class="toc-label">Ato 4.1 · Demo ao Vivo Finance-CyberSec (15s)</span><span class="toc-time">11:47 – 12:02</span></a>
+<a href="#slide-10" onclick="closeToc()"><span class="toc-num">10</span><span class="toc-label">Ato 4.2 (A) · Showcase Tech Docs (3 páginas · 15s)</span><span class="toc-time">12:02 – 12:17</span></a>
+<a href="#slide-11" onclick="closeToc()"><span class="toc-num">11</span><span class="toc-label">Ato 4.2 (B) · Showcase Archify System (2 páginas · 10s)</span><span class="toc-time">12:17 – 12:27</span></a>
+<a href="#slide-12" onclick="closeToc()"><span class="toc-num">12</span><span class="toc-label">Ato 4.2 (C) · Slide Duplo: Knowledge Graph + /docs/ (10s)</span><span class="toc-time">12:27 – 12:37</span></a>
+<a href="#slide-13" onclick="closeToc()"><span class="toc-num">13</span><span class="toc-label">Vídeo 2 (2:00) + Encerramento &amp; Q&amp;A (23s)</span><span class="toc-time">12:37 – 15:00</span></a>
+    <div class="toc-section-title">Anexos de Estudo & Blindagem Q&A</div>
+    <a href="#anexo-enciclopedia" onclick="closeToc()"><span class="toc-num">A</span><span class="toc-label">Enciclopédia de Bolso: Siglas, OSI, SOC, SIEM/SOAR & Petrobras</span></a>
+    <a href="#anexo-pegadinhas" onclick="closeToc()"><span class="toc-num">B</span><span class="toc-label">Top 5 Perguntas "Pegadinha" + Frase de Saída</span></a>
+    <a href="#anexo-analogias" onclick="closeToc()"><span class="toc-num">C</span><span class="toc-label">As 5 Analogias-Mestre do NotebookLM</span></a>
+  </nav>
 
-    <section class="veo-section">
-      <h2>Concept Art (Nano Banana 9:16) &amp; Prompts Prontos para Veo 3</h2>
-      <div class="veo-grid">
-        <article class="veo-card">
-          <img src="assets/scene_01_bacia_campos_threat.png" alt="Scene 1 - Bacia de Campos Exfiltration Intercepted" />
-          <div class="veo-body">
-            <h3>Cena 1 (0:12–0:25) · Bacia de Campos &amp; Exfiltração DoH</h3>
-            <p class="veo-prompt mono" id="p1">Vertical 9:16 cinematic scientific visualization, ultra-detailed dark obsidian atmosphere. An offshore Brazilian deepwater oil platform in Bacia de Campos at night, surrounded by translucent holographic ocean bathymetry and glowing cyan 3D seismic reservoir layers beneath the seabed. Crimson-red encrypted data packets pulse upward through a fiber-optic tunnel toward a distant dark cloud, while a golden-emerald geometric shield grid snaps into place, intercepting and freezing the red stream mid-air. Unreal Engine 5 scientific aesthetic, #060A0F, #00F2FF, #D4A017, #FF3131, no text, 8s.</p>
-            <button class="copy-btn mono" onclick="copyPrompt('p1', this)">Copiar Prompt Veo 3</button>
-          </div>
-        </article>
-        <article class="veo-card">
-          <img src="assets/scene_02_xr_dlp_hologram.png" alt="Scene 2 - Industrial XR Smart Glasses + Layer-7 DLP Shield" />
-          <div class="veo-body">
-            <h3>Cena 2 (0:40–0:55) · Óculos XR &amp; Alfândega DLP Camada 7</h3>
-            <p class="veo-prompt mono" id="p2">Vertical 9:16 cinematic scientific illustration, futuristic industrial refinery control floor at dusk. Close-up three-quarter portrait of a Brazilian offshore engineer wearing sleek industrial AR smart glasses. Floating in front of the visor is a luminous emerald-green holographic prism (Layer-7 DLP firewall). Raw glowing gold telemetry particles enter one side and emerge as uniform cyan encrypted cubes flowing into an isolated private cloud ring. #060A0F, #00FF41, #00F2FF, #D4A017, no text, 8s.</p>
-            <button class="copy-btn mono" onclick="copyPrompt('p2', this)">Copiar Prompt Veo 3</button>
-          </div>
-        </article>
-        <article class="veo-card">
-          <img src="assets/scene_03_agentic_soc_shield.png" alt="Scene 3 - Autonomous 6-Agent SOC Core" />
-          <div class="veo-body">
-            <h3>Cena 3 (1:00–1:15) · SOC Agêntico (6 Agentes) &amp; Escudo Financeiro</h3>
-            <p class="veo-prompt mono" id="p3">Vertical 9:16 cinematic data-art visualization, deep obsidian space (#060A0F). Six glowing hexagonal neural nodes in a symmetric constellation connected by pulsing cyan and matrix-green laser filaments, orbiting a central golden sovereign shield core above miniature holographic silhouettes of offshore FPSO vessels and industrial pipelines, turning warning red nodes emerald green within seconds. #00FF41, #00F2FF, #D4A017, no text, 8s.</p>
-            <button class="copy-btn mono" onclick="copyPrompt('p3', this)">Copiar Prompt Veo 3</button>
-          </div>
-        </article>
+  <main>
+    <section class="hero">
+      <h1>Guia de Ensaio & Estudo Mobile — TCC 15:00</h1>
+      <p>13 slides de produção sincronizados 1:1 com o teleprompter (<strong>1.098 palavras = 14m59s</strong>), prints em alta resolução, Q&A por slide e anexos completos.</p>
+      <div class="quick-links">
+        <a href="./pitchdeck.prod/" target="_blank">🚀 Abrir Slides Ao Vivo ↗</a>
+        <a href="#slide-01">🎙️ Começar Slide 01</a>
+        <a href="#anexo-enciclopedia">📘 Anexo A: Siglas</a>
+        <a href="#anexo-pegadinhas">🛡️ Anexo B: Q&A</a>
+        <a href="#anexo-analogias">💡 Anexo C: Analogias</a>
       </div>
     </section>
+
+    
+  <section class="slide-card" id="slide-01">
+    <div class="slide-head">
+      <span class="badge">SLIDE 01</span>
+      <span class="time-pill">⏱ 0:00 – 1:15</span>
+    </div>
+    <div class="ato-tag">Ato 0 + 0.1 · Apresentação &amp; DLP ao Vivo (14 ms)</div>
+    <h2 class="slide-title">Não é uma Cancela. É uma Alfândega Inteligente.</h2>
+    <figure class="shot-wrap">
+      <img src="./pitchdeck.prod/assets/screenshots/slide_01.png" alt="Slide 01 — Não é uma Cancela. É uma Alfândega Inteligente." loading="lazy" onclick="openZoom(this.src)" />
+      <figcaption>Toque na imagem para ampliar · <a href="./pitchdeck.prod/#slide-1" target="_blank">Abrir Slide ao Vivo ↗</a></figcaption>
+    </figure>
+    <div class="outline-box">
+      <div class="box-label">📌 OUTLINE & PISTA VISUAL</div>
+      <p>Demo ao vivo no Proxy DLP L7 (15s: prompt P-74 + credencial → [ATIVO_RESTRITO] em 14ms) + Diagrama Napkin Cancela vs. Alfândega (&lt;5% FP).</p>
+    </div>
+    <div class="speech-box">
+      <div class="box-label">🎙️ TELEPROMPTER (TEXTO FALADO)</div>
+      <p>[HUD: T INICIAR] Bom dia a todos os membros da banca, professores e convidados. Muito obrigado pelo tempo de vocês. Meu nome é Matheus, e nos últimos meses eu mergulhei em um dilema que hoje tira o sono de diretores financeiros e chefes de segurança no setor de energia: como proteger segredos estratégicos sem travar quem opera na ponta. [PAUSA]</p><p>Antes de qualquer teoria, olhem para a direita da tela. [ATIVAR LIVE · 15s — disparar prompt P-74 + credencial] Em <strong>quatorze milissegundos</strong>, o nosso <strong>Proxy DLP na Camada 7</strong> — Prevenção contra Perda de Dados — trocou a Plataforma P-74 e a credencial por <code>[ATIVO_RESTRITO]</code> e <code>[CREDENCIAL_BLOQUEADA]</code>, deixando o engenheiro receber a resposta sem atraso.</p><p>Reparem no diagrama Napkin aqui à esquerda: um <strong>firewall tradicional</strong> é uma <strong>cancela de estacionamento</strong> — só olha a placa e nunca abre o porta-malas. Já um <strong>DLP comum</strong> trava a fila inteira com <strong>quinze por cento de falsos positivos</strong>. O nosso é uma <strong>alfândega inteligente</strong> com menos de cinco por cento de falsos positivos, neutralizando um risco que custa em média <strong>cem milhões de reais</strong> por incidente. [PAUSA]</p>
+    </div>
+    <details class="qa-box">
+      <summary>🛡️ Q&A Rápido deste Slide: Esse proxy de 14ms não trava o engenheiro ou bloqueia termos técnicos legítimos?</summary>
+      <div class="qa-body"><p>Não, porque não fazemos bloqueio burro por palavra-chave. O pipeline FastAPI + Regex O&amp;G + SpaCy NLP faz <strong>redação cirúrgica (forward clean)</strong> em 14ms: troca P-74 por <code>[ATIVO_RESTRITO]</code>, a IA responde normalmente e o segredo nunca sai do perímetro.</p></div>
+    </details>
+  </section>
+
+  <section class="slide-card" id="slide-02">
+    <div class="slide-head">
+      <span class="badge">SLIDE 02</span>
+      <span class="time-pill">⏱ 1:15 – 2:55</span>
+    </div>
+    <div class="ato-tag">Ato 1 · Prova Histórica &amp; Porta Sem Corta-Fogo</div>
+    <h2 class="slide-title">62% entram pela Supply Chain — e a Porta IT→OT não tem corta-fogo.</h2>
+    <figure class="shot-wrap">
+      <img src="./pitchdeck.prod/assets/screenshots/slide_02.png" alt="Slide 02 — 62% entram pela Supply Chain — e a Porta IT→OT não tem corta-fogo." loading="lazy" onclick="openZoom(this.src)" />
+      <figcaption>Toque na imagem para ampliar · <a href="./pitchdeck.prod/#slide-2" target="_blank">Abrir Slide ao Vivo ↗</a></figcaption>
+    </figure>
+    <div class="outline-box">
+      <div class="box-label">📌 OUTLINE & PISTA VISUAL</div>
+      <p>4 Cards no topo (NotPetya $300M/$10B, Norsk Hydro $70M, SolarWinds 18k, Colonial 6 dias) + Napkin Porta Sem Corta-Fogo (IT→OT).</p>
+    </div>
+    <div class="speech-box">
+      <div class="box-label">🎙️ TELEPROMPTER (TEXTO FALADO)</div>
+      <p>[→ SLIDE 02] Mas essa conta se sustenta no mundo real? Olhem para os quatro casos reais no topo da tela. No setor de energia, <strong>sessenta e dois por cento</strong> das invasões entram pela <strong>cadeia de suprimentos</strong> — não adianta blindar a porta da frente da fortaleza se o <strong>caminhão terceirizado da lavanderia</strong> entra pelos fundos com crachá livre.</p><p>Foi assim na <strong>Maersk</strong> com o NotPetya, na <strong>Norsk Hydro</strong> saltando do escritório para cento e setenta plantas, na <strong>SolarWinds</strong> contaminando dezoito mil empresas via atualização assinada, e na <strong>Colonial Pipeline</strong>, que parou os dutos dos Estados Unidos por seis dias por causa de uma única senha de <strong>VPN</strong> sem segundo fator. [PAUSA]</p><p>E o diagrama aqui embaixo resume a lição brutal: deixar a rede de escritório — <strong>IT</strong> — encostar na rede industrial <strong>OT/SCADA</strong>, que controla válvulas e turbinas, é construir um prédio <strong>sem porta corta-fogo</strong> entre o almoxarifado e a sala de caldeiras.</p>
+    </div>
+    <details class="qa-box">
+      <summary>🛡️ Q&A Rápido deste Slide: Por que citar ataques antigos como NotPetya (2017) em 2026?</summary>
+      <div class="qa-body"><p>Porque o vetor estrutural não mudou — apenas ficou mais barato para o atacante. Do NotPetya (2017) à Bacia de Campos (Nov/2025), 62% dos ataques em energia continuam entrando por credenciais legítimas de fornecedores e falta de segmentação IT→OT.</p></div>
+    </details>
+  </section>
+
+  <section class="slide-card" id="slide-03">
+    <div class="slide-head">
+      <span class="badge">SLIDE 03</span>
+      <span class="time-pill">⏱ 2:55 – 4:15</span>
+    </div>
+    <div class="ato-tag">Ato 2 · Precedente Petrobras &amp; Envelopes Lacrados (DoH)</div>
+    <h2 class="slide-title">Bacia de Campos: 90 GB em 72h via Envelopes Lacrados (DoH).</h2>
+    <figure class="shot-wrap">
+      <img src="./pitchdeck.prod/assets/screenshots/slide_03.png" alt="Slide 03 — Bacia de Campos: 90 GB em 72h via Envelopes Lacrados (DoH)." loading="lazy" onclick="openZoom(this.src)" />
+      <figcaption>Toque na imagem para ampliar · <a href="./pitchdeck.prod/#slide-3" target="_blank">Abrir Slide ao Vivo ↗</a></figcaption>
+    </figure>
+    <div class="outline-box">
+      <div class="box-label">📌 OUTLINE & PISTA VISUAL</div>
+      <p>Napkin Envelopes Lacrados DoH (90 GB / 72h · US$ 15–25M · 90d para descobrir) + Infográfico Paradoxo 180 óculos XR.</p>
+    </div>
+    <div class="speech-box">
+      <div class="box-label">🎙️ TELEPROMPTER (TEXTO FALADO)</div>
+      <p>[→ SLIDE 03] Na <strong>Petrobras</strong>, esse risco já bateu à porta — conectando ativos como <strong>P-74, P-93, REPLAN e REDUC</strong> a fornecedoras bilionárias como <strong>Oceânica</strong> e <strong>OceanPact</strong>.</p><p>Em novembro de 2025, na <strong>Bacia de Campos</strong>, a fornecedora <strong>SA Exploration</strong> sofreu phishing e expôs a senha da VPN da Petrobras em texto claro. Como o grupo <strong>Everest</strong> tirou <strong>noventa gigabytes</strong> de sísmica 3D do pré-sal sem nenhum firewall suspeitar? Olhem o diagrama à esquerda: barraram caminhões na doca, mas o invasor picou a planta secreta e despachou em <strong>envelopes lacrados de carta comercial comum</strong> — tecnicamente, <strong>DNS-over-HTTPS</strong> por <strong>setenta e duas horas</strong>. O vazamento só apareceu <strong>noventa dias</strong> depois, na dark web, custando entre <strong>quinze e vinte e cinco milhões de dólares</strong>. [PAUSA]</p><p>E como mostra o infográfico ao lado, ao colocarmos <strong>cento e oitenta óculos XR</strong> nas plataformas, multiplicamos exatamente essa superfície. Antes de abrir nossa defesa ao vivo, assistam a este prólogo compacto de três minutos.</p>
+    </div>
+    <details class="qa-box">
+      <summary>🛡️ Q&A Rápido deste Slide: Se o DoH é criptografado, como o PetroShield enxerga o roubo sem quebrar a rede?</summary>
+      <div class="qa-body"><p>Pela combinação do <strong>Channel Inspector</strong> (identifica túneis DoH anômalos na saída da borda) + motor comportamental <strong>UEBA (regra 3-sigma)</strong>, que dispara alerta instantâneo quando uma conta de 10 MB/dia tenta enviar 1,25 GB/hora — cortando em 12 segundos.</p></div>
+    </details>
+  </section>
+
+  <section class="slide-card" id="slide-04">
+    <div class="slide-head">
+      <span class="badge">SLIDE 04</span>
+      <span class="time-pill">⏱ 4:15 – 7:32</span>
+    </div>
+    <div class="ato-tag">Vídeo 1 · Prólogo Compacto da Solução (3:17)</div>
+    <h2 class="slide-title">Prólogo Compacto da Solução PetroShield</h2>
+    <figure class="shot-wrap">
+      <img src="./pitchdeck.prod/assets/screenshots/slide_04.png" alt="Slide 04 — Prólogo Compacto da Solução PetroShield" loading="lazy" onclick="openZoom(this.src)" />
+      <figcaption>Toque na imagem para ampliar · <a href="./pitchdeck.prod/#slide-4" target="_blank">Abrir Slide ao Vivo ↗</a></figcaption>
+    </figure>
+    <div class="outline-box">
+      <div class="box-label">📌 OUTLINE & PISTA VISUAL</div>
+      <p>Player YouTube (3m17s) — Respiro vocal completo. Preparar transição para Slides 05, 06 e 07.</p>
+    </div>
+    <div class="speech-box">
+      <div class="box-label">🎙️ TELEPROMPTER (TEXTO FALADO)</div>
+      <p>[→ SLIDE 04 · ▶ PLAY VÍDEO 1 — 3:17]</p><p><strong>PAUSA VOCAL COMPLETA (3m17s):</strong> Respire fundo, hidrate-se e observe a reação da banca.</p>
+    </div>
+    <details class="qa-box">
+      <summary>🛡️ Q&A Rápido deste Slide: Dica de palco para este momento</summary>
+      <div class="qa-body"><p>Aproveite os últimos 15 segundos do vídeo para retomar postura e entrar firme no Slide 05 com o gancho de '197 dias para 12 segundos'.</p></div>
+    </details>
+  </section>
+
+  <section class="slide-card" id="slide-05">
+    <div class="slide-head">
+      <span class="badge">SLIDE 05</span>
+      <span class="time-pill">⏱ 7:32 – 9:45</span>
+    </div>
+    <div class="ato-tag">Ato 3 · SOC AI-Native, RAG Self-Healing &amp; 4 Camadas COTS</div>
+    <h2 class="slide-title">De 197 dias (322d BR) para 12 segundos.</h2>
+    <figure class="shot-wrap">
+      <img src="./pitchdeck.prod/assets/screenshots/slide_05.png" alt="Slide 05 — De 197 dias (322d BR) para 12 segundos." loading="lazy" onclick="openZoom(this.src)" />
+      <figcaption>Toque na imagem para ampliar · <a href="./pitchdeck.prod/#slide-5" target="_blank">Abrir Slide ao Vivo ↗</a></figcaption>
+    </figure>
+    <div class="outline-box">
+      <div class="box-label">📌 OUTLINE & PISTA VISUAL</div>
+      <p>Napkin Torre AI-Native 80/20 (12s MTTD · 80% IA · 20% HITL) + Infográfico SOC + DLP + 4 Camadas COTS.</p>
+    </div>
+    <div class="speech-box">
+      <div class="box-label">🎙️ TELEPROMPTER (TEXTO FALADO)</div>
+      <p>[→ SLIDE 05] O maior inimigo da segurança é a paralisia cognitiva. Um <strong>SOC</strong> tradicional — Centro de Operações de Segurança — recebe dez mil alertas por dia e leva <strong>cento e noventa e sete dias</strong> no mundo, ou <strong>trezentos e vinte e dois dias</strong> no Brasil, para descobrir uma invasão. Enquanto ninguém vê, <strong>cinco vírgula nove terabytes</strong> vazam no escuro.</p><p>Olhem o nosso modelo aqui na tela: uma <strong>torre de controle nativa em IA com memória fotográfica e piloto automático supervisionado</strong>. Seis agentes em <strong>LangGraph</strong> cruzam a matriz <strong>MITRE ATT&amp;CK</strong> conectados a uma <strong>base RAG compartilhada</strong> com operadores humanos. Toda validação gera <strong>self-healing</strong> — o sistema aprende, recalibra o DLP e mantém falsos positivos abaixo de cinco por cento. Como destaca o diagrama, a IA resolve <strong>oitenta por cento</strong> sozinha e escala os <strong>vinte por cento</strong> críticos para o <strong>olhar crítico humano</strong> aprovar. A detecção cai para <strong>doze segundos</strong>, e o vazamento máximo despenca para <strong>quatro megabytes</strong>. [PAUSA]</p><p>Tudo sobre <strong>quatro camadas COTS</strong> sem aprisionamento: <strong>MDM</strong> em modo quiosque, <strong>portaria biométrica por QR Code</strong> presa ao <strong>chip TPM 2.0</strong>, <strong>alfândega DLP L7</strong> em quatorze milissegundos e <strong>Enclave Privado de IA</strong> com retenção zero.</p>
+    </div>
+    <details class="qa-box">
+      <summary>🛡️ Q&A Rápido deste Slide: E se a IA alucinar e desligar uma válvula ou plataforma sozinha?</summary>
+      <div class="qa-body"><p>Impossível por arquitetura. Na rede industrial OT/SCADA operamos em <strong>tap passivo</strong> (somente leitura) e qualquer ação crítica passa pelo portão <strong>Human-in-the-Loop (HITL)</strong> — a IA resolve 80% do ruído e o analista humano aprova os 20% críticos.</p></div>
+    </details>
+  </section>
+
+  <section class="slide-card" id="slide-06">
+    <div class="slide-head">
+      <span class="badge">SLIDE 06</span>
+      <span class="time-pill">⏱ 9:45 – 10:00</span>
+    </div>
+    <div class="ato-tag">Ato 3.1 (A) · Demo ao Vivo SOC-sys (15s)</div>
+    <h2 class="slide-title">SOC-sys — Telemetria &amp; Entropia 24/7</h2>
+    <figure class="shot-wrap">
+      <img src="./pitchdeck.prod/assets/screenshots/slide_06.png" alt="Slide 06 — SOC-sys — Telemetria &amp; Entropia 24/7" loading="lazy" onclick="openZoom(this.src)" />
+      <figcaption>Toque na imagem para ampliar · <a href="./pitchdeck.prod/#slide-6" target="_blank">Abrir Slide ao Vivo ↗</a></figcaption>
+    </figure>
+    <div class="outline-box">
+      <div class="box-label">📌 OUTLINE & PISTA VISUAL</div>
+      <p>Iframe ao vivo petroshield-hub.netlify.app/soc-sys/ (15s) + Fallback offline.</p>
+    </div>
+    <div class="speech-box">
+      <div class="box-label">🎙️ TELEPROMPTER (TEXTO FALADO)</div>
+      <p>[→ SLIDE 06 · ATIVAR LIVE 15s] Olhem ao vivo no <strong>SOC-sys</strong>: telemetria contínua e entropia de rede fechando o ponto cego de trezentos e vinte e dois dias antes do primeiro gigabyte sair.</p>
+    </div>
+    <details class="qa-box">
+      <summary>🛡️ Q&A Rápido deste Slide: O que esse painel mede exatamente?</summary>
+      <div class="qa-body"><p>Entropia de pacotes, anomalias de volume por janela temporal e saúde de telemetria em tempo real entre IT e OT.</p></div>
+    </details>
+  </section>
+
+  <section class="slide-card" id="slide-07">
+    <div class="slide-head">
+      <span class="badge">SLIDE 07</span>
+      <span class="time-pill">⏱ 10:00 – 10:15</span>
+    </div>
+    <div class="ato-tag">Ato 3.1 (B) · Demo ao Vivo AXE-Guard (15s)</div>
+    <h2 class="slide-title">AXE-Guard — 6 Agentes LangGraph + MITRE + HITL</h2>
+    <figure class="shot-wrap">
+      <img src="./pitchdeck.prod/assets/screenshots/slide_07.png" alt="Slide 07 — AXE-Guard — 6 Agentes LangGraph + MITRE + HITL" loading="lazy" onclick="openZoom(this.src)" />
+      <figcaption>Toque na imagem para ampliar · <a href="./pitchdeck.prod/#slide-7" target="_blank">Abrir Slide ao Vivo ↗</a></figcaption>
+    </figure>
+    <div class="outline-box">
+      <div class="box-label">📌 OUTLINE & PISTA VISUAL</div>
+      <p>Iframe ao vivo petroshield-hub.netlify.app/axe-guard/ (15s) + Fallback offline.</p>
+    </div>
+    <div class="speech-box">
+      <div class="box-label">🎙️ TELEPROMPTER (TEXTO FALADO)</div>
+      <p>[→ SLIDE 07 · ATIVAR LIVE 15s] E no <strong>AXE-Guard</strong>, vocês acompanham os seis agentes autônomos cruzando a matriz MITRE em tempo real, alimentando o RAG e entregando apenas os vinte por cento críticos para o portão humano.</p>
+    </div>
+    <details class="qa-box">
+      <summary>🛡️ Q&A Rápido deste Slide: O que garante falsos positivos abaixo de 5%?</summary>
+      <div class="qa-body"><p>O ciclo de <strong>self-healing com RAG</strong> (<em>Lessons-Learnt Writeback</em>): cada validação humana volta para a memória vetorial compartilhada dos 6 agentes e recalibra as classificações.</p></div>
+    </details>
+  </section>
+
+  <section class="slide-card" id="slide-08">
+    <div class="slide-head">
+      <span class="badge">SLIDE 08</span>
+      <span class="time-pill">⏱ 10:15 – 11:47</span>
+    </div>
+    <div class="ato-tag">Ato 4 · Página Financeira Convergente (CFO/Board)</div>
+    <h2 class="slide-title">Apólice com Retorno Positivo: VPL R$ 80,55M.</h2>
+    <figure class="shot-wrap">
+      <img src="./pitchdeck.prod/assets/screenshots/slide_08.png" alt="Slide 08 — Apólice com Retorno Positivo: VPL R$ 80,55M." loading="lazy" onclick="openZoom(this.src)" />
+      <figcaption>Toque na imagem para ampliar · <a href="./pitchdeck.prod/#slide-8" target="_blank">Abrir Slide ao Vivo ↗</a></figcaption>
+    </figure>
+    <div class="outline-box">
+      <div class="box-label">📌 OUTLINE & PISTA VISUAL</div>
+      <p>Napkin Apólice + Infográfico Viabilidade + KPIs SSOT (ROI 6,4× · VPL R$ 80,55M · Payback 2,3m · -83,2%/TB · Conservador 2,39× · &lt;4h breakeven · Badge separado Exposição Y1 47×).</p>
+    </div>
+    <div class="speech-box">
+      <div class="box-label">🎙️ TELEPROMPTER (TEXTO FALADO)</div>
+      <p>[→ SLIDE 08] Agora fechamos todos os ganchos na tela que decide o voto do conselho. Como ilustra o diagrama, cibersegurança aqui vira uma <strong>apólice de seguro com retorno positivo</strong>.</p><p>Para proteger os cento e oitenta óculos e as quatro zonas críticas — <strong>P-74, P-93, REPLAN e REDUC</strong> — processamos <strong>quarenta e três vírgula noventa e dois terabytes por mês</strong>. Enquanto um <strong>SIEM</strong> legado cobra <strong>cinquenta e seis mil novecentos e vinte e dois reais por terabyte</strong>, nossa filtragem na borda entrega por <strong>nove mil quinhentos e sessenta e três reais</strong> — <strong>oitenta e três vírgula dois por cento mais barato</strong>. [PAUSA]</p><p>Em três anos, nosso <strong>TCO</strong> é de <strong>dezoito vírgula oitenta e seis milhões</strong> contra <strong>cento e vinte milhões</strong> evitados: <strong>VPL</strong> de <strong>oitenta vírgula cinquenta e cinco milhões</strong>, <strong>ROI realizado de seis vírgula quatro vezes</strong> e <strong>payback em dois vírgula três meses</strong>. Mesmo no <strong>cenário conservador</strong>, cortando a frequência pela metade, o <strong>ROI ainda é de dois vírgula trinta e nove vezes</strong>, e <strong>menos de quatro horas</strong> de parada evitada pagam o Ano 1 inteiro. Separadamente, no badge violeta, o retorno sobre a exposição anual chega a <strong>quarenta e sete vezes</strong> — implantado em <strong>noventa dias</strong>, com tap passivo e <strong>zero parada operacional</strong>.</p>
+    </div>
+    <details class="qa-box">
+      <summary>🛡️ Q&A Rápido deste Slide: Por que 6,4× num lugar e 47× no outro? Não é contradição?</summary>
+      <div class="qa-body"><p>São métricas diferentes e mantidas separadas: <strong>6,36× (6,4×)</strong> é o <strong>ROI Realizado em 3 anos</strong> (R$ 120M ÷ R$ 18,86M TCO). Já <strong>46,95× (47×)</strong> é o <strong>ROI sobre Exposição no Ano 1</strong> (R$ 354M de risco anual ÷ R$ 7,54M desembolso Ano 1).</p></div>
+    </details>
+  </section>
+
+  <section class="slide-card" id="slide-09">
+    <div class="slide-head">
+      <span class="badge">SLIDE 09</span>
+      <span class="time-pill">⏱ 11:47 – 12:02</span>
+    </div>
+    <div class="ato-tag">Ato 4.1 · Demo ao Vivo Finance-CyberSec (15s)</div>
+    <h2 class="slide-title">Finance-CyberSec — Profit Matrix &amp; Curva 36M</h2>
+    <figure class="shot-wrap">
+      <img src="./pitchdeck.prod/assets/screenshots/slide_09.png" alt="Slide 09 — Finance-CyberSec — Profit Matrix &amp; Curva 36M" loading="lazy" onclick="openZoom(this.src)" />
+      <figcaption>Toque na imagem para ampliar · <a href="./pitchdeck.prod/#slide-9" target="_blank">Abrir Slide ao Vivo ↗</a></figcaption>
+    </figure>
+    <div class="outline-box">
+      <div class="box-label">📌 OUTLINE & PISTA VISUAL</div>
+      <p>Iframe ao vivo petroshield-hub.netlify.app/petroshield-finance/ (15s) — Base auditada em Python (Zero-Mock).</p>
+    </div>
+    <div class="speech-box">
+      <div class="box-label">🎙️ TELEPROMPTER (TEXTO FALADO)</div>
+      <p>[→ SLIDE 09 · ATIVAR LIVE 15s] E aqui está essa conta rodando ao vivo no <strong>Finance-CyberSec</strong>, com zero dados fictícios e base auditada em Python, traduzindo cada bloqueio técnico em capital protegido para o CFO.</p>
+    </div>
+    <details class="qa-box">
+      <summary>🛡️ Q&A Rápido deste Slide: Os números do dashboard são mockados?</summary>
+      <div class="qa-body"><p>Zero mock. Tudo é gerado deterministicamente pelo script <code>build_financial_model.py --verify</code> (<code>ALL ASSERTIONS PASSED</code>) com taxa WACC de 12% ao ano.</p></div>
+    </details>
+  </section>
+
+  <section class="slide-card" id="slide-10">
+    <div class="slide-head">
+      <span class="badge">SLIDE 10</span>
+      <span class="time-pill">⏱ 12:02 – 12:17</span>
+    </div>
+    <div class="ato-tag">Ato 4.2 (A) · Showcase Tech Docs (3 páginas · 15s)</div>
+    <h2 class="slide-title">Tech Docs — Implantação 90d &amp; 43,92 TB/mês</h2>
+    <figure class="shot-wrap">
+      <img src="./pitchdeck.prod/assets/screenshots/slide_10.png" alt="Slide 10 — Tech Docs — Implantação 90d &amp; 43,92 TB/mês" loading="lazy" onclick="openZoom(this.src)" />
+      <figcaption>Toque na imagem para ampliar · <a href="./pitchdeck.prod/#slide-10" target="_blank">Abrir Slide ao Vivo ↗</a></figcaption>
+    </figure>
+    <div class="outline-box">
+      <div class="box-label">📌 OUTLINE & PISTA VISUAL</div>
+      <p>Iframe ao vivo petroshield-tech-docs.netlify.app (3 páginas · 15s — Design System + curva de implementação).</p>
+    </div>
+    <div class="speech-box">
+      <div class="box-label">🎙️ TELEPROMPTER (TEXTO FALADO)</div>
+      <p>[→ SLIDE 10 · ATIVAR LIVE 15s] Fechando a engenharia por trás do roadmap de noventa dias: no portal <strong>petroshield-tech-docs</strong>, deixamos o Design System, a curva de implementação e o dimensionamento real para <strong>43,92 terabytes por mês</strong>.</p>
+    </div>
+    <details class="qa-box">
+      <summary>🛡️ Q&A Rápido deste Slide: 90 dias não é rápido demais para a Petrobras?</summary>
+      <div class="qa-body"><p>Seria desenvolvendo do zero (18 meses). Como integramos <strong>4 camadas COTS</strong> em tap passivo, são 30d de diagnóstico, 30d de integração e 30d de operação assistida com zero parada.</p></div>
+    </details>
+  </section>
+
+  <section class="slide-card" id="slide-11">
+    <div class="slide-head">
+      <span class="badge">SLIDE 11</span>
+      <span class="time-pill">⏱ 12:17 – 12:27</span>
+    </div>
+    <div class="ato-tag">Ato 4.2 (B) · Showcase Archify System (2 páginas · 10s)</div>
+    <h2 class="slide-title">Archify System — Topologia COTS</h2>
+    <figure class="shot-wrap">
+      <img src="./pitchdeck.prod/assets/screenshots/slide_11.png" alt="Slide 11 — Archify System — Topologia COTS" loading="lazy" onclick="openZoom(this.src)" />
+      <figcaption>Toque na imagem para ampliar · <a href="./pitchdeck.prod/#slide-11" target="_blank">Abrir Slide ao Vivo ↗</a></figcaption>
+    </figure>
+    <div class="outline-box">
+      <div class="box-label">📌 OUTLINE & PISTA VISUAL</div>
+      <p>Iframe local cybersec_archify_system/index.html (2 páginas · 10s).</p>
+    </div>
+    <div class="speech-box">
+      <div class="box-label">🎙️ TELEPROMPTER (TEXTO FALADO)</div>
+      <p>[→ SLIDE 11 · ATIVAR LIVE 10s] No <strong>Archify</strong>, a topologia visual completa das nossas camadas COTS.</p>
+    </div>
+    <details class="qa-box">
+      <summary>🛡️ Q&A Rápido deste Slide: Existe aprisionamento tecnológico (vendor lock-in)?</summary>
+      <div class="qa-body"><p>Zero. Cada camada usa padrão aberto/COTS (MDM, OAuth2/TPM, FastAPI, LangGraph, Kafka), permitindo trocar qualquer peça sem refazer o projeto.</p></div>
+    </details>
+  </section>
+
+  <section class="slide-card" id="slide-12">
+    <div class="slide-head">
+      <span class="badge">SLIDE 12</span>
+      <span class="time-pill">⏱ 12:27 – 12:37</span>
+    </div>
+    <div class="ato-tag">Ato 4.2 (C) · Slide Duplo: Knowledge Graph + /docs/ (10s)</div>
+    <h2 class="slide-title">Knowledge Graph &amp; Documentação Viva</h2>
+    <figure class="shot-wrap">
+      <img src="./pitchdeck.prod/assets/screenshots/slide_12.png" alt="Slide 12 — Knowledge Graph &amp; Documentação Viva" loading="lazy" onclick="openZoom(this.src)" />
+      <figcaption>Toque na imagem para ampliar · <a href="./pitchdeck.prod/#slide-12" target="_blank">Abrir Slide ao Vivo ↗</a></figcaption>
+    </figure>
+    <div class="outline-box">
+      <div class="box-label">📌 OUTLINE & PISTA VISUAL</div>
+      <p>Slide Duplo: Pitch Knowledge Graph (esquerda) + Documentação Viva /docs/ (direita).</p>
+    </div>
+    <div class="speech-box">
+      <div class="box-label">🎙️ TELEPROMPTER (TEXTO FALADO)</div>
+      <p>[→ SLIDE 12 · ATIVAR LIVE 10s] E neste último slide duplo, o <strong>Pitch Knowledge Graph</strong> ao lado da nossa <strong>Documentação Viva (<code>/docs/</code>)</strong>, conectando cada caso real à arquitetura e ao modelo financeiro. [PAUSA]</p>
+    </div>
+    <details class="qa-box">
+      <summary>🛡️ Q&A Rápido deste Slide: Como usar este slide no Q&amp;A?</summary>
+      <div class="qa-body"><p>Se a banca pedir memória de cálculo ou referência acadêmica, clique em <code>Nova Aba ↗</code> no <code>/docs/</code> ou no grafo.</p></div>
+    </details>
+  </section>
+
+  <section class="slide-card" id="slide-13">
+    <div class="slide-head">
+      <span class="badge">SLIDE 13</span>
+      <span class="time-pill">⏱ 12:37 – 15:00</span>
+    </div>
+    <div class="ato-tag">Vídeo 2 (2:00) + Encerramento &amp; Q&amp;A (23s)</div>
+    <h2 class="slide-title">PetroShield / AxeGuard — Obrigado &amp; Q&amp;A</h2>
+    <figure class="shot-wrap">
+      <img src="./pitchdeck.prod/assets/screenshots/slide_13.png" alt="Slide 13 — PetroShield / AxeGuard — Obrigado &amp; Q&amp;A" loading="lazy" onclick="openZoom(this.src)" />
+      <figcaption>Toque na imagem para ampliar · <a href="./pitchdeck.prod/#slide-13" target="_blank">Abrir Slide ao Vivo ↗</a></figcaption>
+    </figure>
+    <div class="outline-box">
+      <div class="box-label">📌 OUTLINE & PISTA VISUAL</div>
+      <p>Napkin Síntese PetroShield + Player YouTube (2:00) + Atalhos rápidos de Q&amp;A.</p>
+    </div>
+    <div class="speech-box">
+      <div class="box-label">🎙️ TELEPROMPTER (TEXTO FALADO)</div>
+      <p>[→ SLIDE 13] De cento e noventa e sete dias para doze segundos. Encerro deixando vocês com dois minutos da nossa operação completa em ação.</p><p><strong>[▶ PLAY VÍDEO FINAL — 2:00 (12:37 – 14:37)]</strong></p><p>[14:37 – 15:00] Muito obrigado à banca pela atenção. Toda a arquitetura, o modelo em Python e a documentação viva estão abertos aqui nos atalhos de Q&amp;A para qualquer aprofundamento. Estou à disposição.</p>
+    </div>
+    <details class="qa-box">
+      <summary>🛡️ Q&A Rápido deste Slide: Frase de saída se não souber um detalhe ultra-específico</summary>
+      <div class="qa-body"><p>Excelente ponto. Tenho o detalhamento exato desse parâmetro documentado no portal <code>/docs/</code> e no modelo em Python; para não chutar fora da nossa base auditada, posso abrir aqui ou enviar a memória de cálculo exata logo após a sessão.</p></div>
+    </details>
+  </section>
+
+    <article class="annex-card" id="anexo-enciclopedia">
+      <div class="box-label">📘 ANEXO A — LEITURA DE SUPORTE</div>
+      <h2>07 — Enciclopédia de Bolso: Siglas, Camadas &amp; Fundamentos (Leitura no Celular)</h2><blockquote><strong>Para ler amanhã de manhã em 15 minutos:</strong> Tudo que fica <em>fora</em> do teleprompter, mas garante domínio absoluto caso a banca pergunte <em>"o que significa essa sigla?"</em> ou <em>"como isso funciona por baixo dos panos?"</em>.</blockquote><hr><h3>1. Por que "Camada 7"? (As 7 Camadas do Modelo OSI em 30 Segundos)</h3><p>A rede de computadores é dividida em <strong>7 camadas</strong> (Modelo OSI), do cabo físico até o aplicativo que o humano usa:</p><ul><li><strong>Camadas 1 e 2 (Física / Enlace):</strong> Cabos, Wi-Fi, placa de rede.</li><li><strong>Camadas 3 e 4 (Rede / Transporte — IP e Porta):</strong> Onde mora o <strong>Firewall Tradicional</strong>. Ele só enxerga o <em>envelope</em> (quem manda, para qual IP e qual porta, como a porta 443 da internet). Se o crachá/porta for permitido, ele abre a cancela sem ler o que está dentro.</li><li><strong>Camadas 5 e 6 (Sessão / Apresentação):</strong> Controle de conexão e criptografia (HTTPS/TLS).</li><li><strong>Camada 7 (Aplicação — L7):</strong> Onde mora o <strong>nosso Proxy DLP L7</strong>. Aqui o sistema enxerga o <strong>conteúdo real da carta</strong> — o texto, o comando de voz transcrito, o prompt enviado para a IA ou o arquivo sendo transferido. É por isso que ele consegue trocar <code>"Plataforma P-74"</code> por <code>[ATIVO_RESTRITO]</code> em <strong>14 ms</strong>.</li></ul><hr><h3>2. Quais são os Níveis do SOC (L1, L2, L3) vs. Nosso SOC AI-Native?</h3><p><strong>SOC</strong> = <em>Security Operations Center</em> (Centro de Operações de Segurança — a torre de controle 24/7).</p><p>Num SOC tradicional, o trabalho é dividido em 3 níveis humanos:</p><ul><li><strong>Nível 1 (L1 — Triagem):</strong> O analista júnior que olha os <strong>10.000+ alertas por dia</strong> tentando separar alarme falso de ataque real. É aqui que nasce a <strong>paralisia cognitiva</strong> (<code>197 dias</code> global / <code>322 dias</code> Brasil).</li><li><strong>Nível 2 (L2 — Investigação):</strong> Analista pleno que recebe incidentes escalados do L1, cruza logs, verifica se houve movimentação lateral e contém a máquina.</li><li><strong>Nível 3 (L3 — Threat Hunting &amp; Resposta Crítica):</strong> Especialista sênior que caça ameaças ocultas, faz engenharia reversa e cria novas regras de defesa.</li></ul><p><strong>Como o PetroShield / AxeGuard resolve:</strong> Nossos <strong>6 agentes autônomos em LangGraph</strong> (<em>Supervisor, Edge_DLP, Threat_Hunter, RAG_Intel, Recovery_Engine, CLevel_Reporter</em>) absorvem <strong>100% do ruído do L1 e 80% do L2 em 12 segundos</strong>, gravam lições na memória <strong>RAG</strong> (<em>self-healing</em>) e escalam apenas os <strong>20% críticos</strong> já mastigados para o <strong>olhar crítico humano (HITL)</strong> aprovar.</p><hr><h3>3. SIEM vs. SOAR vs. PetroShield / AxeGuard (Como Comparar em 20 Segundos)</h3><ul><li><strong>SIEM</strong> (<em>Security Information and Event Management</em> — Gerenciamento de Informações e Eventos de Segurança):</li><li><em>O que é:</em> Um <strong>cofre gigante de logs</strong> (ex.: Splunk, Microsoft Sentinel).</li><li><em>O problema:</em> Cobra por <strong>volume bruto armazenado</strong> (<code>R$ 56.922/TB</code> na escala da Petrobras), não entende contexto semântico de O&amp;G nem óculos XR, e joga milhares de alertas sem contexto no colo do humano.</li><li><strong>SOAR</strong> (<em>Security Orchestration, Automation and Response</em> — Orquestração, Automação e Resposta de Segurança):</li><li><em>O que é:</em> Um <strong>robô de regras rígidas ("SE X, ENTÃO Y")</strong> acoplado ao SIEM.</li><li><em>O problema:</em> Se o atacante muda uma vírgula (ex.: troca FTP por DNS-over-HTTPS), o playbook rígido do SOAR falha ou gera falsos positivos.</li><li><strong>PetroShield / AxeGuard (SOC AI-Native + DLP na Borda):</strong></li><li><em>Por que vence:</em> Filtra o ruído <strong>na borda</strong> antes de armazenar (derrubando o custo para <strong><code>R$ 9.563/TB</code></strong> — <strong><code>-83,2%</code></strong>) e substitui scripts rígidos por <strong>agentes com RAG <em>self-healing</strong></em> que aprendem com cada validação humana (<strong><code>&lt;5%</code> falsos positivos</strong>).</li></ul><hr><h3>4. O Mundo Real da Petrobras (Os 4 Ativos + SCADA/OT/PLC)</h3><ul><li><strong>Plataforma P-74:</strong> Navio-plataforma (<strong>FPSO</strong> — <em>Floating Production Storage and Offloading</em>) da Petrobras operando no <strong>pré-sal</strong> (campo de Búzios / área de cessão onerosa), referência em alta produção offshore.</li><li><strong>FPSO P-93:</strong> Unidade offshore de nova geração modelada na <strong>Bacia de Santos</strong>.</li><li><strong>REPLAN:</strong> <strong>Refinaria de Paulínia (SP)</strong> — a <strong>maior refinaria do Brasil</strong> em capacidade de processamento.</li><li><strong>REDUC:</strong> <strong>Refinaria Duque de Caxias (RJ)</strong> — uma das maiores e mais complexas do país (lubrificantes, combustíveis, gás).</li><li><strong>SCADA</strong> (<em>Supervisory Control and Data Acquisition</em> — Controle Supervisório e Aquisição de Dados): O "cérebro/painel nervoso" industrial que mede pressão, temperatura e abre/fecha válvulas, bombas e turbinas em tempo real.</li><li><strong>OT</strong> (<em>Operational Technology</em> — Tecnologia Operacional): A rede física da planta industrial (onde vivem o SCADA e os <strong>PLCs</strong> — <em>Programmable Logic Controllers</em>, os computadores industriais que acionam válvulas).</li><li><strong>IT</strong> (<em>Information Technology</em> — Tecnologia da Informação): A rede de escritório (e-mails, ERP, notebooks, faturamento).</li></ul><hr><h3>5. Dicionário Literal Completo (A–Z) — Todas as Siglas dos 13 Slides</h3><div class="table-wrap"><table><thead><tr><th>Sigla</th><th>Nome Literal (Inglês)</th><th>Tradução Literal (Português)</th><th>Explicação Humana em 1 Frase</th></tr></thead><tbody><tr><td><strong>ANP</strong></td><td><em>Agência Nacional do Petróleo</em></td><td>Agência Nacional do Petróleo, Gás Natural e Biocombustíveis</td><td>Regulador brasileiro do setor (Res. 882/2022 exige governança em infraestrutura crítica).</td></tr><tr><td><strong>COTS</strong></td><td><em>Commercial Off-The-Shelf</em></td><td>Comercial Pronto de Prateleira</td><td>Tecnologias maduras de mercado integradas em 90 dias, sem inventar hardware nem gerar <em>vendor lock-in</em>.</td></tr><tr><td><strong>DLP</strong></td><td><em>Data Loss Prevention</em></td><td>Prevenção contra Perda de Dados</td><td>Alfândega inteligente que impede segredos (P-74, senhas, CPF) de saírem da empresa.</td></tr><tr><td><strong>DoH</strong></td><td><em>DNS-over-HTTPS</em></td><td>DNS sobre HTTPS</td><td>Disfarça dados roubados dentro de consultas normais e criptografadas de endereço web (porta 443).</td></tr><tr><td><strong>EAL</strong></td><td><em>Expected Annual Loss</em></td><td>Perda Anual Esperada</td><td>Quanto a empresa espera perder por ano (<code>Custo do Incidente × Frequência Anual</code>). Base 3a = <code>R$ 120M</code>.</td></tr><tr><td><strong>HITL</strong></td><td><em>Human-in-the-Loop</em></td><td>Humano no Circuito</td><td>Governança onde a IA resolve 80% do ruído e o analista humano aprova os 20% críticos.</td></tr><tr><td><strong>LGPD</strong></td><td><em>Lei Geral de Proteção de Dados</em></td><td>Lei Geral de Proteção de Dados (Lei 13.709/2018)</td><td>Lei brasileira com multas de até 2% do faturamento (teto R$ 50M/infração) por vazamento de dados pessoais.</td></tr><tr><td><strong>MDM</strong></td><td><em>Mobile Device Management</em></td><td>Gerenciamento de Dispositivos Móveis</td><td>Controle remoto corporativo que trava os <code>180 óculos XR</code> em modo quiosque (só roda app assinado).</td></tr><tr><td><strong>MFA</strong></td><td><em>Multi-Factor Authentication</em></td><td>Autenticação Multifator</td><td>Exige algo que você sabe (senha) + algo que você tem/é (biometria/token).</td></tr><tr><td><strong>MITRE ATT&amp;CK</strong></td><td><em>Adversarial Tactics, Techniques &amp; Common Knowledge</em></td><td>Táticas, Técnicas e Conhecimento Comum Adversário</td><td>Enciclopédia mundial que mapeia cada passo dado por hackers (ex.: <code>T0831</code> controle industrial, <code>T1078</code> conta válida).</td></tr><tr><td><strong>MTTD</strong></td><td><em>Mean Time to Detect</em></td><td>Tempo Médio de Detecção</td><td>Quanto tempo o invasor fica escondido antes do alarme tocar (<code>197d</code> global / <code>322d</code> BR → <code>12s</code> no AxeGuard).</td></tr><tr><td><strong>OAuth 2.0 + PKCE</strong></td><td><em>Open Authorization + Proof Key for Code Exchange</em></td><td>Autorização Aberta com Prova Criptográfica</td><td>Login via <strong>QR Code</strong> aprovado por biometria no celular (zero senha digitada no ar nos óculos XR).</td></tr><tr><td><strong>RAG</strong></td><td><em>Retrieval-Augmented Generation</em></td><td>Geração Aumentada por Recuperação</td><td>Memória vetorial compartilhada que permite aos agentes e humanos consultarem lições passadas e fazerem <em>self-healing</em>.</td></tr><tr><td><strong>ROI</strong></td><td><em>Return on Investment</em></td><td>Retorno sobre Investimento</td><td>Quantas vezes o ganho paga o investimento (<code>6,36×</code> realizado em 3 anos; <code>46,95×</code> sobre exposição no Ano 1).</td></tr><tr><td><strong>SBOM</strong></td><td><em>Software Bill of Materials</em></td><td>Lista de Materiais de Software</td><td>"Rótulo nutricional" criptográfico do software — garante que nenhuma biblioteca veio adulterada.</td></tr><tr><td><strong>TCO</strong></td><td><em>Total Cost of Ownership</em></td><td>Custo Total de Propriedade</td><td>Setup inicial (<code>R$ 2,5M</code>) + mensalidades (<code>R$ 420k/mês</code> com +8%/ano) somados em 3 anos = <code>R$ 18,86M</code>.</td></tr><tr><td><strong>TPM 2.0</strong></td><td><em>Trusted Platform Module</em></td><td>Módulo de Plataforma Confiável</td><td>Chip físico soldado na placa do óculos XR; prende o token ao aparelho (se copiarem, não roda fora).</td></tr><tr><td><strong>UEBA</strong></td><td><em>User and Entity Behavior Analytics</em></td><td>Análise Comportamental de Usuários e Entidades</td><td>Detecta anomalia mesmo com senha certa (ex.: conta que baixa 10 MB/dia tentando tirar 90 GB às 3h).</td></tr><tr><td><strong>VPL (NPV)</strong></td><td><em>Valor Presente Líquido</em></td><td><em>Net Present Value</em></td><td>Lucro líquido de 3 anos trazido a valor de hoje descontado pelo WACC (<code>R$ 80,55M</code>).</td></tr><tr><td><strong>VPN</strong></td><td><em>Virtual Private Network</em></td><td>Rede Privada Virtual</td><td>Túnel criptografado de acesso remoto corporativo (quando sem MFA, vira porta de entrada de invasores).</td></tr><tr><td><strong>WACC</strong></td><td><em>Weighted Average Cost of Capital</em></td><td>Custo Médio Ponderado de Capital</td><td>Taxa mínima de atratividade (<code>12% ao ano</code> nominal em BRL) usada para descontar o VPL com rigor de conselho.</td></tr><tr><td><strong>XR</strong></td><td><em>Extended Reality</em></td><td>Realidade Estendida</td><td>Guarda-chuva que inclui AR/VR (óculos inteligentes como HoloLens/RealWear usados mãos-livres em plataformas).</td></tr></tbody></table></div>
+    </article>
+
+    <article class="annex-card" id="anexo-pegadinhas">
+      <div class="box-label">🛡️ ANEXO B — BLINDAGEM DE BANCA</div>
+      <h3>2. Top 5 Perguntas "Pegadinha" da Banca (Respostas de Bolso)</h3><ul><li><strong>"Por que não usar apenas Palo Alto, CrowdStrike ou Microsoft Sentinel?"</strong></li><li><em>Resposta:</em> <em>"Eles protegem notebooks de escritório, mas não fazem attestation de chip <strong>TPM 2.0</strong> em <strong>180 óculos XR</strong>, não têm DLP semântico de O&amp;G e custam <strong><code>R$ 56.922/TB</code></strong> contra nossos <strong><code>R$ 9.563/TB</code></strong> (<code>-83,2%</code>)."</em></li><li><strong>"E se a plataforma offshore perder internet (queda de satélite VSAT)?"</strong></li><li><em>Resposta:</em> <em>"MDM Kiosk, validação TPM 2.0 e Regex do Proxy L7 rodam <strong>localmente na borda</strong>. Mesmo offline, nenhum app clandestino abre e nenhum segredo sai; os logs ficam em buffer e sincronizam quando o link volta."</em></li><li><strong>"E se os ataques forem muito mais raros do que o cenário base?"</strong></li><li><em>Resposta:</em> <em>"Testamos o <strong>cenário conservador</strong> (metade da frequência, <code>F=0,20</code>, incidente de <code>R$ 75M</code>): o projeto ainda entrega <strong>ROI de <code>2,39×</code></strong> e payback em <strong>6 meses</strong>. E bastam <strong>menos de 4 horas (<code>3,98h</code>)</strong> de parada evitada para pagar o primeiro ano inteiro."</em></li><li><strong>"Os dados da Petrobras vão treinar o ChatGPT ou Gemini público?"</strong></li><li><em>Resposta:</em> <em>"Jamais. Primeiro o Proxy DLP L7 mascara o segredo em <code>14ms</code>; segundo, o texto limpo vai exclusivamente para um <strong>Enclave Privado em VNet isolada</strong> com cláusula contratual de retenção zero (</em>No-Train B2B<em>)."</em></li><li><strong>E se a banca fizer uma pergunta ultra-específica que você não sabe de cabeça?</strong></li><li><em>Frase de ouro executiva:</em> <em>"Excelente ponto. Eu tenho o detalhamento técnico exato desse parâmetro documentado no nosso portal <code>/docs/</code> e no modelo em Python; para não chutar um número fora da nossa base auditada, posso abrir aqui na tela ou te enviar a memória de cálculo exata logo após a sessão."</em> (Isso mostra maturidade científica e rigor — bancas adoram!).</li></ul>
+    </article>
+
+    <article class="annex-card" id="anexo-analogias">
+      <div class="box-label">💡 ANEXO C — REPERTÓRIO DIDÁTICO</div>
+      <h3>0. As 5 Analogias-Mestre (A "Aura" Didática para Bancas Não-Técnicas &amp; Executivos)</h3><p>Use estas 5 imagens mentais sempre que explicar a arquitetura ou responder perguntas:</p><ul><li><strong>"Cancela de Estacionamento vs. Fiscal Rígido vs. Alfândega Inteligente" (Firewall vs. DLP Tradicional vs. Proxy DLP L7):</strong></li><li><strong>Firewall tradicional</strong> = <em>cancela de estacionamento</em>: só olha a placa e o destino (IP/porta). Se o carro tem crachá válido, a cancela sobe — ele nunca olha o porta-malas.</li><li><strong>DLP tradicional</strong> = <em>fiscal rígido com lista fixa</em>: vê qualquer palavra suspeita e trava a fila inteira (~15% de falsos positivos que param a operação).</li><li><strong>Nosso Proxy DLP L7 (<code>14ms</code>)</strong> = <em>alfândega inteligente com scanner de contexto</em>: faz substituição atômica (<em>forward clean</em> — troca <code>P-74</code> por <code>[ATIVO_RESTRITO]</code>), entrega a resposta ao engenheiro sem atraso e derruba falsos positivos para <strong><code>&lt;5%</code></strong>.</li><li><strong>"O Caminhão Barrado vs. Os Envelopes Lacrados" (Como <code>90 GB</code> vazaram via DNS-over-HTTPS / DoH):</strong></li><li>A empresa coloca seguranças fortes na doca para barrar caminhões carregados (FTP/uploads óbvios). O invasor pica a planta do pré-sal em milhares de tirinhas de <code>50 MB</code>, coloca em <strong>envelopes lacrados de "carta comercial comum"</strong> (consultas <strong>DoH</strong> criptografadas na porta 443) e despacha pelo correio interno durante 72 horas (<code>1,25 GB/h</code>). Nenhum segurança abre carta comum — até que o <strong>Channel Inspector + UEBA (3-sigma)</strong> percebe o volume anômalo e corta em <code>12s</code>.</li><li><strong>"O Caminhão da Lavanderia e a Porta Sem Corta-Fogo" (Supply Chain <code>62%</code> + IT encostando em OT/SCADA):</strong></li><li>Não adianta blindar a porta da frente da fortaleza se o <strong>caminhão terceirizado da lavanderia</strong> entra pelos fundos com crachá livre (<code>62%</code> dos ataques em energia). E deixar a rede de escritório (<strong>IT</strong>) encostar na rede industrial (<strong>OT/SCADA</strong>) é construir um prédio <strong>sem porta corta-fogo</strong> entre o almoxarifado e a sala de caldeiras.</li><li><strong>"Torre de Controle com Memória Fotográfica e Piloto Automático Supervisionado" (SOC AI-Native + RAG <em>Self-Healing</em> + HITL):</strong></li><li>O SOC tradicional sofre de paralisia cognitiva diante de <code>10.000+</code> alertas/dia (<code>197d</code> global / <code>322d</code> BR). Nosso SOC AI-Native tem <strong>6 agentes LangGraph</strong> ligados a uma <strong>Memória Vetorial RAG compartilhada</strong> (<em>Lessons-Learnt Writeback</em>): cada falso positivo ou ataque real torna o sistema <strong>antifrágil</strong> (<em>self-healing</em>). A IA resolve <strong>80% automaticamente</strong> e escala os <strong>20% críticos</strong> para o portão humano (<strong>HITL</strong>: <em>Approve / Modify / Reject</em>).</li><li><strong>"Apólice de Seguro com Retorno Positivo" (Assimetria Financeira para o CFO):</strong></li><li>Economizar R$ 5 mil/mês em monitoramento gera a <em>Cascata da Dívida Técnica</em> que termina numa paralisia de R$ 55M+. Com o PetroShield, <strong>1 único incidente conservador (<code>R$ 75M</code>)</strong> paga <strong>9,95×</strong> o Ano 1 em <code>36,7 dias</code>, e <strong>menos de 4 horas (<code>3,98h</code>)</strong> de parada evitada pagam o primeiro ano inteiro.</li></ul><hr>
+    </article>
   </main>
 
+  <div id="zoomModal" onclick="this.classList.remove('open')">
+    <img id="zoomImg" src="" alt="Slide ampliado" />
+  </div>
+
   <script>
-    const TRACKS = {
-      '3m': {
-        label: '3:00 Min Final (+ 2:00 Vídeo = 5:00 Total)',
-        totalTime: '180s (3:00)',
-        words: '344 palavras (~2,4 pal/s)',
-        iframes: '4 Inserções Ao Vivo',
-        segments: [
-          { slide: 1, time: '0:00 – 0:38', title: 'Prólogo Global & Bacia de Campos', intonation: 'Grave e incisivo · pausa 0,5s em 322', justification: 'Abre com dor (197d/322d BR), cita atacantes reais (Sandworm, DarkSide, Everest/SA Exploration) e prejuízo (US$ 15-25M).', spoken: 'Cento e noventa e sete dias para descobrir uma invasão — no Brasil, trezentos e vinte e dois. Foi assim que o grupo russo Sandworm causou dez bilhões no NotPetya, o DarkSide parou a Colonial Pipeline via VPN sem segundo fator, e em novembro de 2025 o Everest invadiu a SA Exploration na Bacia de Campos, vazando noventa gigabytes sísmicos em setenta e duas horas: até vinte e cinco milhões de dólares de impacto.' },
-          { slide: 7, time: '0:38 – 0:54', title: 'LIVE DEMO 01 · Hub + SOC-sys', iframe: 'https://petroshield-hub.netlify.app/ (+ /soc-sys/)', intonation: 'Direto ao alternar Hub -> SOC-sys', justification: 'Prova visibilidade imediata do SOC antes de explicar a arquitetura.', spoken: 'Para fechar essa cegueira, nosso Hub PetroShield unifica três módulos ao vivo. Aqui no SOC-sys, nosso SOC — Centro de Operações de Segurança — monitora pacotes e anomalias de infraestrutura em tempo real.' },
-          { slide: 12, time: '0:54 – 1:34', title: 'Mecanismo 4 Camadas & LIVE DEMO 02 · AXE-Guard', iframe: 'https://petroshield-hub.netlify.app/axe-guard/', intonation: 'Didático nos 4 passos · traduzindo cada sigla na hora', justification: 'Explica MDM, QR+TPM, Proxy DLP ("alfândega") e SOC Agêntico (12s) validado nos logs ao vivo.', spoken: 'Com óculos XR em plataformas, o risco multiplica. O PetroShield fecha todas as camadas em noventa dias: MDM trava o aparelho; QR Code com chip TPM impede cópia de sessão; Proxy DLP mascara segredos como P-74 e senhas antes da IA privada; e nosso SOC Agêntico cruza a matriz MITRE para isolar redes industriais SCADA em doze segundos. Vejam ao vivo no AXE-Guard os seis agentes neutralizando ameaças.' },
-          { slide: 15, time: '1:34 – 2:24', title: 'LIVE DEMO 03 · Finance-CyberSec (3 Abas CTO)', iframe: 'https://petroshield-hub.netlify.app/petroshield-finance/', intonation: 'Executivo de CTO · destacando 6,4x, 2,3m e -83,2%/TB', justification: 'Sustenta viabilidade financeira e volume real (43,92 TB/mês) sem dados mockados.', spoken: 'E a conta fecha no Finance-CyberSec, com zero dados mockados. Na Aba Financeira, TCO em três anos de R$ 18,86M contra R$ 120M evitados: VPL de R$ 80,55M, ROI 6,4x e payback em 2,3 meses. Na Aba Negócio/XR, o proxy mascara a P-74 na hora entre 180 óculos. Na Aba Infra IT, processamos 43,92 TB/mês a R$ 9.563/TB — 83% mais barato que um SIEM legado.' },
-          { slide: 22, time: '2:24 – 3:00', title: '47×, LIVE DEMO 04 · Docs & Deixa Vídeo 2:00', iframe: 'https://petroshield-hub.netlify.app/docs/', intonation: 'Punch final + deixa cronometrada para o vídeo', justification: 'Fecha com 47×, roadmap 90d, documentação viva e entrega para o vídeo pronto.', spoken: 'Isso representa quarenta e sete vezes de retorno sobre exposição no primeiro ano, implantação em noventa dias e documentação viva completa publicada aqui no portal. De cento e noventa e sete dias para doze segundos. Agora, assistam em dois minutos à nossa operação completa em ação.' }
-        ]
-      },
-      '5m': {
-        label: '5:00 Min Treino Solo (Cadência & Dicção)',
-        totalTime: '300s (5:00)',
-        words: '603 palavras (~2,4 pal/s)',
-        iframes: '4 Inserções Ao Vivo',
-        segments: [
-          { slide: 1, time: '0:00 – 0:55', title: 'Prólogo Global & Engenharia Reversa Campos', intonation: 'Firme · enfatizar 62% via terceiros', justification: 'Conecta NotPetya, SolarWinds, Norsk Hydro e Colonial à SA Exploration, Oceânica e OceanPact.', spoken: '197 dias global, 322 no Brasil; 62% via fornecedores. Sandworm (US$ 10B+ NotPetya), APT29 (US$ 100M+ SolarWinds), Norsk Hydro (US$ 70M+), Colonial Pipeline (VPN sem MFA). Em nov/2025, Everest invadiu a SA Exploration e exfiltrou 90 GB da Bacia de Campos via DoH (US$ 15-25M).' },
-          { slide: 7, time: '0:55 – 1:20', title: 'LIVE DEMO 01 · Hub + SOC-sys', iframe: 'https://petroshield-hub.netlify.app/ (+ /soc-sys/)', intonation: 'Objetivo', justification: 'Mostra o monitoramento contínuo do SOC.', spoken: 'No Hub PetroShield abrimos o SOC-sys: nosso Centro de Operações de Segurança monitorando pacotes e anomalias em tempo real.' },
-          { slide: 12, time: '1:20 – 2:15', title: '4 Camadas COTS + LIVE DEMO 02 · AXE-Guard', iframe: 'https://petroshield-hub.netlify.app/axe-guard/', intonation: 'Didático', justification: 'Detalha MDM+SBOM, QR+TPM, Proxy DLP 14ms, Enclave e LangGraph.', spoken: 'MDM Kiosk + SBOM, OAuth2 QR com chip TPM 2.0, Proxy DLP L7 mascarando P-74 em 14ms antes do Enclave privado, e SOC Agêntico LangGraph isolando SCADA em 12 segundos — como veem ao vivo no AXE-Guard.' },
-          { slide: 15, time: '2:15 – 3:45', title: 'LIVE DEMO 03 · Finance-CyberSec (3 Abas CTO)', iframe: 'https://petroshield-hub.netlify.app/petroshield-finance/', intonation: 'Executivo', justification: 'Percorre com calma as 3 abas CTO sem mock.', spoken: 'No Finance-CyberSec: Aba 1 Financeira (TCO R$ 18,86M vs R$ 120M evitados, VPL R$ 80,55M, ROI 6,4x, payback 2,3 meses); Aba 2 Negócio/XR (sandbox DLP ao vivo na P-74 entre 180 XR); Aba 3 Infra IT (R$ 2,5M setup, R$ 420k/mês, 43,92 TB/mês a R$ 9.563/TB, -83,2% vs SIEM).' },
-          { slide: 22, time: '3:45 – 5:00', title: 'Lean Canvas, 47× & LIVE DEMO 04 · Docs Vivos', iframe: 'https://petroshield-hub.netlify.app/docs/', intonation: 'Confiante', justification: 'Apresenta 5,9 TB -> 4 MB, 47× e roadmap 90d.', spoken: '5,9 TB reduzidos a 4 MB, ROI de exposição 47x no Ano 1, roadmap de 90 dias e Documentação Viva no portal /docs/. De 197 dias para 12 segundos.' }
-        ]
-      },
-      '10m': {
-        label: '10:00 Min Master (YouTube / TTS / Hyperframes)',
-        totalTime: '600s (10:00)',
-        words: '1.641 palavras (~2,3 pal/s)',
-        iframes: '4 Inserções Ao Vivo',
-        segments: [
-          { slide: 1, time: '0:00 – 1:15', title: 'Hook 197d & Anatomia Global (Países/Grupos)', intonation: 'Pausado e analítico', justification: 'Geopolítica completa + como cada empresa teria evitado.', spoken: '197 dias global / 322 Brasil. Sandworm (Rússia/NotPetya US$ 10B+), APT29 (Rússia/SolarWinds US$ 100M+), LockerGoga (Norsk Hydro US$ 70M+), DarkSide (Colonial Pipeline 6d), Cl0p (MOVEit/Shell 2.700+ orgs).' },
-          { slide: 5, time: '1:15 – 2:45', title: 'Engenharia Reversa Bacia de Campos & Petrobras', intonation: 'Investigativo', justification: 'SA Exploration (Everest, 90 GB/72h, DoH Moldávia, PETR4 -1,2%) + Oceânica (R$ 4,2B) + OceanPact (R$ 3,2B) + MuddyWater/Storm-1175/CrystalX.', spoken: 'Nov/2025 Bacia de Campos: SA Exploration comprometida via phishing e senha VPN em .txt; 90 GB exfiltrados em 72h a 1,25 GB/h via DoH; impacto US$ 15-25M e PETR4 -1,2%.' },
-          { slide: 7, time: '2:45 – 3:45', title: 'LIVE DEMO 01 · Hub + SOC-sys', iframe: 'https://petroshield-hub.netlify.app/ (+ /soc-sys/)', intonation: 'Demonstrativo', justification: 'Entropia de pacotes e ciclo de 8 estágios.', spoken: 'Hub unificado abrindo o SOC-sys com telemetria contínua em 8 estágios.' },
-          { slide: 11, time: '3:45 – 5:25', title: 'Paradoxo XR & Arquitetura Físico-Virtual (4 Camadas)', intonation: 'Didático profundo', justification: 'Traduz COTS, MDM, SBOM, OAuth2 QR+TPM, Proxy DLP 14ms, Enclave VNet e LangGraph.', spoken: 'MDM Kiosk + SBOM → OAuth2 QR Code + TPM 2.0 → Proxy DLP FastAPI+SpaCy (14ms) → Azure OpenAI VNet Enclave No-Train → SOC Agêntico LangGraph (12s).' },
-          { slide: 12, time: '5:25 – 6:10', title: 'LIVE DEMO 02 · AXE-Guard Shell', iframe: 'https://petroshield-hub.netlify.app/axe-guard/', intonation: 'Ágil', justification: '6 agentes ao vivo + matriz MITRE ICS.', spoken: 'Supervisor, Edge_DLP, Threat_Hunter, RAG_Intel, Recovery_Engine e CLevel_Reporter operando em tempo real.' },
-          { slide: 15, time: '6:10 – 8:20', title: 'LIVE DEMO 03 · Finance-CyberSec (3 Abas CTO)', iframe: 'https://petroshield-hub.netlify.app/petroshield-finance/', intonation: 'CTO / Diretoria', justification: 'Disseca TCO R$ 18,86M, EAL R$ 120M, VPL R$ 80,55M, 43,92 TB/mês e R$ 9.563/TB.', spoken: 'Aba 1 Financeira + Aba 2 Negócio/XR (180 wearables + sandbox P-74) + Aba 3 Infra IT (R$ 2,5M setup + R$ 420k/mês, -83,2% vs SIEM de R$ 30M/ano).' },
-          { slide: 22, time: '8:20 – 10:00', title: 'Lean Canvas, Riscos, Roadmap & LIVE DEMO 04 · Docs', iframe: 'https://petroshield-hub.netlify.app/docs/', intonation: 'Inspirador & transparente', justification: 'Break-even EAL R$ 6,29M/ano, limite de hardware em fábrica, roadmap 90d e portal /docs/.', spoken: '5,9 TB -> 4,17 MB, ROI exposição 47x, fronteira de break-even R$ 6,29M/ano, roadmap 90 dias e Documentação Viva em /docs/.' }
-        ]
-      }
-    };
-
-    function renderTrack(key) {
-      const t = TRACKS[key];
-      document.getElementById('summaryBar').innerHTML = `
-        <div class="stat-card"><div class="k">Trilha Ativa</div><div class="v">${t.label}</div></div>
-        <div class="stat-card"><div class="k">Duração Alvo</div><div class="v mono">${t.totalTime}</div></div>
-        <div class="stat-card"><div class="k">Volume de Fala</div><div class="v mono">${t.words}</div></div>
-        <div class="stat-card"><div class="k">Protótipos Embutidos</div><div class="v mono" style="color:var(--cyan)">${t.iframes}</div></div>
-      `;
-      document.getElementById('storyboardGrid').innerHTML = t.segments.map((s, idx) => `
-        <article class="card ${s.iframe ? 'has-iframe' : ''}">
-          <div class="card-top">
-            <span class="badge mono">SLIDE ${String(s.slide).padStart(2, '0')} · ${s.time}</span>
-            ${s.iframe ? `<span class="badge iframe mono">IFRAME AO VIVO</span>` : `<span class="badge mono">BLOCO ${idx + 1}</span>`}
-          </div>
-          <h3>${s.title}</h3>
-          <div class="meta-row mono">Entonação: ${s.intonation}</div>
-          ${s.iframe ? `<div class="meta-row mono" style="color:var(--green)">Embed: ${s.iframe}</div>` : ''}
-          <div class="spoken">${s.spoken}</div>
-          <p class="justif"><strong>Justificativa:</strong> ${s.justification}</p>
-          <div class="card-foot">
-            <a href="./index.html#slide-${s.slide}" target="_blank">Abrir Slide ${s.slide} no Deck ↗</a>
-          </div>
-        </article>
-      `).join('');
+    let secs = 0, running = false, iv = null;
+    const clockEl = document.getElementById("clock");
+    const btnEl = document.getElementById("toggleTimer");
+    function renderClock() {
+      const m = String(Math.floor(secs / 60)).padStart(2, "0");
+      const s = String(secs % 60).padStart(2, "0");
+      clockEl.textContent = m + ":" + s;
     }
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderTrack(btn.dataset.track);
-      });
-    });
-
-    window.copyPrompt = (id, btn) => {
-      const txt = document.getElementById(id).textContent;
-      navigator.clipboard.writeText(txt);
-      const orig = btn.textContent;
-      btn.textContent = '✓ Copiado!';
-      setTimeout(() => { btn.textContent = orig; }, 1500);
-    };
-
-    renderTrack('3m');
+    function toggleTimer() {
+      if (running) {
+        clearInterval(iv); running = false; btnEl.textContent = "▶";
+      } else {
+        running = true; btnEl.textContent = "⏸";
+        iv = setInterval(() => { secs++; renderClock(); }, 1000);
+      }
+    }
+    function resetTimer() {
+      clearInterval(iv); running = false; secs = 0; btnEl.textContent = "▶"; renderClock();
+    }
+    function toggleToc() {
+      document.getElementById("tocDrawer").classList.toggle("open");
+    }
+    function closeToc() {
+      document.getElementById("tocDrawer").classList.remove("open");
+    }
+    function openZoom(src) {
+      document.getElementById("zoomImg").src = src;
+      document.getElementById("zoomModal").classList.add("open");
+    }
   </script>
 </body>
 </html>
