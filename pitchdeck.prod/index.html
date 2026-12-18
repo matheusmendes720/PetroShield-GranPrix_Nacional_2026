@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetroShield / AxeGuard — Pitch de Produção TCC (15:00)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/deck.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div class="stage-aurora" aria-hidden="true"></div>
+  <canvas id="bg-circuit-mesh" aria-hidden="true"></canvas>
+
+  <main class="deck" id="deck">
+
+    <!-- ===================================================================
+         SLIDE 01 · ATO 0 + 0.1 · 0:00–1:15 (1m15s) · Proxy DLP L7 Sandbox
+         =================================================================== -->
+    <section class="slide active" data-act="Ato 0 + 0.1 · Abertura + DLP L7" data-time="0:00–1:15" data-heavy>
+      <header class="slide-header">
+        <div>
+          <span class="act-pill">Ato 0 + 0.1 · PetroShield / AxeGuard</span>
+          <h1 class="slide-title">Não é uma <span class="accent">Cancela</span>. É uma <span class="accent">Alfândega Inteligente</span>.</h1>
+        </div>
+        <span class="time-badge">0:00 – 1:15 (1m15s)</span>
+      </header>
+
+      <div class="slide-body grid-split-40-60">
+        <div class="stack">
+          <div class="card highlight">
+            <div class="card-label">Latência de Inspeção DLP L7</div>
+            <div class="hero-number">14 ms</div>
+            <p class="kpi-sub"><code>P-74</code> → <code>[ATIVO_RESTRITO]</code> em tempo real</p>
+          </div>
+          <div class="kpi-grid-2">
+            <div class="card">
+              <div class="card-label cyan">Falsos Positivos</div>
+              <div class="kpi-val">&lt; 5%</div>
+              <p class="kpi-sub">Sem travar a operação</p>
+            </div>
+            <div class="card">
+              <div class="card-label amber">Camada</div>
+              <div class="kpi-val">Proxy L7</div>
+              <p class="kpi-sub">Mascaramento PII/OT</p>
+            </div>
+          </div>
+          <div class="infographic-frame" data-theme="light-plate" style="flex:1; min-height:140px;">
+            <img src="./assets/napkin/slide01_cancela_vs_alfandega.svg" alt="Cancela Burra vs Alfândega Inteligente" />
+          </div>
+        </div>
+
+        <div class="iframe-stage">
+          <div class="iframe-toolbar">
+            <span class="url-chip">LIVE 15s · Proxy DLP L7 Sandbox</span>
+            <div class="hud-group">
+              <button class="btn-stage" data-action="load-iframe">Carregar Sandbox</button>
+              <button class="btn-stage secondary" data-action="toggle-fallback">Fallback</button>
+            </div>
+          </div>
+          <div class="iframe-viewport">
+            <iframe data-src="https://petroshield-hub.netlify.app/axe-guard/" title="Proxy DLP L7 Sandbox"></iframe>
+            <div class="iframe-fallback">
+              <img src="./assets/infographics/axeguard_dlp_engine_ptbr_1797317672009.jpg" alt="AxeGuard DLP Engine" style="max-height:78%; border-radius:12px;" />
+              <p class="kpi-sub">Fallback offline pronto · Clique em <strong>Carregar Sandbox</strong> para demo ao vivo (15s).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 02 · ATO 1 · 1:15–2:55 (1m40s) · 62% Supply Chain & IT->OT
+         =================================================================== -->
+    <section class="slide" data-act="Ato 1 · Cenário Global & Supply Chain" data-time="1:15–2:55">
+      <header class="slide-header">
+        <div>
+          <span class="act-pill danger">Ato 1 · Ameaça Estrutural</span>
+          <h1 class="slide-title"><span class="accent">62%</span> entram pela Supply Chain — e a <span class="accent">Porta IT→OT</span> não tem corta-fogo.</h1>
+        </div>
+        <span class="time-badge">1:15 – 2:55 (1m40s)</span>
+      </header>
+
+      <div class="slide-body stack">
+        <div class="kpi-grid-4" style="flex:1;">
+          <div class="card danger stack" style="justify-content:space-between;">
+            <div>
+              <div class="card-label danger">NotPetya</div>
+              <div class="hero-number danger" style="font-size:2.6rem;">$300M</div>
+              <p class="kpi-sub">Maersk · <strong>$10B</strong> global</p>
+            </div>
+            <span class="chip danger">Update contaminado</span>
+          </div>
+
+          <div class="card danger stack" style="justify-content:space-between;">
+            <div>
+              <div class="card-label danger">Norsk Hydro</div>
+              <div class="hero-number danger" style="font-size:2.6rem;">$70M</div>
+              <p class="kpi-sub">Operação manual global</p>
+            </div>
+            <span class="chip danger">IT paralisou OT</span>
+          </div>
+
+          <div class="card danger stack" style="justify-content:space-between;">
+            <div>
+              <div class="card-label amber">SolarWinds</div>
+              <div class="hero-number amber" style="font-size:2.6rem;">18k</div>
+              <p class="kpi-sub">Organizações afetadas</p>
+            </div>
+            <span class="chip amber">Cadeia de suprimentos</span>
+          </div>
+
+          <div class="card danger stack" style="justify-content:space-between;">
+            <div>
+              <div class="card-label amber">Colonial Pipeline</div>
+              <div class="hero-number amber" style="font-size:2.6rem;">6 dias</div>
+              <p class="kpi-sub">45% combustível Costa Leste</p>
+            </div>
+            <span class="chip amber">Energia crítica parada</span>
+          </div>
+        </div>
+
+        <div class="infographic-frame" data-theme="light-plate" style="flex:1.05; min-height:200px;">
+          <img src="./assets/napkin/slide02_porta_sem_cortafogo_it_ot.svg" alt="Porta Sem Corta-Fogo IT para OT" />
+          <span class="frame-caption">Napkin · Fluxo IT → OT sem Corta-Fogo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 03 · ATO 2 · 2:55–4:15 (1m20s) · Bacia de Campos & DoH
+         =================================================================== -->
+    <section class="slide" data-act="Ato 2 · Bacia de Campos (DoH)" data-time="2:55–4:15">
+      <header class="slide-header">
+        <div>
+          <span class="act-pill danger">Ato 2 · Anatomia do Ataque</span>
+          <h1 class="slide-title">Bacia de Campos: <span class="accent">90 GB em 72h</span> via Envelopes Lacrados (DoH).</h1>
+        </div>
+        <span class="time-badge">2:55 – 4:15 (1m20s)</span>
+      </header>
+
+      <div class="slide-body grid-split-40-60">
+        <div class="stack">
+          <div class="card danger">
+            <div class="card-label danger">Exfiltração Silenciosa</div>
+            <div class="hero-number danger">90 GB / 72h</div>
+            <p class="kpi-sub">DNS-over-HTTPS (DoH) — invisível ao firewall clássico</p>
+          </div>
+          <div class="kpi-grid-2">
+            <div class="card">
+              <div class="card-label amber">Impacto Estimado</div>
+              <div class="kpi-val">US$ 15–25M</div>
+              <p class="kpi-sub">Dados sísmicos & pré-sal</p>
+            </div>
+            <div class="card">
+              <div class="card-label cyan">Vetor Móvel / Campo</div>
+              <div class="kpi-val">180 XR</div>
+              <p class="kpi-sub">Superfície híbrida</p>
+            </div>
+          </div>
+          <div class="infographic-frame" data-theme="light-plate" style="flex:1; min-height:140px;">
+            <img src="./assets/napkin/slide03_envelopes_lacrados_doh.svg" alt="Envelopes Lacrados via DoH" />
+          </div>
+        </div>
+
+        <div class="infographic-frame" data-theme="dark-blue">
+          <img src="./assets/infographics/cyberattack_anatomy_mobile_xrvr_ptbr_1797330583769.jpg" alt="Anatomia do Ciberataque" />
+          <span class="frame-caption">NotebookLM · Anatomia do Ataque</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 04 · VÍDEO 1 · 4:15–7:32 (3m17s) · Prólogo da Solução
+         =================================================================== -->
+    <section class="slide" data-act="Vídeo 1 · Prólogo da Solução" data-time="4:15–7:32" data-heavy>
+      <header class="slide-header">
+        <div>
+          <span class="act-pill live">Vídeo 1 · Respiro Vocal (3:17)</span>
+          <h1 class="slide-title">Prólogo Compacto da Solução <span class="accent">PetroShield</span></h1>
+        </div>
+        <span class="time-badge">4:15 – 7:32 (3m17s)</span>
+      </header>
+
+      <div class="slide-body grid-full">
+        <div class="video-stage">
+          <div class="video-overlay-bar">
+            <label class="btn-stage" style="cursor:pointer;">
+              Selecionar Vídeo 1 (.mp4)
+              <input type="file" accept="video/*" data-video-picker="video-1-player" style="display:none;" />
+            </label>
+          </div>
+          <video id="video-1-player" controls preload="metadata">
+            <!-- Defina o caminho padrão do vídeo 1 aqui quando disponível -->
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 05 · ATO 3 · 7:32–9:45 (2m13s) · Torre AI-Native 197d -> 12s
+         =================================================================== -->
+    <section class="slide" data-act="Ato 3 · Torre de Controle AI-Native" data-time="7:32–9:45">
+      <header class="slide-header">
+        <div>
+          <span class="act-pill">Ato 3 · Arquitetura AI-Native</span>
+          <h1 class="slide-title">De <span class="accent">197 dias (322d BR)</span> para <span class="accent">12 segundos</span>.</h1>
+        </div>
+        <span class="time-badge">7:32 – 9:45 (2m13s)</span>
+      </header>
+
+      <div class="slide-body grid-split-40-60">
+        <div class="stack">
+          <div class="card highlight">
+            <div class="card-label">MTTD AxeGuard SOC</div>
+            <div class="hero-number">12 s</div>
+            <p class="kpi-sub">vs. 197d média global · 322d média Brasil</p>
+          </div>
+          <div class="kpi-grid-2">
+            <div class="card">
+              <div class="card-label">Autonomia</div>
+              <div class="kpi-val">80% IA</div>
+              <p class="kpi-sub">Triagem + RAG self-healing</p>
+            </div>
+            <div class="card">
+              <div class="card-label cyan">Decisão Crítica</div>
+              <div class="kpi-val">20% HITL</div>
+              <p class="kpi-sub">Humano no comando</p>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-label">4 Camadas COTS</div>
+            <div class="pill-row">
+              <span class="chip">1. Proxy DLP L7</span>
+              <span class="chip cyan">2. Telemetria SOC</span>
+              <span class="chip">3. 6 Agentes LangGraph</span>
+              <span class="chip amber">4. Auditoria &amp; RAG</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="infographic-frame" data-theme="dark-blue">
+          <img src="./assets/infographics/agentic_dlp_soc_infographic_ptbr_v2_colorful_final_1797317498999.jpg" alt="DLP Agêntico no Ecossistema SOC" />
+          <span class="frame-caption">NotebookLM · Subgrafos LangGraph AI-Native</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 06 · ATO 3.1 (A) · 9:45–10:00 (15s) · SOC-sys Iframe Vivo
+         =================================================================== -->
+    <section class="slide" data-act="Ato 3.1 (A) · Demo SOC-sys" data-time="9:45–10:00" data-heavy>
+      <header class="slide-header">
+        <div>
+          <span class="act-pill live">Ato 3.1 (A) · Inserção ao Vivo (15s)</span>
+          <h1 class="slide-title"><span class="accent">SOC-sys</span> — Telemetria &amp; Entropia 24/7</h1>
+        </div>
+        <span class="time-badge">9:45 – 10:00 (15s)</span>
+      </header>
+
+      <div class="slide-body grid-full">
+        <div class="iframe-stage">
+          <div class="iframe-toolbar">
+            <span class="url-chip">https://petroshield-hub.netlify.app/soc-sys/</span>
+            <div class="hud-group">
+              <button class="btn-stage" data-action="load-iframe">Ativar Live</button>
+              <button class="btn-stage secondary" data-action="toggle-fallback">Fallback</button>
+            </div>
+          </div>
+          <div class="iframe-viewport">
+            <iframe data-src="https://petroshield-hub.netlify.app/soc-sys/" title="SOC-sys Live"></iframe>
+            <div class="iframe-fallback">
+              <img src="./assets/infographics/soc_admin_panel_ptbr_1797317668843.jpg" alt="SOC Admin Panel Fallback" style="max-height:80%; border-radius:12px;" />
+              <p class="kpi-sub">Fallback visual pronto · Clique em <strong>Ativar Live</strong> para abrir o SOC-sys.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 07 · ATO 3.1 (B) · 10:00–10:15 (15s) · AXE-Guard Iframe Vivo
+         =================================================================== -->
+    <section class="slide" data-act="Ato 3.1 (B) · Demo AXE-Guard" data-time="10:00–10:15" data-heavy>
+      <header class="slide-header">
+        <div>
+          <span class="act-pill live">Ato 3.1 (B) · Inserção ao Vivo (15s)</span>
+          <h1 class="slide-title"><span class="accent">AXE-Guard</span> — 6 Agentes LangGraph + MITRE + HITL</h1>
+        </div>
+        <span class="time-badge">10:00 – 10:15 (15s)</span>
+      </header>
+
+      <div class="slide-body grid-full">
+        <div class="iframe-stage">
+          <div class="iframe-toolbar">
+            <span class="url-chip">https://petroshield-hub.netlify.app/axe-guard/</span>
+            <div class="hud-group">
+              <button class="btn-stage" data-action="load-iframe">Ativar Live</button>
+              <button class="btn-stage secondary" data-action="toggle-fallback">Fallback</button>
+            </div>
+          </div>
+          <div class="iframe-viewport">
+            <iframe data-src="https://petroshield-hub.netlify.app/axe-guard/" title="AXE-Guard Live"></iframe>
+            <div class="iframe-fallback">
+              <img src="./assets/infographics/soc_primer_analyst_247_ptbr_1797318034024.jpg" alt="SOC Analyst 24/7 Fallback" style="max-height:80%; border-radius:12px;" />
+              <p class="kpi-sub">Fallback visual pronto · Clique em <strong>Ativar Live</strong> para abrir o AXE-Guard.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 08 · ATO 4 · 10:15–11:47 (1m32s) · Slide Financeiro CFO (SSOT)
+         =================================================================== -->
+    <section class="slide" data-act="Ato 4 · Viabilidade Financeira CFO (SSOT)" data-time="10:15–11:47">
+      <header class="slide-header">
+        <div>
+          <span class="act-pill">Ato 4 · Zero-Mock SSOT · WACC 12%</span>
+          <h1 class="slide-title">Apólice com <span class="accent">Retorno Positivo</span>: VPL <span class="accent">R$ 80,55M</span>.</h1>
+        </div>
+        <span class="time-badge">10:15 – 11:47 (1m32s)</span>
+      </header>
+
+      <div class="slide-body grid-split-45-55">
+        <div class="stack">
+          <div class="kpi-grid-2">
+            <div class="card highlight">
+              <div class="card-label">ROI Realizado (3 Anos)</div>
+              <div class="hero-number" style="font-size:2.9rem;">6,4×</div>
+              <p class="kpi-sub">Conservador: <strong>2,39×</strong></p>
+            </div>
+            <div class="card">
+              <div class="card-label amber">Payback</div>
+              <div class="hero-number amber" style="font-size:2.9rem;">2,3m</div>
+              <p class="kpi-sub">Breakeven: <strong>&lt; 4h</strong> (3,98h)</p>
+            </div>
+          </div>
+
+          <div class="kpi-grid-2">
+            <div class="card">
+              <div class="card-label cyan">Custo Unitário</div>
+              <div class="kpi-val">R$ 9.563/TB</div>
+              <p class="kpi-sub"><strong>-83,2%</strong> vs SIEM tradicional</p>
+            </div>
+            <div class="card">
+              <div class="card-label">TCO vs. Perda Evitada (3A)</div>
+              <div class="kpi-val">R$ 18,86M</div>
+              <p class="kpi-sub">vs. EAL Base <strong>R$ 120M</strong></p>
+            </div>
+          </div>
+
+          <!-- Strictly separated Exposure ROI Year 1 badge (SSOT rule) -->
+          <div class="exposure-badge">
+            <span>🛡️</span>
+            <span><strong>Exposição Protegida (Ano 1): 47×</strong> · R$ 354M protegidos vs. R$ 7,54M Ano 1 (métrica separada do ROI 3A)</span>
+          </div>
+        </div>
+
+        <div class="infographic-frame" data-theme="dark-blue">
+          <img src="./assets/infographics/viabilidade_economica_financeira_ptbr_1797333955368.jpg" alt="Modelo de Viabilidade Econômica PetroShield" />
+          <span class="frame-caption">SSOT · petroshield_verified_model.json</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 09 · ATO 4.1 · 11:47–12:02 (15s) · Finance-CyberSec Live
+         =================================================================== -->
+    <section class="slide" data-act="Ato 4.1 · Demo Finance-CyberSec" data-time="11:47–12:02" data-heavy>
+      <header class="slide-header">
+        <div>
+          <span class="act-pill live">Ato 4.1 · Inserção ao Vivo (15s)</span>
+          <h1 class="slide-title"><span class="accent">Finance-CyberSec</span> — Profit Matrix &amp; Curva 36M</h1>
+        </div>
+        <span class="time-badge">11:47 – 12:02 (15s)</span>
+      </header>
+
+      <div class="slide-body grid-full">
+        <div class="iframe-stage">
+          <div class="iframe-toolbar">
+            <span class="url-chip">https://petroshield-hub.netlify.app/petroshield-finance/</span>
+            <div class="hud-group">
+              <button class="btn-stage" data-action="load-iframe">Ativar Live</button>
+              <button class="btn-stage secondary" data-action="toggle-fallback">Fallback</button>
+            </div>
+          </div>
+          <div class="iframe-viewport">
+            <iframe data-src="https://petroshield-hub.netlify.app/petroshield-finance/" title="Finance CyberSec BI"></iframe>
+            <div class="iframe-fallback">
+              <img src="./assets/infographics/infra_tech_estrutura_custos_petrobras_ptbr_1797333955040.jpg" alt="Estrutura de Custos Fallback" style="max-height:80%; border-radius:12px;" />
+              <p class="kpi-sub">Fallback visual pronto · Clique em <strong>Ativar Live</strong> para o dashboard BI Zero-Mock.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 10 · ATO 4.2 (A) · 12:02–12:17 (15s) · Tech Docs 3p
+         =================================================================== -->
+    <section class="slide" data-act="Ato 4.2 (A) · Tech Docs (3p)" data-time="12:02–12:17" data-heavy>
+      <header class="slide-header">
+        <div>
+          <span class="act-pill live">Ato 4.2 (A) · Showcase Rápido (15s)</span>
+          <h1 class="slide-title"><span class="accent">Tech Docs</span> — Implantação 90d &amp; 43,92 TB/mês</h1>
+        </div>
+        <span class="time-badge">12:02 – 12:17 (15s)</span>
+      </header>
+
+      <div class="slide-body grid-full">
+        <div class="iframe-stage">
+          <div class="iframe-toolbar">
+            <span class="url-chip">https://petroshield-tech-docs.netlify.app</span>
+            <div class="hud-group">
+              <button class="btn-stage" data-action="load-iframe">Ativar Live</button>
+              <button class="btn-stage secondary" data-action="toggle-fallback">Fallback</button>
+            </div>
+          </div>
+          <div class="iframe-viewport">
+            <iframe data-src="https://petroshield-tech-docs.netlify.app" title="PetroShield Tech Docs"></iframe>
+            <div class="iframe-fallback">
+              <img src="./assets/infographics/roadmap_implantacao_90d_petroshield_ptbr_1797335454587.jpg" alt="Roadmap 90 Dias Fallback" style="max-height:80%; border-radius:12px;" />
+              <p class="kpi-sub">Fallback visual pronto · Clique em <strong>Ativar Live</strong> para navegar nas 3 páginas do Tech Docs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 11 · ATO 4.2 (B) · 12:17–12:27 (10s) · Archify Local (2p)
+         =================================================================== -->
+    <section class="slide" data-act="Ato 4.2 (B) · Archify COTS (2p)" data-time="12:17–12:27" data-heavy>
+      <header class="slide-header">
+        <div>
+          <span class="act-pill live">Ato 4.2 (B) · Showcase Local (10s)</span>
+          <h1 class="slide-title"><span class="accent">Archify System</span> — Topologia COTS</h1>
+        </div>
+        <span class="time-badge">12:17 – 12:27 (10s)</span>
+      </header>
+
+      <div class="slide-body grid-full">
+        <div class="iframe-stage">
+          <div class="iframe-toolbar">
+            <span class="url-chip">./assets/prototypes/cybersec_archify_system/index.html</span>
+            <div class="hud-group">
+              <button class="btn-stage" data-action="load-iframe">Ativar Protótipo</button>
+              <button class="btn-stage secondary" data-action="toggle-fallback">Fallback</button>
+            </div>
+          </div>
+          <div class="iframe-viewport">
+            <iframe data-src="./assets/prototypes/cybersec_archify_system/index.html" title="Archify COTS Topology"></iframe>
+            <div class="iframe-fallback">
+              <img src="./assets/infographics/dlp_classic_primer_ptbr_1797318057670.jpg" alt="Topologia COTS Fallback" style="max-height:80%; border-radius:12px;" />
+              <p class="kpi-sub">Protótipo local pronto · Clique em <strong>Ativar Protótipo</strong> para abrir o Archify.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 12 · ATO 4.2 (C) · 12:27–12:37 (10s) · Slide Duplo Graph + Docs
+         =================================================================== -->
+    <section class="slide" data-act="Ato 4.2 (C) · Pitch Graph + Docs" data-time="12:27–12:37" data-heavy>
+      <header class="slide-header">
+        <div>
+          <span class="act-pill live">Ato 4.2 (C) · Slide Duplo (10s)</span>
+          <h1 class="slide-title"><span class="accent">Knowledge Graph</span> &amp; <span class="accent">Documentação Viva</span></h1>
+        </div>
+        <span class="time-badge">12:27 – 12:37 (10s)</span>
+      </header>
+
+      <div class="slide-body grid-split-50-50">
+        <div class="iframe-stage">
+          <div class="iframe-toolbar">
+            <span class="url-chip">pitch_knowledge_graph/index.html</span>
+            <button class="btn-stage" data-action="load-iframe">Carregar</button>
+          </div>
+          <div class="iframe-viewport">
+            <iframe data-src="./assets/prototypes/pitch_knowledge_graph/index.html" title="Pitch Knowledge Graph"></iframe>
+            <div class="iframe-fallback">
+              <p class="kpi-sub">Clique em <strong>Carregar</strong> para abrir o Grafo de Conhecimento local.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="iframe-stage">
+          <div class="iframe-toolbar">
+            <span class="url-chip">https://petroshield-hub.netlify.app/docs/</span>
+            <button class="btn-stage" data-action="load-iframe">Carregar</button>
+          </div>
+          <div class="iframe-viewport">
+            <iframe data-src="https://petroshield-hub.netlify.app/docs/" title="Documentação Viva"></iframe>
+            <div class="iframe-fallback">
+              <p class="kpi-sub">Clique em <strong>Carregar</strong> para abrir <code>/docs/</code> ao vivo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SLIDE 13 · VÍDEO 2 + Q&A · 12:37–15:00 (2m23s) · Encerramento
+         =================================================================== -->
+    <section class="slide" data-act="Vídeo 2 + Encerramento & Q&A" data-time="12:37–15:00" data-heavy>
+      <header class="slide-header">
+        <div>
+          <span class="act-pill">Encerramento · Vídeo 2 (2:00) + Q&amp;A (23s)</span>
+          <h1 class="slide-title"><span class="accent">PetroShield / AxeGuard</span> — Obrigado &amp; Q&amp;A</h1>
+        </div>
+        <span class="time-badge">12:37 – 15:00 (2m23s)</span>
+      </header>
+
+      <div class="slide-body grid-split-40-60">
+        <div class="stack">
+          <div class="card highlight">
+            <div class="card-label">Síntese Executiva (1s)</div>
+            <div class="kpi-val">12s MTTD · VPL R$ 80,55M</div>
+            <p class="kpi-sub">ROI Realizado 6,4× (3A) · Payback 2,3m · -83,2% custo/TB</p>
+          </div>
+          <div class="card">
+            <div class="card-label cyan">Atalhos Rápidos para Q&amp;A</div>
+            <div class="pill-row" style="margin-top:8px;">
+              <button class="btn-stage" onclick="DeckEngine.goTo(0)">01 · DLP L7</button>
+              <button class="btn-stage" onclick="DeckEngine.goTo(4)">05 · Arquitetura</button>
+              <button class="btn-stage" onclick="DeckEngine.goTo(7)">08 · Financeiro CFO</button>
+              <button class="btn-stage" onclick="DeckEngine.goTo(8)">09 · BI 36M</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <div class="video-overlay-bar">
+            <label class="btn-stage" style="cursor:pointer;">
+              Selecionar Vídeo 2 (.mp4)
+              <input type="file" accept="video/*" data-video-picker="video-2-player" style="display:none;" />
+            </label>
+          </div>
+          <video id="video-2-player" controls preload="metadata"></video>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Persistent Presenter HUD -->
+  <footer class="hud-bar">
+    <div class="hud-progress-track">
+      <div class="hud-progress-fill" id="hud-progress-fill"></div>
+    </div>
+    <div class="hud-group">
+      <strong id="hud-slide" style="color:var(--green-hero);">SLIDE 01 / 13</strong>
+      <span id="hud-act">Ato 0 + 0.1 · 0:00–1:15</span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-keys">←/→ Navegar · T Timer · B Circuito · F Fullscreen</span>
+      <span class="hud-timer" id="hud-timer">00:00 / 15:00</span>
+    </div>
+  </footer>
+
+  <script src="./js/circuit-bg.js"></script>
+  <script src="./js/deck-engine.js"></script>
+</body>
+</html>

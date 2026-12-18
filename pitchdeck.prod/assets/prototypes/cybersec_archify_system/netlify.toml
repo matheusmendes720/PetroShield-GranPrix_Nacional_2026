@@ -1,0 +1,39 @@
+[build]
+  publish = "."
+
+# Sub-rotas limpas para a parte técnica Archify 3D (Guardião dos Dados Sensíveis)
+[[redirects]]
+  from = "/constelacao"
+  to = "/renders/constelacao_3d_unificada_ptbr.html"
+  status = 200
+
+[[redirects]]
+  from = "/area1"
+  to = "/renders/area1_data_agentic_classification.html"
+  status = 200
+
+[[redirects]]
+  from = "/area2"
+  to = "/renders/area2_dls_soc_active_treatment.html"
+  status = 200
+
+[[redirects]]
+  from = "/stage"
+  to = "/renders/artifact2_sistema_nervoso_animated_stage.html"
+  status = 200
+
+[[redirects]]
+  from = "/membranas"
+  to = "/renders/artifact1_membranas_espinha_star_map_3d.html"
+  status = 200
+
+[[redirects]]
+  from = "/sistema-nervoso"
+  to = "/renders/artifact2_sistema_nervoso_star_map_3d.html"
+  status = 200
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+    X-Content-Type-Options = "nosniff"

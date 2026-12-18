@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "6e071d9d39d362d4a5f276fef23ef2fe229b4768",
+    "sourceKind": "working-tree",
+    "root": "design/cybersec_archify_system/blueprint_artifact2_sistema_nervoso",
+    "url": "https://github.com/matheusmendes720/PetroShield-GranPrix_Nacional_2026",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "c0f599cbfc5a99dac63a0e11f02d6a84fd23b9d315f65be2fd9494d5ed556f27"
+  },
+  "grouping": {
+    "depth": 2,
+    "packageBoundaries": true,
+    "groups": []
+  },
+  "excluded": {
+    "roles": [
+      "generated",
+      "test"
+    ],
+    "files": 0
+  },
+  "modules": [
+    {
+      "id": "ganglios_soc",
+      "label": "ganglios_soc",
+      "path": "ganglios_soc",
+      "files": 3,
+      "loc": 56,
+      "fanIn": 2,
+      "fanOut": 1,
+      "instability": 0.333,
+      "entry": [
+        "ganglios_soc/l3_response_planner_agent.ts",
+        "ganglios_soc/l1_triage_agent.ts",
+        "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts"
+      ]
+    },
+    {
+      "id": "imunidade_adaptativa",
+      "label": "imunidade_adaptativa",
+      "path": "imunidade_adaptativa",
+      "files": 1,
+      "loc": 15,
+      "fanIn": 1,
+      "fanOut": 1,
+      "instability": 0.5,
+      "entry": [
+        "imunidade_adaptativa/hunt_and_lessons_feedback.ts"
+      ]
+    },
+    {
+      "id": "index",
+      "label": "index.ts",
+      "path": "",
+      "files": 1,
+      "loc": 19,
+      "fanIn": 0,
+      "fanOut": 4,
+      "instability": 1,
+      "entry": [
+        "index.ts"
+      ]
+    },
+    {
+      "id": "reflexo_ativo",
+      "label": "reflexo_ativo",
+      "path": "reflexo_ativo",
+      "files": 3,
+      "loc": 55,
+      "fanIn": 2,
+      "fanOut": 2,
+      "instability": 0.5,
+      "entry": [
+        "reflexo_ativo/active_vuln_closer_agent.ts",
+        "reflexo_ativo/active_live_treatment_agent.ts",
+        "reflexo_ativo/hitl_tui_gate.ts"
+      ]
+    },
+    {
+      "id": "sinapses_dlp",
+      "label": "sinapses_dlp",
+      "path": "sinapses_dlp",
+      "files": 2,
+      "loc": 50,
+      "fanIn": 3,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "sinapses_dlp/packet_color_state_machine.ts",
+        "sinapses_dlp/dlp_alert_receptor.ts"
+      ]
+    }
+  ],
+  "fileModules": {
+    "ganglios_soc/l1_triage_agent.ts": "ganglios_soc",
+    "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts": "ganglios_soc",
+    "ganglios_soc/l3_response_planner_agent.ts": "ganglios_soc",
+    "imunidade_adaptativa/hunt_and_lessons_feedback.ts": "imunidade_adaptativa",
+    "index.ts": "index",
+    "reflexo_ativo/active_live_treatment_agent.ts": "reflexo_ativo",
+    "reflexo_ativo/active_vuln_closer_agent.ts": "reflexo_ativo",
+    "reflexo_ativo/hitl_tui_gate.ts": "reflexo_ativo",
+    "sinapses_dlp/dlp_alert_receptor.ts": "sinapses_dlp",
+    "sinapses_dlp/packet_color_state_machine.ts": "sinapses_dlp"
+  },
+  "edges": [
+    {
+      "from": "ganglios_soc",
+      "to": "sinapses_dlp",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "ganglios_soc/l1_triage_agent.ts",
+          "line": 1,
+          "to": "sinapses_dlp/dlp_alert_receptor.ts"
+        },
+        {
+          "file": "ganglios_soc/l1_triage_agent.ts",
+          "line": 2,
+          "to": "sinapses_dlp/packet_color_state_machine.ts"
+        },
+        {
+          "file": "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts",
+          "line": 2,
+          "to": "sinapses_dlp/packet_color_state_machine.ts"
+        }
+      ]
+    },
+    {
+      "from": "imunidade_adaptativa",
+      "to": "reflexo_ativo",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "imunidade_adaptativa/hunt_and_lessons_feedback.ts",
+          "line": 1,
+          "to": "reflexo_ativo/active_vuln_closer_agent.ts"
+        }
+      ]
+    },
+    {
+      "from": "index",
+      "to": "ganglios_soc",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 2,
+          "to": "ganglios_soc/l1_triage_agent.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 3,
+          "to": "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 4,
+          "to": "ganglios_soc/l3_response_planner_agent.ts"
+        }
+      ]
+    },
+    {
+      "from": "index",
+      "to": "imunidade_adaptativa",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 8,
+          "to": "imunidade_adaptativa/hunt_and_lessons_feedback.ts"
+        }
+      ]
+    },
+    {
+      "from": "index",
+      "to": "reflexo_ativo",
+      "weight": 3,
+      "kinds": {
+        "eager": 3,
+        "static": 3
+      },
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 5,
+          "to": "reflexo_ativo/hitl_tui_gate.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 6,
+          "to": "reflexo_ativo/active_live_treatment_agent.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 7,
+          "to": "reflexo_ativo/active_vuln_closer_agent.ts"
+        }
+      ]
+    },
+    {
+      "from": "index",
+      "to": "sinapses_dlp",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 1,
+          "to": "sinapses_dlp/dlp_alert_receptor.ts"
+        }
+      ]
+    },
+    {
+      "from": "reflexo_ativo",
+      "to": "ganglios_soc",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "reflexo_ativo/hitl_tui_gate.ts",
+          "line": 1,
+          "to": "ganglios_soc/l3_response_planner_agent.ts"
+        }
+      ]
+    },
+    {
+      "from": "reflexo_ativo",
+      "to": "sinapses_dlp",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "reflexo_ativo/active_vuln_closer_agent.ts",
+          "line": 2,
+          "to": "sinapses_dlp/packet_color_state_machine.ts"
+        },
+        {
+          "file": "reflexo_ativo/hitl_tui_gate.ts",
+          "line": 2,
+          "to": "sinapses_dlp/packet_color_state_machine.ts"
+        }
+      ]
+    }
+  ],
+  "unresolved": {
+    "external": 0,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}

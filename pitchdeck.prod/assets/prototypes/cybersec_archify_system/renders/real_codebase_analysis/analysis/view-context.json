@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "mode": "standalone",
+  "ir": null,
+  "map": null,
+  "inputs": {
+    "graphSha256": "35490175da626923509d1a2821e00c041f415b0cabdfeff95eb2dff7d41a8526",
+    "findingsSha256": "d02a409c38f750f804c96e8427a844fb259005c355be6969da3452a4ae701727"
+  },
+  "run": {
+    "locale": "en",
+    "openAnalysis": true,
+    "resume": {
+      "command": "node C:\\Users\\mathe\\.gemini\\antigravity-cli\\brain\\ef9b6bcb-f53b-4a98-aaa8-3b468487e10c\\scratch\\archify\\archify\\bin\\archify.mjs start C:\\Users\\mathe\\code_space\\work\\AXE-Guard_Muilti_Agents-Shell --out C:\\Users\\mathe\\code_space\\work\\PetroShield-GranPrix_Nacional_2026\\design\\cybersec_archify_system\\renders\\real_codebase_analysis --locale en --language ts --baseline C:\\Users\\mathe\\code_space\\work\\PetroShield-GranPrix_Nacional_2026\\design\\cybersec_archify_system\\renders\\real_codebase_analysis\\baseline.json --quality standard",
+      "shell": "cmd.exe"
+    },
+    "suppressed": [],
+    "exclude": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/target/**/*.java",
+      "**/coverage/**",
+      "**/*.d.ts",
+      "**/venv/**",
+      "**/venv-*/**",
+      "**/.venv/**",
+      "**/site-packages/**",
+      "**/__pycache__/**",
+      "**/.pytest_cache/**",
+      "**/.git/**",
+      "**/_archive/**"
+    ],
+    "otherLanguages": [],
+    "boundaries": null
+  }
+}

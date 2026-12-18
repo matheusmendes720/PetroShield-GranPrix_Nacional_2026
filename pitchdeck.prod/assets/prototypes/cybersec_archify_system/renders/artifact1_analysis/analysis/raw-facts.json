@@ -1,0 +1,579 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "6e071d9d39d362d4a5f276fef23ef2fe229b4768",
+    "sourceKind": "working-tree",
+    "root": "design/cybersec_archify_system/blueprint_artifact1_membranas",
+    "url": "https://github.com/matheusmendes720/PetroShield-GranPrix_Nacional_2026",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "f082a7aa8a7b28c014ad494ee8de16eb50325aa0ddd77c1dd9fcc5d497a0876c"
+  },
+  "languageScope": {
+    "language": "ts",
+    "sdk": {
+      "version": "5.9.3",
+      "source": "bundled",
+      "status": "fallback"
+    },
+    "sdks": [
+      {
+        "version": "5.9.3",
+        "source": "bundled",
+        "status": "fallback",
+        "packagePath": null
+      }
+    ],
+    "projects": [
+      {
+        "config": null,
+        "optionsDigest": "9167281fd736d5b33fbf5d47ebaf96e43bc05c1e45b269faf80a3020c23a13fd",
+        "files": [
+          "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts",
+          "espinha_esqueletica/etl_distill_backbone.ts",
+          "espinha_esqueletica/schema_lineage_spine.ts",
+          "index.ts",
+          "membrana_dlp_lgpd/dlp_policy_membrane.ts",
+          "membrana_dlp_lgpd/sensitive_data_classifier.ts",
+          "membrana_externa/packet_probe_l3_l7.ts",
+          "membrana_externa/siem_scada_bridge.ts"
+        ],
+        "members": [
+          "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts",
+          "espinha_esqueletica/etl_distill_backbone.ts",
+          "espinha_esqueletica/schema_lineage_spine.ts",
+          "index.ts",
+          "membrana_dlp_lgpd/dlp_policy_membrane.ts",
+          "membrana_dlp_lgpd/sensitive_data_classifier.ts",
+          "membrana_externa/packet_probe_l3_l7.ts",
+          "membrana_externa/siem_scada_bridge.ts"
+        ],
+        "sdkIndex": 0,
+        "sdkVersion": "5.9.3"
+      }
+    ],
+    "excludedByProject": [],
+    "limitations": []
+  },
+  "files": [
+    {
+      "path": "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts",
+      "loc": 17,
+      "role": "source",
+      "sourceText": "import { LineageEnvelope } from '../espinha_esqueletica/schema_lineage_spine';\n\nexport type VectorStoreBackend = 'chroma' | 'qdrant' | 'pgvector';\n\nexport interface MemoryRecallResult {\n  readonly backend: VectorStoreBackend;\n  readonly matchedIds: string[];\n  readonly similarityScore: number;\n}\n\nexport function indexInOuterMemory(envelope: LineageEnvelope, backend: VectorStoreBackend = 'qdrant'): MemoryRecallResult {\n  return {\n    backend,\n    matchedIds: [envelope.checksum],\n    similarityScore: 0.94,\n  };\n}\n"
+    },
+    {
+      "path": "espinha_esqueletica/etl_distill_backbone.ts",
+      "loc": 27,
+      "role": "source",
+      "sourceText": "import { PacketProbeFrame } from '../membrana_externa/packet_probe_l3_l7';\nimport { SiemScadaEvent } from '../membrana_externa/siem_scada_bridge';\nimport { SensitiveDataTag } from '../membrana_dlp_lgpd/sensitive_data_classifier';\nimport { MembraneEnforcementDecision } from '../membrana_dlp_lgpd/dlp_policy_membrane';\n\nexport interface DistilledSpineRecord {\n  readonly spineId: string;\n  readonly packet: PacketProbeFrame;\n  readonly event: SiemScadaEvent;\n  readonly sensitiveTag: SensitiveDataTag;\n  readonly decision: MembraneEnforcementDecision;\n}\n\nexport function distillIntoSpine(\n  packet: PacketProbeFrame,\n  event: SiemScadaEvent,\n  sensitiveTag: SensitiveDataTag,\n  decision: MembraneEnforcementDecision,\n): DistilledSpineRecord {\n  return {\n    spineId: `spine-${packet.probeId}`,\n    packet,\n    event,\n    sensitiveTag,\n    decision,\n  };\n}\n"
+    },
+    {
+      "path": "espinha_esqueletica/schema_lineage_spine.ts",
+      "loc": 15,
+      "role": "source",
+      "sourceText": "import { DistilledSpineRecord } from './etl_distill_backbone';\n\nexport interface LineageEnvelope {\n  readonly schemaVersion: '2.0';\n  readonly checksum: string;\n  readonly record: DistilledSpineRecord;\n}\n\nexport function sealSchemaLineage(record: DistilledSpineRecord): LineageEnvelope {\n  return {\n    schemaVersion: '2.0',\n    checksum: `sha256:${record.spineId}`,\n    record,\n  };\n}\n"
+    },
+    {
+      "path": "index.ts",
+      "loc": 17,
+      "role": "source",
+      "sourceText": "import { captureL3L7Packet } from './membrana_externa/packet_probe_l3_l7';\nimport { bridgeSiemScadaTelemetry } from './membrana_externa/siem_scada_bridge';\nimport { classifySensitiveMembrane } from './membrana_dlp_lgpd/sensitive_data_classifier';\nimport { enforceDlpMembrane } from './membrana_dlp_lgpd/dlp_policy_membrane';\nimport { distillIntoSpine } from './espinha_esqueletica/etl_distill_backbone';\nimport { sealSchemaLineage } from './espinha_esqueletica/schema_lineage_spine';\nimport { indexInOuterMemory } from './cortex_memoria/outer_memory_chroma_qdrant_pgvector';\n\nexport function runSensitiveDataGuardianSpine() {\n  const pkt = captureL3L7Packet('10.20.4.18', '10.99.0.5', 'MODBUS_TCP');\n  const evt = bridgeSiemScadaTelemetry('OT_SCADA', 'UNAUTHORIZED write attempt on PLC register');\n  const tag = classifySensitiveMembrane(pkt, evt);\n  const decision = enforceDlpMembrane(tag);\n  const spine = distillIntoSpine(pkt, evt, tag, decision);\n  const lineage = sealSchemaLineage(spine);\n  return indexInOuterMemory(lineage, 'qdrant');\n}\n"
+    },
+    {
+      "path": "membrana_dlp_lgpd/dlp_policy_membrane.ts",
+      "loc": 16,
+      "role": "source",
+      "sourceText": "import { SensitiveDataTag } from './sensitive_data_classifier';\n\nexport interface MembraneEnforcementDecision {\n  readonly allowTransit: boolean;\n  readonly emitDlpAlert: boolean;\n  readonly lgpdArticleRef: string;\n}\n\nexport function enforceDlpMembrane(tag: SensitiveDataTag): MembraneEnforcementDecision {\n  const highRisk = tag.classification === 'OT_SECRET' || tag.classification === 'LGPD_PII' || tag.classification === 'CREDENTIAL_LEAK';\n  return {\n    allowTransit: !highRisk,\n    emitDlpAlert: highRisk,\n    lgpdArticleRef: highRisk ? 'LGPD Art. 46 & 48' : 'N/A',\n  };\n}\n"
+    },
+    {
+      "path": "membrana_dlp_lgpd/sensitive_data_classifier.ts",
+      "loc": 23,
+      "role": "source",
+      "sourceText": "import { PacketProbeFrame } from '../membrana_externa/packet_probe_l3_l7';\nimport { SiemScadaEvent } from '../membrana_externa/siem_scada_bridge';\n\nexport interface SensitiveDataTag {\n  readonly classification: 'PUBLIC' | 'INTERNAL' | 'LGPD_PII' | 'OT_SECRET' | 'CREDENTIAL_LEAK';\n  readonly confidence: number;\n  readonly matchedMembraneRule: string;\n}\n\nexport function classifySensitiveMembrane(frame: PacketProbeFrame, event: SiemScadaEvent): SensitiveDataTag {\n  if (frame.payloadEntropy > 7.2 || event.severityHint === 'critical') {\n    return {\n      classification: 'OT_SECRET',\n      confidence: 0.96,\n      matchedMembraneRule: 'DLP-OT-EXFIL-001',\n    };\n  }\n  return {\n    classification: 'INTERNAL',\n    confidence: 0.88,\n    matchedMembraneRule: 'DLP-BASE-000',\n  };\n}\n"
+    },
+    {
+      "path": "membrana_externa/packet_probe_l3_l7.ts",
+      "loc": 21,
+      "role": "source",
+      "sourceText": "export interface PacketProbeFrame {\n  readonly probeId: string;\n  readonly timestampIso: string;\n  readonly srcIp: string;\n  readonly dstIp: string;\n  readonly protocol: 'TCP' | 'UDP' | 'TLS' | 'MODBUS_TCP' | 'HTTP2';\n  readonly payloadEntropy: number;\n  readonly byteLength: number;\n}\n\nexport function captureL3L7Packet(srcIp: string, dstIp: string, protocol: PacketProbeFrame['protocol']): PacketProbeFrame {\n  return {\n    probeId: `probe-${Date.now()}`,\n    timestampIso: new Date().toISOString(),\n    srcIp,\n    dstIp,\n    protocol,\n    payloadEntropy: 7.42,\n    byteLength: 1460,\n  };\n}\n"
+    },
+    {
+      "path": "membrana_externa/siem_scada_bridge.ts",
+      "loc": 17,
+      "role": "source",
+      "sourceText": "export interface SiemScadaEvent {\n  readonly eventId: string;\n  readonly source: 'SIEM' | 'OT_SCADA' | 'FIREWALL';\n  readonly facility: string;\n  readonly rawMessage: string;\n  readonly severityHint: 'low' | 'medium' | 'high' | 'critical';\n}\n\nexport function bridgeSiemScadaTelemetry(source: SiemScadaEvent['source'], rawMessage: string): SiemScadaEvent {\n  return {\n    eventId: `evt-${Date.now()}`,\n    source,\n    facility: 'refinery-core-ot',\n    rawMessage,\n    severityHint: rawMessage.includes('UNAUTHORIZED') ? 'critical' : 'medium',\n  };\n}\n"
+    }
+  ],
+  "packageMarkers": [],
+  "imports": [
+    {
+      "from": "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts",
+      "specifier": "../espinha_esqueletica/schema_lineage_spine",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "LineageEnvelope"
+      ],
+      "to": "espinha_esqueletica/schema_lineage_spine.ts"
+    },
+    {
+      "from": "espinha_esqueletica/etl_distill_backbone.ts",
+      "specifier": "../membrana_externa/packet_probe_l3_l7",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "PacketProbeFrame"
+      ],
+      "to": "membrana_externa/packet_probe_l3_l7.ts"
+    },
+    {
+      "from": "espinha_esqueletica/etl_distill_backbone.ts",
+      "specifier": "../membrana_externa/siem_scada_bridge",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "SiemScadaEvent"
+      ],
+      "to": "membrana_externa/siem_scada_bridge.ts"
+    },
+    {
+      "from": "espinha_esqueletica/etl_distill_backbone.ts",
+      "specifier": "../membrana_dlp_lgpd/sensitive_data_classifier",
+      "kind": "static",
+      "line": 3,
+      "resolved": true,
+      "names": [
+        "SensitiveDataTag"
+      ],
+      "to": "membrana_dlp_lgpd/sensitive_data_classifier.ts"
+    },
+    {
+      "from": "espinha_esqueletica/etl_distill_backbone.ts",
+      "specifier": "../membrana_dlp_lgpd/dlp_policy_membrane",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "MembraneEnforcementDecision"
+      ],
+      "to": "membrana_dlp_lgpd/dlp_policy_membrane.ts"
+    },
+    {
+      "from": "espinha_esqueletica/schema_lineage_spine.ts",
+      "specifier": "./etl_distill_backbone",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "DistilledSpineRecord"
+      ],
+      "to": "espinha_esqueletica/etl_distill_backbone.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./membrana_externa/packet_probe_l3_l7",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "captureL3L7Packet"
+      ],
+      "to": "membrana_externa/packet_probe_l3_l7.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./membrana_externa/siem_scada_bridge",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "bridgeSiemScadaTelemetry"
+      ],
+      "to": "membrana_externa/siem_scada_bridge.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./membrana_dlp_lgpd/sensitive_data_classifier",
+      "kind": "static",
+      "line": 3,
+      "resolved": true,
+      "names": [
+        "classifySensitiveMembrane"
+      ],
+      "to": "membrana_dlp_lgpd/sensitive_data_classifier.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./membrana_dlp_lgpd/dlp_policy_membrane",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "enforceDlpMembrane"
+      ],
+      "to": "membrana_dlp_lgpd/dlp_policy_membrane.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./espinha_esqueletica/etl_distill_backbone",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "distillIntoSpine"
+      ],
+      "to": "espinha_esqueletica/etl_distill_backbone.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./espinha_esqueletica/schema_lineage_spine",
+      "kind": "static",
+      "line": 6,
+      "resolved": true,
+      "names": [
+        "sealSchemaLineage"
+      ],
+      "to": "espinha_esqueletica/schema_lineage_spine.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./cortex_memoria/outer_memory_chroma_qdrant_pgvector",
+      "kind": "static",
+      "line": 7,
+      "resolved": true,
+      "names": [
+        "indexInOuterMemory"
+      ],
+      "to": "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts"
+    },
+    {
+      "from": "membrana_dlp_lgpd/dlp_policy_membrane.ts",
+      "specifier": "./sensitive_data_classifier",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "SensitiveDataTag"
+      ],
+      "to": "membrana_dlp_lgpd/sensitive_data_classifier.ts"
+    },
+    {
+      "from": "membrana_dlp_lgpd/sensitive_data_classifier.ts",
+      "specifier": "../membrana_externa/packet_probe_l3_l7",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "PacketProbeFrame"
+      ],
+      "to": "membrana_externa/packet_probe_l3_l7.ts"
+    },
+    {
+      "from": "membrana_dlp_lgpd/sensitive_data_classifier.ts",
+      "specifier": "../membrana_externa/siem_scada_bridge",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "SiemScadaEvent"
+      ],
+      "to": "membrana_externa/siem_scada_bridge.ts"
+    }
+  ],
+  "symbols": [],
+  "functions": [
+    {
+      "file": "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts",
+      "name": "indexInOuterMemory",
+      "qualname": "indexInOuterMemory",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 11,
+      "endLine": 17,
+      "sourceRange": {
+        "line": 11,
+        "column": 1,
+        "endLine": 17,
+        "endColumn": 2,
+        "sha256": "f01d73a100cc0f0775e2eae69ab2b8dae10bbc8ac1210920be22a08645ef7d0c"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 11
+    },
+    {
+      "file": "espinha_esqueletica/etl_distill_backbone.ts",
+      "name": "distillIntoSpine",
+      "qualname": "distillIntoSpine",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 14,
+      "endLine": 27,
+      "sourceRange": {
+        "line": 14,
+        "column": 1,
+        "endLine": 27,
+        "endColumn": 2,
+        "sha256": "c7bcbb1ca0584df8efacb09d8876261898904f2b4522686b8c22cf9bc17aca1e"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 14
+    },
+    {
+      "file": "espinha_esqueletica/schema_lineage_spine.ts",
+      "name": "sealSchemaLineage",
+      "qualname": "sealSchemaLineage",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 9,
+      "endLine": 15,
+      "sourceRange": {
+        "line": 9,
+        "column": 1,
+        "endLine": 15,
+        "endColumn": 2,
+        "sha256": "240cf6f9076e8dad0b5ebe909f8884c870c12e89de3f10e44d84d543cc1d8a1e"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 9
+    },
+    {
+      "file": "index.ts",
+      "name": "runSensitiveDataGuardianSpine",
+      "qualname": "runSensitiveDataGuardianSpine",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 9,
+      "endLine": 17,
+      "sourceRange": {
+        "line": 9,
+        "column": 1,
+        "endLine": 17,
+        "endColumn": 2,
+        "sha256": "19a689efd677732a2326e414b837fec2c231043524d76aa711d459ac3b9155e3"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 9
+    },
+    {
+      "file": "membrana_dlp_lgpd/dlp_policy_membrane.ts",
+      "name": "enforceDlpMembrane",
+      "qualname": "enforceDlpMembrane",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 9,
+      "endLine": 16,
+      "sourceRange": {
+        "line": 9,
+        "column": 1,
+        "endLine": 16,
+        "endColumn": 2,
+        "sha256": "9a1aed6fe2ec92c657851558d4c3dafb9c94f6231c0e60355d3d3df5eed923d7"
+      },
+      "complexity": 4,
+      "nesting": 0,
+      "deepestLine": 9
+    },
+    {
+      "file": "membrana_dlp_lgpd/sensitive_data_classifier.ts",
+      "name": "classifySensitiveMembrane",
+      "qualname": "classifySensitiveMembrane",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 10,
+      "endLine": 23,
+      "sourceRange": {
+        "line": 10,
+        "column": 1,
+        "endLine": 23,
+        "endColumn": 2,
+        "sha256": "3ca5bf32b138c9874340773795d894e95a4e1435993940236b3fa3745eec48ad"
+      },
+      "complexity": 3,
+      "nesting": 1,
+      "deepestLine": 11
+    },
+    {
+      "file": "membrana_externa/packet_probe_l3_l7.ts",
+      "name": "captureL3L7Packet",
+      "qualname": "captureL3L7Packet",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 11,
+      "endLine": 21,
+      "sourceRange": {
+        "line": 11,
+        "column": 1,
+        "endLine": 21,
+        "endColumn": 2,
+        "sha256": "3d9bce9e5bb6b332a9bec36fc633b15c681d3dd581b7f32f1329bf23b83468cf"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 11
+    },
+    {
+      "file": "membrana_externa/siem_scada_bridge.ts",
+      "name": "bridgeSiemScadaTelemetry",
+      "qualname": "bridgeSiemScadaTelemetry",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 9,
+      "endLine": 17,
+      "sourceRange": {
+        "line": 9,
+        "column": 1,
+        "endLine": 17,
+        "endColumn": 2,
+        "sha256": "70824e0a0ff0998657e0c6ec3fbe9319a60872a01487a509624a0e3d07c9fcbe"
+      },
+      "complexity": 2,
+      "nesting": 0,
+      "deepestLine": 9
+    }
+  ],
+  "callModel": "js-ts-lexical-v6",
+  "calls": [
+    {
+      "file": "index.ts",
+      "line": 10,
+      "column": 15,
+      "endLine": 10,
+      "endColumn": 73,
+      "resolution": "imported-function",
+      "target": {
+        "file": "membrana_externa/packet_probe_l3_l7.ts",
+        "name": "captureL3L7Packet",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 11,
+      "column": 15,
+      "endLine": 11,
+      "endColumn": 97,
+      "resolution": "imported-function",
+      "target": {
+        "file": "membrana_externa/siem_scada_bridge.ts",
+        "name": "bridgeSiemScadaTelemetry",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 12,
+      "column": 15,
+      "endLine": 12,
+      "endColumn": 50,
+      "resolution": "imported-function",
+      "target": {
+        "file": "membrana_dlp_lgpd/sensitive_data_classifier.ts",
+        "name": "classifySensitiveMembrane",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 13,
+      "column": 20,
+      "endLine": 13,
+      "endColumn": 43,
+      "resolution": "imported-function",
+      "target": {
+        "file": "membrana_dlp_lgpd/dlp_policy_membrane.ts",
+        "name": "enforceDlpMembrane",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 14,
+      "column": 17,
+      "endLine": 14,
+      "endColumn": 58,
+      "resolution": "imported-function",
+      "target": {
+        "file": "espinha_esqueletica/etl_distill_backbone.ts",
+        "name": "distillIntoSpine",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 15,
+      "column": 19,
+      "endLine": 15,
+      "endColumn": 43,
+      "resolution": "imported-function",
+      "target": {
+        "file": "espinha_esqueletica/schema_lineage_spine.ts",
+        "name": "sealSchemaLineage",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 16,
+      "column": 10,
+      "endLine": 16,
+      "endColumn": 47,
+      "resolution": "imported-function",
+      "target": {
+        "file": "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts",
+        "name": "indexInOuterMemory",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "file": "membrana_externa/packet_probe_l3_l7.ts",
+      "line": 13,
+      "column": 23,
+      "endLine": 13,
+      "endColumn": 33,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "membrana_externa/packet_probe_l3_l7.ts",
+      "line": 14,
+      "column": 19,
+      "endLine": 14,
+      "endColumn": 43,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "membrana_externa/siem_scada_bridge.ts",
+      "line": 11,
+      "column": 21,
+      "endLine": 11,
+      "endColumn": 31,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "membrana_externa/siem_scada_bridge.ts",
+      "line": 15,
+      "column": 19,
+      "endLine": 15,
+      "endColumn": 54,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    }
+  ],
+  "unresolved": {
+    "external": 0,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "verdict": "signals-only",
+  "counts": {
+    "findings": 2,
+    "error": 0,
+    "warning": 0,
+    "info": 2,
+    "accepted": 0,
+    "acceptedErrors": 0,
+    "offDiagram": null
+  },
+  "review": null,
+  "groups": [
+    {
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "count": 2,
+      "ids": [
+        "COUP-91451ecce064",
+        "COUP-243d6094e193"
+      ]
+    }
+  ],
+  "priorities": [
+    "COUP-91451ecce064",
+    "COUP-243d6094e193"
+  ],
+  "investigation": {
+    "leads": [
+      {
+        "id": "COUP-91451ecce064",
+        "code": "coupling/internal-leak",
+        "severity": "info",
+        "message": "area1_data_architecture has no entry file: 2 modules import 5 of its 5 files directly (8 imports).",
+        "where": "area2_soc_active_defense/active_vuln_closer.ts:2",
+        "symbol": null,
+        "impact": {
+          "modules": 1,
+          "size": 0,
+          "fanIn": 2,
+          "files": 5
+        }
+      },
+      {
+        "id": "COUP-243d6094e193",
+        "code": "coupling/internal-leak",
+        "severity": "info",
+        "message": "area2_soc_active_defense has no entry file: 1 module imports 5 of its 5 files directly (5 imports).",
+        "where": "index.ts:12",
+        "symbol": null,
+        "impact": {
+          "modules": 1,
+          "size": 0,
+          "fanIn": 1,
+          "files": 5
+        }
+      }
+    ],
+    "architecture": {
+      "modules": 4,
+      "edges": 6,
+      "hotspots": [
+        {
+          "id": "area1_data_architecture",
+          "path": "area1_data_architecture",
+          "files": 5,
+          "loc": 278,
+          "fanIn": 2,
+          "fanOut": 1,
+          "instability": 0.333,
+          "entry": [
+            "area1_data_architecture/llm_reasoning_classifier.ts",
+            "area1_data_architecture/outer_memory_router.ts",
+            "area1_data_architecture/packet_tracer.ts"
+          ],
+          "readingWeight": 718.62
+        },
+        {
+          "id": "area2_soc_active_defense",
+          "path": "area2_soc_active_defense",
+          "files": 5,
+          "loc": 223,
+          "fanIn": 1,
+          "fanOut": 2,
+          "instability": 0.667,
+          "entry": [
+            "area2_soc_active_defense/active_live_treatment.ts",
+            "area2_soc_active_defense/active_vuln_closer.ts",
+            "area2_soc_active_defense/dls_alert_ingestor.ts"
+          ],
+          "readingWeight": 446
+        },
+        {
+          "id": "observability_plane",
+          "path": "observability_plane",
+          "files": 1,
+          "loc": 46,
+          "fanIn": 3,
+          "fanOut": 0,
+          "instability": 0,
+          "entry": [
+            "observability_plane/telemetry_hub.ts"
+          ],
+          "readingWeight": 138
+        },
+        {
+          "id": "index",
+          "path": null,
+          "files": 1,
+          "loc": 82,
+          "fanIn": 0,
+          "fanOut": 3,
+          "instability": 1,
+          "entry": [
+            "index.ts"
+          ],
+          "readingWeight": 82
+        }
+      ],
+      "hotspotRanking": "Connected modules ordered by loc * (1 + log2(1 + fanIn)), then fanIn, fanOut and id. A bounded reading order, not inferred business importance, defect severity or refactoring advice.",
+      "strongestEdges": [
+        {
+          "from": "index",
+          "to": "area2_soc_active_defense",
+          "weight": 5,
+          "sample": "index.ts:12"
+        },
+        {
+          "from": "area2_soc_active_defense",
+          "to": "area1_data_architecture",
+          "weight": 4,
+          "sample": "area2_soc_active_defense/active_vuln_closer.ts:2"
+        },
+        {
+          "from": "index",
+          "to": "area1_data_architecture",
+          "weight": 4,
+          "sample": "index.ts:1"
+        },
+        {
+          "from": "area2_soc_active_defense",
+          "to": "observability_plane",
+          "weight": 2,
+          "sample": "area2_soc_active_defense/active_live_treatment.ts:2"
+        },
+        {
+          "from": "area1_data_architecture",
+          "to": "observability_plane",
+          "weight": 1,
+          "sample": "area1_data_architecture/llm_reasoning_classifier.ts:7"
+        }
+      ],
+      "structuralSignals": []
+    }
+  },
+  "findings": [
+    {
+      "id": "COUP-91451ecce064",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "area1_data_architecture"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 2,
+        "files": 5
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-243d6094e193",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "area2_soc_active_defense"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 1,
+        "files": 5
+      },
+      "relatedIds": [],
+      "status": "open"
+    }
+  ],
+  "coverage": {
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "files": {
+      "analyzed": 12,
+      "excludedByRole": 0,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "excludePatterns": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/target/**/*.java",
+        "**/coverage/**",
+        "**/*.d.ts",
+        "**/venv/**",
+        "**/venv-*/**",
+        "**/.venv/**",
+        "**/site-packages/**",
+        "**/__pycache__/**",
+        "**/.pytest_cache/**",
+        "**/.git/**",
+        "**/_archive/**"
+      ],
+      "parseErrors": []
+    },
+    "otherLanguages": [],
+    "unresolved": {
+      "external": 0,
+      "outside": 0,
+      "unknown": 0,
+      "opaque": 0
+    },
+    "rules": {
+      "run": [
+        "coupling/import-cycle",
+        "coupling/cycle",
+        "coupling/hub",
+        "coupling/concentration",
+        "coupling/internal-leak",
+        "complexity/function"
+      ],
+      "suppressed": []
+    },
+    "unmappedModules": [],
+    "boundaries": null,
+    "duplicates": null
+  }
+}

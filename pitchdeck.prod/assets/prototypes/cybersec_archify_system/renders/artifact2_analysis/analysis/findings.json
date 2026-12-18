@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "6e071d9d39d362d4a5f276fef23ef2fe229b4768",
+    "sourceKind": "working-tree",
+    "root": "design/cybersec_archify_system/blueprint_artifact2_sistema_nervoso",
+    "url": "https://github.com/matheusmendes720/PetroShield-GranPrix_Nacional_2026",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "c0f599cbfc5a99dac63a0e11f02d6a84fd23b9d315f65be2fd9494d5ed556f27"
+  },
+  "rules": [
+    "coupling/import-cycle",
+    "coupling/cycle",
+    "coupling/hub",
+    "coupling/concentration",
+    "coupling/internal-leak",
+    "complexity/function"
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "info": 2,
+    "suppressed": 0
+  },
+  "analysis": {
+    "analyzer": {
+      "name": "@archify/code-analysis",
+      "version": "0.1.0-dev.1"
+    },
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "configDigest": "84c732a1362d2dc09714b5416b0a47b9ea8b8f9c6cfe5e33473d4b4868eb4aac",
+    "ruleVersions": {
+      "complexity/function": 1,
+      "coupling/concentration": 1,
+      "coupling/cycle": 2,
+      "coupling/hub": 1,
+      "coupling/import-cycle": 3,
+      "coupling/internal-leak": 1
+    },
+    "tsProjects": [
+      {
+        "config": null,
+        "optionsDigest": "9167281fd736d5b33fbf5d47ebaf96e43bc05c1e45b269faf80a3020c23a13fd",
+        "files": [
+          "ganglios_soc/l1_triage_agent.ts",
+          "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts",
+          "ganglios_soc/l3_response_planner_agent.ts",
+          "imunidade_adaptativa/hunt_and_lessons_feedback.ts",
+          "index.ts",
+          "reflexo_ativo/active_live_treatment_agent.ts",
+          "reflexo_ativo/active_vuln_closer_agent.ts",
+          "reflexo_ativo/hitl_tui_gate.ts",
+          "sinapses_dlp/dlp_alert_receptor.ts",
+          "sinapses_dlp/packet_color_state_machine.ts"
+        ],
+        "members": [
+          "ganglios_soc/l1_triage_agent.ts",
+          "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts",
+          "ganglios_soc/l3_response_planner_agent.ts",
+          "imunidade_adaptativa/hunt_and_lessons_feedback.ts",
+          "index.ts",
+          "reflexo_ativo/active_live_treatment_agent.ts",
+          "reflexo_ativo/active_vuln_closer_agent.ts",
+          "reflexo_ativo/hitl_tui_gate.ts",
+          "sinapses_dlp/dlp_alert_receptor.ts",
+          "sinapses_dlp/packet_color_state_machine.ts"
+        ],
+        "sdkIndex": 0,
+        "sdkVersion": "5.9.3"
+      }
+    ],
+    "tsSdks": [
+      {
+        "version": "5.9.3",
+        "source": "bundled",
+        "status": "fallback",
+        "packagePath": null
+      }
+    ],
+    "coverage": {
+      "files": 10,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "parseErrors": []
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "COUP-43bf0e2ca285",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "ganglios_soc has no entry file: 2 modules import 3 of its 3 files directly (4 imports).",
+      "subject": {
+        "module": "ganglios_soc"
+      },
+      "evidence": {
+        "entries": [],
+        "entrySource": "none",
+        "internalFiles": [
+          "ganglios_soc/l1_triage_agent.ts",
+          "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts",
+          "ganglios_soc/l3_response_planner_agent.ts"
+        ],
+        "moduleFiles": 3,
+        "consumers": [
+          "index",
+          "reflexo_ativo"
+        ],
+        "viaEntry": 0,
+        "totalImports": 4,
+        "files": [
+          "index.ts",
+          "reflexo_ativo/hitl_tui_gate.ts"
+        ],
+        "imports": [
+          {
+            "file": "index.ts",
+            "line": 2,
+            "to": "ganglios_soc/l1_triage_agent.ts"
+          },
+          {
+            "file": "index.ts",
+            "line": 3,
+            "to": "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts"
+          },
+          {
+            "file": "index.ts",
+            "line": 4,
+            "to": "ganglios_soc/l3_response_planner_agent.ts"
+          },
+          {
+            "file": "reflexo_ativo/hitl_tui_gate.ts",
+            "line": 1,
+            "to": "ganglios_soc/l3_response_planner_agent.ts"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "add an entry file to ganglios_soc that re-exports what other modules use, and import from it",
+        "if deep imports are the project convention, set rules.coupling.internalLeak.entries or ignore the rule in the analysis config"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "ganglios_soc/l1_triage_agent.ts",
+          "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts",
+          "ganglios_soc/l3_response_planner_agent.ts",
+          "index.ts",
+          "reflexo_ativo/hitl_tui_gate.ts"
+        ],
+        "sha256": "429f3f9d08106509e4b630fd3ebbdb16326e41da665c64840b2266c2679eca42"
+      }
+    },
+    {
+      "id": "COUP-7d2b04c5d502",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "reflexo_ativo has no entry file: 2 modules import 3 of its 3 files directly (4 imports).",
+      "subject": {
+        "module": "reflexo_ativo"
+      },
+      "evidence": {
+        "entries": [],
+        "entrySource": "none",
+        "internalFiles": [
+          "reflexo_ativo/active_live_treatment_agent.ts",
+          "reflexo_ativo/active_vuln_closer_agent.ts",
+          "reflexo_ativo/hitl_tui_gate.ts"
+        ],
+        "moduleFiles": 3,
+        "consumers": [
+          "imunidade_adaptativa",
+          "index"
+        ],
+        "viaEntry": 0,
+        "totalImports": 4,
+        "files": [
+          "imunidade_adaptativa/hunt_and_lessons_feedback.ts",
+          "index.ts"
+        ],
+        "imports": [
+          {
+            "file": "imunidade_adaptativa/hunt_and_lessons_feedback.ts",
+            "line": 1,
+            "to": "reflexo_ativo/active_vuln_closer_agent.ts"
+          },
+          {
+            "file": "index.ts",
+            "line": 5,
+            "to": "reflexo_ativo/hitl_tui_gate.ts"
+          },
+          {
+            "file": "index.ts",
+            "line": 6,
+            "to": "reflexo_ativo/active_live_treatment_agent.ts"
+          },
+          {
+            "file": "index.ts",
+            "line": 7,
+            "to": "reflexo_ativo/active_vuln_closer_agent.ts"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "add an entry file to reflexo_ativo that re-exports what other modules use, and import from it",
+        "if deep imports are the project convention, set rules.coupling.internalLeak.entries or ignore the rule in the analysis config"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "imunidade_adaptativa/hunt_and_lessons_feedback.ts",
+          "index.ts",
+          "reflexo_ativo/active_live_treatment_agent.ts",
+          "reflexo_ativo/active_vuln_closer_agent.ts",
+          "reflexo_ativo/hitl_tui_gate.ts"
+        ],
+        "sha256": "660cc08be352cc4aa3924f7cc4a9a87a1d4ab3bb121544484e83fd38ad7ce4ea"
+      }
+    }
+  ]
+}

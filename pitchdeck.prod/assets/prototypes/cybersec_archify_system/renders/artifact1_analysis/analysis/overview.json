@@ -1,0 +1,177 @@
+{
+  "verdict": "none-found",
+  "counts": {
+    "findings": 0,
+    "error": 0,
+    "warning": 0,
+    "info": 0,
+    "accepted": 0,
+    "acceptedErrors": 0,
+    "offDiagram": null
+  },
+  "review": null,
+  "groups": [],
+  "priorities": [],
+  "investigation": {
+    "leads": [],
+    "architecture": {
+      "modules": 5,
+      "edges": 8,
+      "hotspots": [
+        {
+          "id": "membrana_externa",
+          "path": "membrana_externa",
+          "files": 2,
+          "loc": 38,
+          "fanIn": 3,
+          "fanOut": 0,
+          "instability": 0,
+          "entry": [
+            "membrana_externa/packet_probe_l3_l7.ts",
+            "membrana_externa/siem_scada_bridge.ts"
+          ],
+          "readingWeight": 114
+        },
+        {
+          "id": "espinha_esqueletica",
+          "path": "espinha_esqueletica",
+          "files": 2,
+          "loc": 42,
+          "fanIn": 2,
+          "fanOut": 2,
+          "instability": 0.5,
+          "entry": [
+            "espinha_esqueletica/schema_lineage_spine.ts",
+            "espinha_esqueletica/etl_distill_backbone.ts"
+          ],
+          "readingWeight": 108.568
+        },
+        {
+          "id": "membrana_dlp_lgpd",
+          "path": "membrana_dlp_lgpd",
+          "files": 2,
+          "loc": 39,
+          "fanIn": 2,
+          "fanOut": 1,
+          "instability": 0.333,
+          "entry": [
+            "membrana_dlp_lgpd/dlp_policy_membrane.ts",
+            "membrana_dlp_lgpd/sensitive_data_classifier.ts"
+          ],
+          "readingWeight": 100.814
+        },
+        {
+          "id": "cortex_memoria",
+          "path": "cortex_memoria",
+          "files": 1,
+          "loc": 17,
+          "fanIn": 1,
+          "fanOut": 1,
+          "instability": 0.5,
+          "entry": [
+            "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts"
+          ],
+          "readingWeight": 34
+        },
+        {
+          "id": "index",
+          "path": null,
+          "files": 1,
+          "loc": 17,
+          "fanIn": 0,
+          "fanOut": 4,
+          "instability": 1,
+          "entry": [
+            "index.ts"
+          ],
+          "readingWeight": 17
+        }
+      ],
+      "hotspotRanking": "Connected modules ordered by loc * (1 + log2(1 + fanIn)), then fanIn, fanOut and id. A bounded reading order, not inferred business importance, defect severity or refactoring advice.",
+      "strongestEdges": [
+        {
+          "from": "espinha_esqueletica",
+          "to": "membrana_dlp_lgpd",
+          "weight": 2,
+          "sample": "espinha_esqueletica/etl_distill_backbone.ts:3"
+        },
+        {
+          "from": "espinha_esqueletica",
+          "to": "membrana_externa",
+          "weight": 2,
+          "sample": "espinha_esqueletica/etl_distill_backbone.ts:1"
+        },
+        {
+          "from": "index",
+          "to": "espinha_esqueletica",
+          "weight": 2,
+          "sample": "index.ts:5"
+        },
+        {
+          "from": "index",
+          "to": "membrana_dlp_lgpd",
+          "weight": 2,
+          "sample": "index.ts:3"
+        },
+        {
+          "from": "index",
+          "to": "membrana_externa",
+          "weight": 2,
+          "sample": "index.ts:1"
+        }
+      ],
+      "structuralSignals": []
+    }
+  },
+  "findings": [],
+  "coverage": {
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "files": {
+      "analyzed": 8,
+      "excludedByRole": 0,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "excludePatterns": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/target/**/*.java",
+        "**/coverage/**",
+        "**/*.d.ts",
+        "**/venv/**",
+        "**/venv-*/**",
+        "**/.venv/**",
+        "**/site-packages/**",
+        "**/__pycache__/**",
+        "**/.pytest_cache/**",
+        "**/.git/**",
+        "**/_archive/**"
+      ],
+      "parseErrors": []
+    },
+    "otherLanguages": [],
+    "unresolved": {
+      "external": 0,
+      "outside": 0,
+      "unknown": 0,
+      "opaque": 0
+    },
+    "rules": {
+      "run": [
+        "coupling/import-cycle",
+        "coupling/cycle",
+        "coupling/hub",
+        "coupling/concentration",
+        "coupling/internal-leak",
+        "complexity/function"
+      ],
+      "suppressed": []
+    },
+    "unmappedModules": [],
+    "boundaries": null,
+    "duplicates": null
+  }
+}
