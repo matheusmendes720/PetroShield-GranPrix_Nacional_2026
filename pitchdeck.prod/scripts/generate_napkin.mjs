@@ -17,22 +17,22 @@ const OUT_DIR = path.resolve(__dirname, '../assets/napkin');
 
 const VISUALS = [
   {
-    file: 'slide01_cancela_vs_alfandega.svg',
+    file: 'slide01_cancela_vs_alfandega.png',
     content:
       'Comparação direta em 2 colunas: (1) Cancela Burra: bloqueia tudo, alto falso positivo, trava a operação. vs. (2) Alfândega Inteligente (Proxy DLP L7): inspeção semântica em 14ms, mascara P-74 em [ATIVO_RESTRITO], menos de 5% de falsos positivos.',
-    context: 'Slide executivo minimalista de cibersegurança industrial (PetroShield). Estilo limpo, poucos rótulos, leitura em 1 segundo.',
+    context: 'Slide executivo minimalista de cibersegurança industrial (PetroShield) em fundo escuro verde-petróleo. Estilo limpo, poucos rótulos, leitura em 1 segundo.',
   },
   {
-    file: 'slide02_porta_sem_cortafogo_it_ot.svg',
+    file: 'slide02_porta_sem_cortafogo_it_ot.png',
     content:
       'Fluxo horizontal de 3 etapas: 62% Ataque via Supply Chain (Terceiros) → Movimento Lateral Silencioso na Rede Corporativa (IT) → Porta Sem Corta-Fogo → Paralisação da Operação Industrial Crítica (OT / Energia).',
-    context: 'Diagrama horizontal minimalista para slide de TCC executivo sobre impacto IT para OT.',
+    context: 'Diagrama horizontal minimalista para slide executivo em fundo escuro verde-petróleo sobre impacto IT para OT.',
   },
   {
-    file: 'slide03_envelopes_lacrados_doh.svg',
+    file: 'slide03_envelopes_lacrados_doh.png',
     content:
       'Analogia visual em 3 passos: Dado Sísmico Pré-Sal (90 GB em 72h) → Envelope Lacrado via DNS-over-HTTPS (DoH) → Firewall Clássico Cego (vê o tráfego sair mas não lê o conteúdo).',
-    context: 'Micro-diagrama horizontal limpo para explicar exfiltração via DoH em 1 segundo.',
+    context: 'Micro-diagrama horizontal limpo em fundo escuro verde-petróleo para explicar exfiltração via DoH em 1 segundo.',
   },
 ];
 
@@ -49,12 +49,13 @@ async function generateOne(item) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      format: 'svg',
+      format: 'png',
       content: item.content,
       context: item.context,
       language: 'pt-BR',
       number_of_visuals: 1,
       transparent_background: true,
+      inverted_color: true,
     }),
   });
 
@@ -96,10 +97,10 @@ async function generateOne(item) {
     throw new Error(`Download failed (${fRes.status}): ${await fRes.text()}`);
   }
 
-  const svgText = await fRes.text();
+  const buf = Buffer.from(await fRes.arrayBuffer());
   const outPath = path.join(OUT_DIR, item.file);
-  await fs.writeFile(outPath, svgText, 'utf8');
-  console.log(`  ✓ Saved ${outPath} (${svgText.length} bytes)`);
+  await fs.writeFile(outPath, buf);
+  console.log(`  ✓ Saved ${outPath} (${buf.length} bytes)`);
 }
 
 async function main() {

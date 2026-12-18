@@ -48,8 +48,9 @@
               <p class="kpi-sub">Mascaramento PII/OT</p>
             </div>
           </div>
-          <div class="infographic-frame" data-theme="light-plate" style="flex:1; min-height:140px;">
-            <img src="./assets/napkin/slide01_cancela_vs_alfandega.svg" alt="Cancela Burra vs Alfândega Inteligente" />
+          <div class="infographic-frame" data-theme="napkin-dark" style="flex:1; min-height:150px;">
+            <img src="./assets/napkin/slide01_cancela_vs_alfandega.png" alt="Cancela Burra vs Alfândega Inteligente" />
+            <span class="frame-caption">Napkin · Cancela vs. Alfândega L7</span>
           </div>
         </div>
 
@@ -84,48 +85,36 @@
         <span class="time-badge">1:15 – 2:55 (1m40s)</span>
       </header>
 
-      <div class="slide-body stack">
-        <div class="kpi-grid-4" style="flex:1;">
-          <div class="card danger stack" style="justify-content:space-between;">
-            <div>
-              <div class="card-label danger">NotPetya</div>
-              <div class="hero-number danger" style="font-size:2.6rem;">$300M</div>
-              <p class="kpi-sub">Maersk · <strong>$10B</strong> global</p>
-            </div>
-            <span class="chip danger">Update contaminado</span>
+      <div class="slide-body slide-02-wireframe">
+        <div class="slide-02-cards">
+          <div class="card danger">
+            <div class="card-label danger">NotPetya</div>
+            <div class="hero-number danger">$300M</div>
+            <p class="kpi-sub">Maersk · <strong>$10B</strong> global</p>
           </div>
 
-          <div class="card danger stack" style="justify-content:space-between;">
-            <div>
-              <div class="card-label danger">Norsk Hydro</div>
-              <div class="hero-number danger" style="font-size:2.6rem;">$70M</div>
-              <p class="kpi-sub">Operação manual global</p>
-            </div>
-            <span class="chip danger">IT paralisou OT</span>
+          <div class="card danger">
+            <div class="card-label danger">Norsk Hydro</div>
+            <div class="hero-number danger">$70M</div>
+            <p class="kpi-sub">IT paralisou OT global</p>
           </div>
 
-          <div class="card danger stack" style="justify-content:space-between;">
-            <div>
-              <div class="card-label amber">SolarWinds</div>
-              <div class="hero-number amber" style="font-size:2.6rem;">18k</div>
-              <p class="kpi-sub">Organizações afetadas</p>
-            </div>
-            <span class="chip amber">Cadeia de suprimentos</span>
+          <div class="card danger">
+            <div class="card-label amber">SolarWinds</div>
+            <div class="hero-number amber">18k</div>
+            <p class="kpi-sub">Organizações afetadas</p>
           </div>
 
-          <div class="card danger stack" style="justify-content:space-between;">
-            <div>
-              <div class="card-label amber">Colonial Pipeline</div>
-              <div class="hero-number amber" style="font-size:2.6rem;">6 dias</div>
-              <p class="kpi-sub">45% combustível Costa Leste</p>
-            </div>
-            <span class="chip amber">Energia crítica parada</span>
+          <div class="card danger">
+            <div class="card-label amber">Colonial Pipeline</div>
+            <div class="hero-number amber">6 dias</div>
+            <p class="kpi-sub">45% combustível Costa Leste</p>
           </div>
         </div>
 
-        <div class="infographic-frame" data-theme="light-plate" style="flex:1.05; min-height:200px;">
-          <img src="./assets/napkin/slide02_porta_sem_cortafogo_it_ot.svg" alt="Porta Sem Corta-Fogo IT para OT" />
-          <span class="frame-caption">Napkin · Fluxo IT → OT sem Corta-Fogo</span>
+        <div class="infographic-frame" data-theme="napkin-dark">
+          <img src="./assets/napkin/slide02_porta_sem_cortafogo_it_ot.png" alt="Porta Sem Corta-Fogo IT para OT" />
+          <span class="frame-caption">Napkin · 62% Supply Chain → IT → OT sem Corta-Fogo</span>
         </div>
       </div>
     </section>
@@ -161,8 +150,9 @@
               <p class="kpi-sub">Superfície híbrida</p>
             </div>
           </div>
-          <div class="infographic-frame" data-theme="light-plate" style="flex:1; min-height:140px;">
-            <img src="./assets/napkin/slide03_envelopes_lacrados_doh.svg" alt="Envelopes Lacrados via DoH" />
+          <div class="infographic-frame" data-theme="napkin-dark" style="flex:1; min-height:150px;">
+            <img src="./assets/napkin/slide03_envelopes_lacrados_doh.png" alt="Envelopes Lacrados via DoH" />
+            <span class="frame-caption">Napkin · Túnel DoH</span>
           </div>
         </div>
 
@@ -188,14 +178,15 @@
       <div class="slide-body grid-full">
         <div class="video-stage">
           <div class="video-overlay-bar">
-            <label class="btn-stage" style="cursor:pointer;">
-              Selecionar Vídeo 1 (.mp4)
-              <input type="file" accept="video/*" data-video-picker="video-1-player" style="display:none;" />
-            </label>
+            <a class="btn-stage secondary" href="https://youtu.be/xiI1fGzp_rs" target="_blank" rel="noopener" style="text-decoration:none;">Abrir no YouTube ↗</a>
           </div>
-          <video id="video-1-player" controls preload="metadata">
-            <!-- Defina o caminho padrão do vídeo 1 aqui quando disponível -->
-          </video>
+          <iframe
+            src="https://www.youtube.com/embed/xiI1fGzp_rs?rel=0&modestbranding=1"
+            title="Vídeo 1 — Prólogo Compacto da Solução PetroShield (3:17)"
+            style="width:100%; height:100%; border:0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
         </div>
       </div>
     </section>
@@ -536,12 +527,15 @@
 
         <div class="video-stage">
           <div class="video-overlay-bar">
-            <label class="btn-stage" style="cursor:pointer;">
-              Selecionar Vídeo 2 (.mp4)
-              <input type="file" accept="video/*" data-video-picker="video-2-player" style="display:none;" />
-            </label>
+            <a class="btn-stage secondary" href="https://youtu.be/JqrYHyYS9ac" target="_blank" rel="noopener" style="text-decoration:none;">Abrir no YouTube ↗</a>
           </div>
-          <video id="video-2-player" controls preload="metadata"></video>
+          <iframe
+            src="https://www.youtube.com/embed/JqrYHyYS9ac?rel=0&modestbranding=1"
+            title="Vídeo 2 — Encerramento PetroShield (2:00)"
+            style="width:100%; height:100%; border:0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
         </div>
       </div>
     </section>
