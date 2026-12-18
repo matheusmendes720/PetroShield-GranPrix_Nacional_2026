@@ -271,6 +271,38 @@ body.bg-hidden #bg-circuit-mesh {
   padding: 10px;
 }
 
+.infographic-frame[data-theme="napkin-dark"] {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 50%, rgba(0, 229, 153, 0.08) 0%, rgba(7, 26, 29, 0.72) 70%),
+    linear-gradient(160deg, rgba(12, 42, 44, 0.65) 0%, rgba(4, 13, 16, 0.88) 100%);
+  border: 1px solid rgba(0, 229, 153, 0.28);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(0, 229, 153, 0.14);
+  padding: 14px 18px;
+  backdrop-filter: blur(12px);
+}
+
+/* ── Wireframe Precision Helpers ── */
+.slide-02-wireframe {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+}
+
+.slide-02-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.slide-02-cards .card {
+  padding: 16px 18px;
+}
+
+.slide-02-cards .hero-number {
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  margin: 4px 0;
+}
+
 .infographic-frame img {
   width: 100%;
   height: 100%;
