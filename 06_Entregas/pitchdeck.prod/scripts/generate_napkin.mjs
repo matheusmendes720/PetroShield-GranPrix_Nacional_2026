@@ -34,6 +34,24 @@ const VISUALS = [
       'Analogia visual em 3 passos: Dado Sísmico Pré-Sal (90 GB em 72h) → Envelope Lacrado via DNS-over-HTTPS (DoH) → Firewall Clássico Cego (vê o tráfego sair mas não lê o conteúdo).',
     context: 'Micro-diagrama horizontal limpo em fundo escuro verde-petróleo para explicar exfiltração via DoH em 1 segundo.',
   },
+  {
+    file: 'slide05_torre_ai_native_80_20.png',
+    content:
+      'Fluxo horizontal de 3 blocos: 80% Triagem Autônoma IA (RAG self-healing) → 20% Decisão Crítica HITL (Humano no Comando) → Resultado: 12 segundos de MTTD (vs 197d Global / 322d BR).',
+    context: 'Micro-diagrama executivo minimalista em fundo escuro verde-petróleo para cibersegurança AI-Native.',
+  },
+  {
+    file: 'slide08_apolice_retorno_positivo.png',
+    content:
+      'Equação visual de valor financeiro em 3 etapas: Investimento TCO 3 Anos (R$ 18,86M) → Perda Evitada EAL (R$ 120M) → Retorno Líquido Positivo (VPL R$ 80,55M | ROI 6,4x | Payback 2,3 meses).',
+    context: 'Diagrama financeiro minimalista estilo executivo CFO em fundo escuro verde-petróleo.',
+  },
+  {
+    file: 'slide13_sintese_petroshield.png',
+    content:
+      '3 pilares convergindo para Resiliência Operacional: (1) 14ms Proxy DLP L7 · (2) 12s MTTD SOC AI-Native · (3) VPL R$ 80,55M (-83,2% custo/TB).',
+    context: 'Diagrama de encerramento limpo e memorável em fundo escuro verde-petróleo para banca de TCC.',
+  },
 ];
 
 async function sleep(ms) {
@@ -41,7 +59,13 @@ async function sleep(ms) {
 }
 
 async function generateOne(item) {
-  console.log(`→ Requesting Napkin SVG: ${item.file}`);
+  const outPath = path.join(OUT_DIR, item.file);
+  try {
+    await fs.access(outPath);
+    console.log(`  ↷ Skipping existing ${item.file}`);
+    return;
+  } catch {}
+  console.log(`→ Requesting Napkin PNG: ${item.file}`);
   const res = await fetch('https://api.napkin.ai/v1/visual', {
     method: 'POST',
     headers: {
@@ -98,7 +122,6 @@ async function generateOne(item) {
   }
 
   const buf = Buffer.from(await fRes.arrayBuffer());
-  const outPath = path.join(OUT_DIR, item.file);
   await fs.writeFile(outPath, buf);
   console.log(`  ✓ Saved ${outPath} (${buf.length} bytes)`);
 }
