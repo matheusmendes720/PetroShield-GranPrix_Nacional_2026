@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>PetroShield · Tabuleiro Visão de Cima (3 / 5 / 10 / 15 min)</title>
+<style>
+  :root { --bg:#070b14; --card:#0f172a; --border:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#10b981; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:Inter,system-ui,sans-serif; overflow-x:auto; }
+  header { position:sticky; top:0; left:0; z-index:20; background:rgba(7,11,20,.95); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border); padding:12px 20px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  header h1 { font-size:15px; font-weight:700; letter-spacing:.03em; color:#fff; margin-right:auto; }
+  .btn { background:#1e293b; color:#e2e8f0; border:1px solid #334155; padding:6px 12px; border-radius:6px; cursor:pointer; font-size:12px; font-weight:600; }
+  .btn.active { background:var(--accent); color:#04110b; border-color:var(--accent); }
+  main { padding:20px; transform-origin:top left; }
+  .lane { margin-bottom:36px; }
+  .lane.hidden { display:none; }
+  .lane-header { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:#0b1220;
+    border-radius:8px; margin-bottom:12px; position:sticky; left:20px; width:max-content; min-width:520px; }
+  .lane-header h2 { font-size:14px; letter-spacing:.04em; }
+  .lane-header span { font-size:11px; color:var(--muted); margin-left:16px; }
+  .lane-track { display:flex; gap:16px; width:max-content; }
+  .col-card { width:360px; background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+  .top-box { padding:12px; border-bottom:1px solid var(--border); min-height:118px; }
+  .meta { font-size:11px; color:var(--muted); margin-bottom:4px; }
+  .num { color:var(--accent); font-weight:700; }
+  .headline { font-size:13px; font-weight:700; color:#fff; margin-bottom:6px; line-height:1.3; }
+  .visual { font-size:11px; color:#38bdf8; line-height:1.35; }
+  .img-box { background:#020617; cursor:zoom-in; border-bottom:1px solid var(--border); aspect-ratio:16/9; overflow:hidden; }
+  .img-box img { width:100%; height:100%; object-fit:cover; display:block; }
+  .bot-box { padding:12px; font-size:12px; line-height:1.45; flex:1; outline:none; }
+  .bot-box:focus { background:#131f38; }
+  .oral-label { font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); font-weight:700; margin-bottom:5px; }
+  .cues { margin-top:8px; padding-top:8px; border-top:1px dashed #334155; font-size:11px; color:#fbbf24; }
+  #lb { position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; flex-direction:column; z-index:100; padding:24px; }
+  #lb.open { display:flex; }
+  #lb img { max-width:94vw; max-height:84vh; border:1px solid #334155; border-radius:8px; }
+  #lb p { margin-top:12px; font-size:14px; color:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PETROSHIELD · TABULEIRO VISÃO DE CIMA (3 · 5 · 10 · 15 MIN)</h1>
+  <button class="btn active" onclick="toggleLane('m3', this)">3 min</button>
+  <button class="btn active" onclick="toggleLane('m5', this)">5 min</button>
+  <button class="btn active" onclick="toggleLane('m10', this)">10 min</button>
+  <button class="btn active" onclick="toggleLane('m15', this)">15 min (Master)</button>
+  <button class="btn" onclick="setZoom(0.65)">Zoom 65%</button>
+  <button class="btn" onclick="setZoom(0.85)">Zoom 85%</button>
+  <button class="btn" onclick="setZoom(1)">Zoom 100%</button>
+</header>
+<main id="board">
+    <section class="lane" data-lane="m3">
+      <div class="lane-header" style="border-left: 5px solid #22c55e">
+        <h2>RAIA 1 · PITCH 3 MIN (Palco Rápido)</h2>
+        <span>20 Slides Alinhados Horizontalmente</span>
+      </div>
+      <div class="lane-track">
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 01</span> · Abertura · Hook</div>
+            <div class="headline">197 DIAS PARA DESCOBRIR. 12 SEGUNDOS PARA BLOQUEAR.</div>
+            <div class="visual">🎨 Contador gigante 197d (BR 322d) → 12s AxeGuard</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_01.png', 'Slide 01 — 197 DIAS PARA DESCOBRIR. 12 SEGUNDOS PARA BLOQUEAR.')">
+            <img src="assets/slide_prints/slide_01.png" alt="Slide 01" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>197 dias global / 322 dias BR para descobrir invasão. 5,9 TB vazados no escuro.</p>
+            <div class="cues">⚡ Contato visual firme · pausa 0,5s após &#x27;322 dias&#x27;.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 02</span> · Problema · Supply Chain</div>
+            <div class="headline">62% DOS ATAQUES EM O&amp;G ENTRAM POR FORNECEDORES</div>
+            <div class="visual">🎨 Cards: NotPetya $10B, Colonial 6d, SolarWinds $100M + BR (Petrobras, OceanPact, Oceânica)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_02.png', 'Slide 02 — 62% DOS ATAQUES EM O&amp;G ENTRAM POR FORNECEDORES')">
+            <img src="assets/slide_prints/slide_02.png" alt="Slide 02" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>62% via fornecedor legítimo: NotPetya, SolarWinds, Colonial Pipeline (VPN sem MFA) + OceanPact/Oceânica.</p>
+            <div class="cues">⚡ Traduzir VPN (rede privada) e MFA (2º fator) na hora.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 03</span> · Transição 1 · 5 Vetores</div>
+            <div class="headline">5 SUPERFÍCIES DE ATAQUE CONVERGENTES</div>
+            <div class="visual">🎨 5 cards limpos: Supply Chain, Endpoint XR, OAuth, Proxy L7, Paralisia SOC</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_03.png', 'Slide 03 — 5 SUPERFÍCIES DE ATAQUE CONVERGENTES')">
+            <img src="assets/slide_prints/slide_03.png" alt="Slide 03" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>(Pular ou citar em 5s: 5 vetores que firewalls clássicos não veem.)</p>
+            <div class="cues">⚡ Marcar os 5 pontos nos dedos · ritmo crescente.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 04</span> · Caso-Âncora + XR</div>
+            <div class="headline">BACIA DE CAMPOS &amp; O PARADOXO XR</div>
+            <div class="visual">🎨 Timeline 90 GB/72h ($15–25M) + Infográfico cyberattack_anatomy_mobile_xrvr.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_04.png', 'Slide 04 — BACIA DE CAMPOS &amp; O PARADOXO XR')">
+            <img src="assets/slide_prints/slide_04.png" alt="Slide 04" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>Nov/2025 Bacia de Campos: Everest invadiu SA Exploration via VPN → 90 GB em 72h ($15–25M). Óculos XR multiplicam o risco.</p>
+            <div class="cues">⚡ Apontar para o infográfico XR à direita · preparar deixa do vídeo.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 05</span> · Respiro 1 · Vídeo Vertical</div>
+            <div class="headline">DO MAR À SEDE: PETROSHIELD EM 75s / 3m</div>
+            <div class="visual">🎨 Player Vídeo Vertical 9:16 + TOC Animado (8 takes sincronizados)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_05.png', 'Slide 05 — DO MAR À SEDE: PETROSHIELD EM 75s / 3m')">
+            <img src="assets/slide_prints/slide_05.png" alt="Slide 05" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>PLAY VÍDEO VERTICAL (respiro vocal) → introduz os 3 protótipos.</p>
+            <div class="cues">⚡ Respirar fundo, beber água, conferir o relógio.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 06</span> · SOC Intro · Infográficos</div>
+            <div class="headline">O QUE É UM SOC 24/7 — FECHANDO O PONTO CEGO</div>
+            <div class="visual">🎨 Infográficos soc_primer_analyst_247.jpg + aba soc_admin_panel.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_06.png', 'Slide 06 — O QUE É UM SOC 24/7 — FECHANDO O PONTO CEGO')">
+            <img src="assets/slide_prints/slide_06.png" alt="Slide 06" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>SOC = Centro de Operações de Segurança 24/7 para matar o ponto cego.</p>
+            <div class="cues">⚡ Apontar infográfico · transição direta para Demo 01.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 07</span> · LIVE DEMO 01 · SOC-sys</div>
+            <div class="headline">AO VIVO: SOC-SYS · TELEMETRIA &amp; ENTROPIA</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/soc-sys/ (sem Home do Hub)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_07.png', 'Slide 07 — AO VIVO: SOC-SYS · TELEMETRIA &amp; ENTROPIA')">
+            <img src="assets/slide_prints/slide_07.png" alt="Slide 07" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>10s ao vivo: SOC-sys enxergando anomalias em tempo real.</p>
+            <div class="cues">⚡ Clicar direto na interface · sem passar pela Home do Hub.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 08</span> · Arquitetura SOC + DLP</div>
+            <div class="headline">ARQUITETURA INTEGRADA: SOC AGÊNTICO + DLP L7</div>
+            <div class="visual">🎨 Infográfico agentic_dlp_soc_infographic_ptbr_v2_colorful_final.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_08.png', 'Slide 08 — ARQUITETURA INTEGRADA: SOC AGÊNTICO + DLP L7')">
+            <img src="assets/slide_prints/slide_08.png" alt="Slide 08" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>4 camadas COTS: MDM + QR/TPM + Proxy DLP + SOC Agêntico.</p>
+            <div class="cues">⚡ Usar a metáfora &#x27;do físico ao virtual&#x27; apontando o fluxo.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 09</span> · LIVE DEMO 02 · AXE-Guard</div>
+            <div class="headline">AO VIVO: AXE-GUARD · 6 AGENTES AUTÔNOMOS</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/axe-guard/</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_09.png', 'Slide 09 — AO VIVO: AXE-GUARD · 6 AGENTES AUTÔNOMOS')">
+            <img src="assets/slide_prints/slide_09.png" alt="Slide 09" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>10s ao vivo: agentes isolando redes OT/SCADA em 12 segundos.</p>
+            <div class="cues">⚡ Traduzir SCADA (válvulas/turbinas) e MITRE (mapa de táticas).</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 10</span> · Motor DLP · Infográficos</div>
+            <div class="headline">ALFÂNDEGA DE DADOS: MOTOR DLP &amp; ORQUESTRAÇÃO</div>
+            <div class="visual">🎨 Infográficos axeguard_dlp_engine.jpg + aba dlp_classic_primer.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_10.png', 'Slide 10 — ALFÂNDEGA DE DADOS: MOTOR DLP &amp; ORQUESTRAÇÃO')">
+            <img src="assets/slide_prints/slide_10.png" alt="Slide 10" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>Proxy DLP = alfândega inteligente mascarando P-74 em 14ms.</p>
+            <div class="cues">⚡ Enfatizar &#x27;nenhum segredo da Petrobras vai para IA pública&#x27;.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 11</span> · LIVE DEMO 03 · Finance</div>
+            <div class="headline">AO VIVO: FINANCE-CYBERSEC · ZERO MOCK</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/petroshield-finance/</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_11.png', 'Slide 11 — AO VIVO: FINANCE-CYBERSEC · ZERO MOCK')">
+            <img src="assets/slide_prints/slide_11.png" alt="Slide 11" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>15s: prompt P-74 mascarado na hora + Profit Matrix.</p>
+            <div class="cues">⚡ Clicar no prompt pronto da P-74 e depois na aba Profit Matrix.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 12</span> · Transição 2 · Impacto</div>
+            <div class="headline">ANTES × DEPOIS: ORDEM DE GRANDEZA</div>
+            <div class="visual">🎨 3 comparativos gigantes: 197d→12s · 5,9 TB→4 MB · -83,2% custo/TB</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_12.png', 'Slide 12 — ANTES × DEPOIS: ORDEM DE GRANDEZA')">
+            <img src="assets/slide_prints/slide_12.png" alt="Slide 12" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>(1 frase-ponte: 197d→12s, 5,9 TB→4 MB, -83% custo.)</p>
+            <div class="cues">⚡ Pausa curta de transição · mudar tom para executivo/CFO.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 13</span> · Transição 3 · Negócio</div>
+            <div class="headline">LEAN CANVAS — ONDE O DINHEIRO ENTRA E SAI</div>
+            <div class="visual">🎨 Grid Lean Canvas limpo (B2B Enterprise recorrente)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_13.png', 'Slide 13 — LEAN CANVAS — ONDE O DINHEIRO ENTRA E SAI')">
+            <img src="assets/slide_prints/slide_13.png" alt="Slide 13" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>(Pular com 1 seta no corte de 3 min.)</p>
+            <div class="cues">⚡ Falar em linguagem de diretoria/contrato enterprise.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 14</span> · Viabilidade · CFO SSOT</div>
+            <div class="headline">VIABILIDADE ECONÔMICA: ROI 6,4× · VPL R$ 80,55M</div>
+            <div class="visual">🎨 Infográfico viabilidade_economica_financeira.jpg + KPIs SSOT (SEM 47×!)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_14.png', 'Slide 14 — VIABILIDADE ECONÔMICA: ROI 6,4× · VPL R$ 80,55M')">
+            <img src="assets/slide_prints/slide_14.png" alt="Slide 14" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>TCO 3a R$ 18,86M vs R$ 120M evitados · VPL R$ 80,55M · ROI 6,4× · Payback 2,3m.</p>
+            <div class="cues">⚡ REGRA SSOT: falar apenas 6,4× aqui (nunca misturar com 47×).</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 15</span> · Infra &amp; Custos Petrobras</div>
+            <div class="headline">INFRAESTRUTURA REAL: 43,92 TB/MÊS · -83,2% VS SIEM</div>
+            <div class="visual">🎨 Infográfico infra_tech_estrutura_custos_petrobras.jpg + R$ 9.563/TB</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_15.png', 'Slide 15 — INFRAESTRUTURA REAL: 43,92 TB/MÊS · -83,2% VS SIEM')">
+            <img src="assets/slide_prints/slide_15.png" alt="Slide 15" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>180 XR + 4 zonas = 43,92 TB/mês a R$ 9,5k/TB (-83% vs SIEM).</p>
+            <div class="cues">⚡ Apontar a economia de 83,2% no infográfico.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 16</span> · CTA + Respiro 2 · Vídeo 2m</div>
+            <div class="headline">47× DE RETORNO SOBRE EXPOSIÇÃO · PILOTO 90 DIAS</div>
+            <div class="visual">🎨 ROI Exposição 47× (separado do 6,4×) + Player Vídeo Final 2:00 min</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_16.png', 'Slide 16 — 47× DE RETORNO SOBRE EXPOSIÇÃO · PILOTO 90 DIAS')">
+            <img src="assets/slide_prints/slide_16.png" alt="Slide 16" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>47× exposição Ano 1 · Piloto 90d · De 197d para 12s → PLAY VÍDEO 2:00.</p>
+            <div class="cues">⚡ REGRA SSOT: 47× exclusivo aqui · clicar Play imediatamente.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 17</span> · Apêndice 1 · Knowledge Graph</div>
+            <div class="headline">GRAFO DE CONHECIMENTO INTERATIVO</div>
+            <div class="visual">🎨 Iframe local: assets/prototypes/pitch_knowledge_graph/index.html</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_17.png', 'Slide 17 — GRAFO DE CONHECIMENTO INTERATIVO')">
+            <img src="assets/slide_prints/slide_17.png" alt="Slide 17" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>Apêndice Q&amp;A</p>
+            <div class="cues">⚡ Abrir sob demanda no Q&amp;A.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 18</span> · Apêndice 2 · Archify</div>
+            <div class="headline">TOPOLOGIA DE DEFESA (CYBERSEC ARCHIFY SYSTEM)</div>
+            <div class="visual">🎨 Iframe local: assets/prototypes/cybersec_archify_system/index.html</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_18.png', 'Slide 18 — TOPOLOGIA DE DEFESA (CYBERSEC ARCHIFY SYSTEM)')">
+            <img src="assets/slide_prints/slide_18.png" alt="Slide 18" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>Apêndice Q&amp;A</p>
+            <div class="cues">⚡ Abrir se avaliador técnico pedir deep-dive.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 19</span> · Roadmap 90 Dias</div>
+            <div class="headline">ROADMAP DE IMPLANTAÇÃO 90 DIAS (SEM PARAR PRODUÇÃO)</div>
+            <div class="visual">🎨 Infográfico roadmap_implantacao_90d_petroshield.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_19.png', 'Slide 19 — ROADMAP DE IMPLANTAÇÃO 90 DIAS (SEM PARAR PRODUÇÃO)')">
+            <img src="assets/slide_prints/slide_19.png" alt="Slide 19" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>Apêndice Q&amp;A (30d diagnóstico + 60d piloto)</p>
+            <div class="cues">⚡ Enfatizar &#x27;zero parada em refinaria/plataforma&#x27;.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 20</span> · Apêndice Final · MkDocs</div>
+            <div class="headline">DOCUMENTAÇÃO VIVA TECH &amp; NEGÓCIO (/docs/)</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/docs/</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_20.png', 'Slide 20 — DOCUMENTAÇÃO VIVA TECH &amp; NEGÓCIO (/docs/)')">
+            <img src="assets/slide_prints/slide_20.png" alt="Slide 20" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M3)</div>
+            <p>Apêndice Q&amp;A</p>
+            <div class="cues">⚡ Deixar aberto na tela durante toda a sabatina Q&amp;A.</div>
+          </div>
+        </div></div>
+    </section>
+    <section class="lane" data-lane="m5">
+      <div class="lane-header" style="border-left: 5px solid #06b6d4">
+        <h2>RAIA 2 · PITCH 5 MIN (Banca Padrão)</h2>
+        <span>20 Slides Alinhados Horizontalmente</span>
+      </div>
+      <div class="lane-track">
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 01</span> · Abertura · Hook</div>
+            <div class="headline">197 DIAS PARA DESCOBRIR. 12 SEGUNDOS PARA BLOQUEAR.</div>
+            <div class="visual">🎨 Contador gigante 197d (BR 322d) → 12s AxeGuard</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_01.png', 'Slide 01 — 197 DIAS PARA DESCOBRIR. 12 SEGUNDOS PARA BLOQUEAR.')">
+            <img src="assets/slide_prints/slide_01.png" alt="Slide 01" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>IBM: 197d global, 322d BR. Enquanto o relógio corre, invasor suga 5,9 TB sem alarme.</p>
+            <div class="cues">⚡ Contato visual firme · pausa 0,5s após &#x27;322 dias&#x27;.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 02</span> · Problema · Supply Chain</div>
+            <div class="headline">62% DOS ATAQUES EM O&amp;G ENTRAM POR FORNECEDORES</div>
+            <div class="visual">🎨 Cards: NotPetya $10B, Colonial 6d, SolarWinds $100M + BR (Petrobras, OceanPact, Oceânica)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_02.png', 'Slide 02 — 62% DOS ATAQUES EM O&amp;G ENTRAM POR FORNECEDORES')">
+            <img src="assets/slide_prints/slide_02.png" alt="Slide 02" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>Sandworm/NotPetya ($10B), APT29/SolarWinds ($100M), Norsk Hydro ($70M), DarkSide/Colonial (6d via VPN sem MFA) + perímetro IT/OT BR.</p>
+            <div class="cues">⚡ Traduzir VPN (rede privada) e MFA (2º fator) na hora.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 03</span> · Transição 1 · 5 Vetores</div>
+            <div class="headline">5 SUPERFÍCIES DE ATAQUE CONVERGENTES</div>
+            <div class="visual">🎨 5 cards limpos: Supply Chain, Endpoint XR, OAuth, Proxy L7, Paralisia SOC</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_03.png', 'Slide 03 — 5 SUPERFÍCIES DE ATAQUE CONVERGENTES')">
+            <img src="assets/slide_prints/slide_03.png" alt="Slide 03" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>1. Supply Chain · 2. Endpoint XR · 3. OAuth · 4. Proxy L7 · 5. Paralisia SOC.</p>
+            <div class="cues">⚡ Marcar os 5 pontos nos dedos · ritmo crescente.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 04</span> · Caso-Âncora + XR</div>
+            <div class="headline">BACIA DE CAMPOS &amp; O PARADOXO XR</div>
+            <div class="visual">🎨 Timeline 90 GB/72h ($15–25M) + Infográfico cyberattack_anatomy_mobile_xrvr.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_04.png', 'Slide 04 — BACIA DE CAMPOS &amp; O PARADOXO XR')">
+            <img src="assets/slide_prints/slide_04.png" alt="Slide 04" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>SA Exploration (senha VPN em texto claro) → 90 GB via DNS-over-HTTPS ($15–25M) + 180 óculos XR ampliando superfície.</p>
+            <div class="cues">⚡ Apontar para o infográfico XR à direita · preparar deixa do vídeo.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 05</span> · Respiro 1 · Vídeo Vertical</div>
+            <div class="headline">DO MAR À SEDE: PETROSHIELD EM 75s / 3m</div>
+            <div class="visual">🎨 Player Vídeo Vertical 9:16 + TOC Animado (8 takes sincronizados)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_05.png', 'Slide 05 — DO MAR À SEDE: PETROSHIELD EM 75s / 3m')">
+            <img src="assets/slide_prints/slide_05.png" alt="Slide 05" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>PLAY VÍDEO VERTICAL (respiro vocal) acompanhando o TOC animado.</p>
+            <div class="cues">⚡ Respirar fundo, beber água, conferir o relógio.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 06</span> · SOC Intro · Infográficos</div>
+            <div class="headline">O QUE É UM SOC 24/7 — FECHANDO O PONTO CEGO</div>
+            <div class="visual">🎨 Infográficos soc_primer_analyst_247.jpg + aba soc_admin_panel.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_06.png', 'Slide 06 — O QUE É UM SOC 24/7 — FECHANDO O PONTO CEGO')">
+            <img src="assets/slide_prints/slide_06.png" alt="Slide 06" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>Diferença entre SOC tradicional (triagem humana lenta) e SOC contínuo.</p>
+            <div class="cues">⚡ Apontar infográfico · transição direta para Demo 01.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 07</span> · LIVE DEMO 01 · SOC-sys</div>
+            <div class="headline">AO VIVO: SOC-SYS · TELEMETRIA &amp; ENTROPIA</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/soc-sys/ (sem Home do Hub)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_07.png', 'Slide 07 — AO VIVO: SOC-SYS · TELEMETRIA &amp; ENTROPIA')">
+            <img src="assets/slide_prints/slide_07.png" alt="Slide 07" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>25s ao vivo: entropia de pacotes e tráfego antes de sair da planta.</p>
+            <div class="cues">⚡ Clicar direto na interface · sem passar pela Home do Hub.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 08</span> · Arquitetura SOC + DLP</div>
+            <div class="headline">ARQUITETURA INTEGRADA: SOC AGÊNTICO + DLP L7</div>
+            <div class="visual">🎨 Infográfico agentic_dlp_soc_infographic_ptbr_v2_colorful_final.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_08.png', 'Slide 08 — ARQUITETURA INTEGRADA: SOC AGÊNTICO + DLP L7')">
+            <img src="assets/slide_prints/slide_08.png" alt="Slide 08" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>MDM modo quiosque → QR+TPM 2.0 no hardware → Proxy DLP → Enclave + SOC.</p>
+            <div class="cues">⚡ Usar a metáfora &#x27;do físico ao virtual&#x27; apontando o fluxo.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 09</span> · LIVE DEMO 02 · AXE-Guard</div>
+            <div class="headline">AO VIVO: AXE-GUARD · 6 AGENTES AUTÔNOMOS</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/axe-guard/</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_09.png', 'Slide 09 — AO VIVO: AXE-GUARD · 6 AGENTES AUTÔNOMOS')">
+            <img src="assets/slide_prints/slide_09.png" alt="Slide 09" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>25s ao vivo: 6 agentes LangGraph cruzando MITRE ATT&amp;CK em &lt;12s.</p>
+            <div class="cues">⚡ Traduzir SCADA (válvulas/turbinas) e MITRE (mapa de táticas).</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 10</span> · Motor DLP · Infográficos</div>
+            <div class="headline">ALFÂNDEGA DE DADOS: MOTOR DLP &amp; ORQUESTRAÇÃO</div>
+            <div class="visual">🎨 Infográficos axeguard_dlp_engine.jpg + aba dlp_classic_primer.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_10.png', 'Slide 10 — ALFÂNDEGA DE DADOS: MOTOR DLP &amp; ORQUESTRAÇÃO')">
+            <img src="assets/slide_prints/slide_10.png" alt="Slide 10" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>FastAPI + Regex/NLP mascara segredos antes do Enclave Privado de IA.</p>
+            <div class="cues">⚡ Enfatizar &#x27;nenhum segredo da Petrobras vai para IA pública&#x27;.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 11</span> · LIVE DEMO 03 · Finance</div>
+            <div class="headline">AO VIVO: FINANCE-CYBERSEC · ZERO MOCK</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/petroshield-finance/</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_11.png', 'Slide 11 — AO VIVO: FINANCE-CYBERSEC · ZERO MOCK')">
+            <img src="assets/slide_prints/slide_11.png" alt="Slide 11" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>35s: Sandbox DLP P-74 → [ATIVO_RESTRITO] + Profit Matrix Zero Mock.</p>
+            <div class="cues">⚡ Clicar no prompt pronto da P-74 e depois na aba Profit Matrix.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 12</span> · Transição 2 · Impacto</div>
+            <div class="headline">ANTES × DEPOIS: ORDEM DE GRANDEZA</div>
+            <div class="visual">🎨 3 comparativos gigantes: 197d→12s · 5,9 TB→4 MB · -83,2% custo/TB</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_12.png', 'Slide 12 — ANTES × DEPOIS: ORDEM DE GRANDEZA')">
+            <img src="assets/slide_prints/slide_12.png" alt="Slide 12" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>Respiro visual pós-demo resumindo o salto em 3 métricas irrefutáveis.</p>
+            <div class="cues">⚡ Pausa curta de transição · mudar tom para executivo/CFO.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 13</span> · Transição 3 · Negócio</div>
+            <div class="headline">LEAN CANVAS — ONDE O DINHEIRO ENTRA E SAI</div>
+            <div class="visual">🎨 Grid Lean Canvas limpo (B2B Enterprise recorrente)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_13.png', 'Slide 13 — LEAN CANVAS — ONDE O DINHEIRO ENTRA E SAI')">
+            <img src="assets/slide_prints/slide_13.png" alt="Slide 13" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>Modelo B2B Enterprise recorrente por complexo operacional.</p>
+            <div class="cues">⚡ Falar em linguagem de diretoria/contrato enterprise.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 14</span> · Viabilidade · CFO SSOT</div>
+            <div class="headline">VIABILIDADE ECONÔMICA: ROI 6,4× · VPL R$ 80,55M</div>
+            <div class="visual">🎨 Infográfico viabilidade_economica_financeira.jpg + KPIs SSOT (SEM 47×!)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_14.png', 'Slide 14 — VIABILIDADE ECONÔMICA: ROI 6,4× · VPL R$ 80,55M')">
+            <img src="assets/slide_prints/slide_14.png" alt="Slide 14" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>Lucro líquido R$ 101M · VPL R$ 80,55M · ROI 6,4× · Payback 2,3 meses.</p>
+            <div class="cues">⚡ REGRA SSOT: falar apenas 6,4× aqui (nunca misturar com 47×).</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 15</span> · Infra &amp; Custos Petrobras</div>
+            <div class="headline">INFRAESTRUTURA REAL: 43,92 TB/MÊS · -83,2% VS SIEM</div>
+            <div class="visual">🎨 Infográfico infra_tech_estrutura_custos_petrobras.jpg + R$ 9.563/TB</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_15.png', 'Slide 15 — INFRAESTRUTURA REAL: 43,92 TB/MÊS · -83,2% VS SIEM')">
+            <img src="assets/slide_prints/slide_15.png" alt="Slide 15" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>Campos, Santos, REPLAN, REDUC: setup R$ 2,5M + R$ 420k/mês → -83,2%/TB.</p>
+            <div class="cues">⚡ Apontar a economia de 83,2% no infográfico.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 16</span> · CTA + Respiro 2 · Vídeo 2m</div>
+            <div class="headline">47× DE RETORNO SOBRE EXPOSIÇÃO · PILOTO 90 DIAS</div>
+            <div class="visual">🎨 ROI Exposição 47× (separado do 6,4×) + Player Vídeo Final 2:00 min</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_16.png', 'Slide 16 — 47× DE RETORNO SOBRE EXPOSIÇÃO · PILOTO 90 DIAS')">
+            <img src="assets/slide_prints/slide_16.png" alt="Slide 16" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>47× exposição (R$ 354M / R$ 7,54M) · LGPD &amp; ANP → PLAY VÍDEO 2:00.</p>
+            <div class="cues">⚡ REGRA SSOT: 47× exclusivo aqui · clicar Play imediatamente.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 17</span> · Apêndice 1 · Knowledge Graph</div>
+            <div class="headline">GRAFO DE CONHECIMENTO INTERATIVO</div>
+            <div class="visual">🎨 Iframe local: assets/prototypes/pitch_knowledge_graph/index.html</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_17.png', 'Slide 17 — GRAFO DE CONHECIMENTO INTERATIVO')">
+            <img src="assets/slide_prints/slide_17.png" alt="Slide 17" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>Apêndice Q&amp;A</p>
+            <div class="cues">⚡ Abrir sob demanda no Q&amp;A.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 18</span> · Apêndice 2 · Archify</div>
+            <div class="headline">TOPOLOGIA DE DEFESA (CYBERSEC ARCHIFY SYSTEM)</div>
+            <div class="visual">🎨 Iframe local: assets/prototypes/cybersec_archify_system/index.html</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_18.png', 'Slide 18 — TOPOLOGIA DE DEFESA (CYBERSEC ARCHIFY SYSTEM)')">
+            <img src="assets/slide_prints/slide_18.png" alt="Slide 18" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>Apêndice Q&amp;A</p>
+            <div class="cues">⚡ Abrir se avaliador técnico pedir deep-dive.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 19</span> · Roadmap 90 Dias</div>
+            <div class="headline">ROADMAP DE IMPLANTAÇÃO 90 DIAS (SEM PARAR PRODUÇÃO)</div>
+            <div class="visual">🎨 Infográfico roadmap_implantacao_90d_petroshield.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_19.png', 'Slide 19 — ROADMAP DE IMPLANTAÇÃO 90 DIAS (SEM PARAR PRODUÇÃO)')">
+            <img src="assets/slide_prints/slide_19.png" alt="Slide 19" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>Citar no fechamento ou Q&amp;A: 30d + 30d + 30d.</p>
+            <div class="cues">⚡ Enfatizar &#x27;zero parada em refinaria/plataforma&#x27;.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 20</span> · Apêndice Final · MkDocs</div>
+            <div class="headline">DOCUMENTAÇÃO VIVA TECH &amp; NEGÓCIO (/docs/)</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/docs/</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_20.png', 'Slide 20 — DOCUMENTAÇÃO VIVA TECH &amp; NEGÓCIO (/docs/)')">
+            <img src="assets/slide_prints/slide_20.png" alt="Slide 20" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M5)</div>
+            <p>Apêndice Q&amp;A</p>
+            <div class="cues">⚡ Deixar aberto na tela durante toda a sabatina Q&amp;A.</div>
+          </div>
+        </div></div>
+    </section>
+    <section class="lane" data-lane="m10">
+      <div class="lane-header" style="border-left: 5px solid #f59e0b">
+        <h2>RAIA 3 · PITCH 10 MIN (Completo)</h2>
+        <span>20 Slides Alinhados Horizontalmente</span>
+      </div>
+      <div class="lane-track">
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 01</span> · Abertura · Hook</div>
+            <div class="headline">197 DIAS PARA DESCOBRIR. 12 SEGUNDOS PARA BLOQUEAR.</div>
+            <div class="visual">🎨 Contador gigante 197d (BR 322d) → 12s AxeGuard</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_01.png', 'Slide 01 — 197 DIAS PARA DESCOBRIR. 12 SEGUNDOS PARA BLOQUEAR.')">
+            <img src="assets/slide_prints/slide_01.png" alt="Slide 01" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Hook completo: 197d/322d + transição para risco de balanço patrimonial e soberania.</p>
+            <div class="cues">⚡ Contato visual firme · pausa 0,5s após &#x27;322 dias&#x27;.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 02</span> · Problema · Supply Chain</div>
+            <div class="headline">62% DOS ATAQUES EM O&amp;G ENTRAM POR FORNECEDORES</div>
+            <div class="visual">🎨 Cards: NotPetya $10B, Colonial 6d, SolarWinds $100M + BR (Petrobras, OceanPact, Oceânica)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_02.png', 'Slide 02 — 62% DOS ATAQUES EM O&amp;G ENTRAM POR FORNECEDORES')">
+            <img src="assets/slide_prints/slide_02.png" alt="Slide 02" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Detalhamento geopolítico completo + convergência IT (escritório) com OT/SCADA (válvulas e turbinas).</p>
+            <div class="cues">⚡ Traduzir VPN (rede privada) e MFA (2º fator) na hora.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 03</span> · Transição 1 · 5 Vetores</div>
+            <div class="headline">5 SUPERFÍCIES DE ATAQUE CONVERGENTES</div>
+            <div class="visual">🎨 5 cards limpos: Supply Chain, Endpoint XR, OAuth, Proxy L7, Paralisia SOC</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_03.png', 'Slide 03 — 5 SUPERFÍCIES DE ATAQUE CONVERGENTES')">
+            <img src="assets/slide_prints/slide_03.png" alt="Slide 03" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Explicar cada uma das 5 superfícies de ataque com tradução didática.</p>
+            <div class="cues">⚡ Marcar os 5 pontos nos dedos · ritmo crescente.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 04</span> · Caso-Âncora + XR</div>
+            <div class="headline">BACIA DE CAMPOS &amp; O PARADOXO XR</div>
+            <div class="visual">🎨 Timeline 90 GB/72h ($15–25M) + Infográfico cyberattack_anatomy_mobile_xrvr.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_04.png', 'Slide 04 — BACIA DE CAMPOS &amp; O PARADOXO XR')">
+            <img src="assets/slide_prints/slide_04.png" alt="Slide 04" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Timeline T-30d phishing → T-7d senha compartilhada (12 func.) → T+0 1,25 GB/h Moldávia → T+90d dark web + PETR4 -1,2%.</p>
+            <div class="cues">⚡ Apontar para o infográfico XR à direita · preparar deixa do vídeo.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 05</span> · Respiro 1 · Vídeo Vertical</div>
+            <div class="headline">DO MAR À SEDE: PETROSHIELD EM 75s / 3m</div>
+            <div class="visual">🎨 Player Vídeo Vertical 9:16 + TOC Animado (8 takes sincronizados)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_05.png', 'Slide 05 — DO MAR À SEDE: PETROSHIELD EM 75s / 3m')">
+            <img src="assets/slide_prints/slide_05.png" alt="Slide 05" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>PLAY VÍDEO VERTICAL acompanhando os 8 takes do TOC.</p>
+            <div class="cues">⚡ Respirar fundo, beber água, conferir o relógio.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 06</span> · SOC Intro · Infográficos</div>
+            <div class="headline">O QUE É UM SOC 24/7 — FECHANDO O PONTO CEGO</div>
+            <div class="visual">🎨 Infográficos soc_primer_analyst_247.jpg + aba soc_admin_panel.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_06.png', 'Slide 06 — O QUE É UM SOC 24/7 — FECHANDO O PONTO CEGO')">
+            <img src="assets/slide_prints/slide_06.png" alt="Slide 06" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Mostrar aba 1 (SOC 24/7) e aba 2 (Painel Admin SOC).</p>
+            <div class="cues">⚡ Apontar infográfico · transição direta para Demo 01.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 07</span> · LIVE DEMO 01 · SOC-sys</div>
+            <div class="headline">AO VIVO: SOC-SYS · TELEMETRIA &amp; ENTROPIA</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/soc-sys/ (sem Home do Hub)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_07.png', 'Slide 07 — AO VIVO: SOC-SYS · TELEMETRIA &amp; ENTROPIA')">
+            <img src="assets/slide_prints/slide_07.png" alt="Slide 07" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>45s ao vivo: ciclo operacional em 8 estágios e alertas em tempo real.</p>
+            <div class="cues">⚡ Clicar direto na interface · sem passar pela Home do Hub.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 08</span> · Arquitetura SOC + DLP</div>
+            <div class="headline">ARQUITETURA INTEGRADA: SOC AGÊNTICO + DLP L7</div>
+            <div class="visual">🎨 Infográfico agentic_dlp_soc_infographic_ptbr_v2_colorful_final.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_08.png', 'Slide 08 — ARQUITETURA INTEGRADA: SOC AGÊNTICO + DLP L7')">
+            <img src="assets/slide_prints/slide_08.png" alt="Slide 08" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Detalhamento das 4 camadas COTS (90 dias, zero vendor lock-in).</p>
+            <div class="cues">⚡ Usar a metáfora &#x27;do físico ao virtual&#x27; apontando o fluxo.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 09</span> · LIVE DEMO 02 · AXE-Guard</div>
+            <div class="headline">AO VIVO: AXE-GUARD · 6 AGENTES AUTÔNOMOS</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/axe-guard/</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_09.png', 'Slide 09 — AO VIVO: AXE-GUARD · 6 AGENTES AUTÔNOMOS')">
+            <img src="assets/slide_prints/slide_09.png" alt="Slide 09" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>45s ao vivo: logs de orquestração multiagente e isolamento SCADA.</p>
+            <div class="cues">⚡ Traduzir SCADA (válvulas/turbinas) e MITRE (mapa de táticas).</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 10</span> · Motor DLP · Infográficos</div>
+            <div class="headline">ALFÂNDEGA DE DADOS: MOTOR DLP &amp; ORQUESTRAÇÃO</div>
+            <div class="visual">🎨 Infográficos axeguard_dlp_engine.jpg + aba dlp_classic_primer.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_10.png', 'Slide 10 — ALFÂNDEGA DE DADOS: MOTOR DLP &amp; ORQUESTRAÇÃO')">
+            <img src="assets/slide_prints/slide_10.png" alt="Slide 10" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Mostrar aba 1 (Motor AxeGuard DLP) + aba 2 (DLP Clássico Primer).</p>
+            <div class="cues">⚡ Enfatizar &#x27;nenhum segredo da Petrobras vai para IA pública&#x27;.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 11</span> · LIVE DEMO 03 · Finance</div>
+            <div class="headline">AO VIVO: FINANCE-CYBERSEC · ZERO MOCK</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/petroshield-finance/</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_11.png', 'Slide 11 — AO VIVO: FINANCE-CYBERSEC · ZERO MOCK')">
+            <img src="assets/slide_prints/slide_11.png" alt="Slide 11" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>60s: percorrer 3 abas CTO (Financeira, Negócio &amp; XR, Infra IT).</p>
+            <div class="cues">⚡ Clicar no prompt pronto da P-74 e depois na aba Profit Matrix.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 12</span> · Transição 2 · Impacto</div>
+            <div class="headline">ANTES × DEPOIS: ORDEM DE GRANDEZA</div>
+            <div class="visual">🎨 3 comparativos gigantes: 197d→12s · 5,9 TB→4 MB · -83,2% custo/TB</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_12.png', 'Slide 12 — ANTES × DEPOIS: ORDEM DE GRANDEZA')">
+            <img src="assets/slide_prints/slide_12.png" alt="Slide 12" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Ponte executiva conectando engenharia aos números de CFO.</p>
+            <div class="cues">⚡ Pausa curta de transição · mudar tom para executivo/CFO.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 13</span> · Transição 3 · Negócio</div>
+            <div class="headline">LEAN CANVAS — ONDE O DINHEIRO ENTRA E SAI</div>
+            <div class="visual">🎨 Grid Lean Canvas limpo (B2B Enterprise recorrente)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_13.png', 'Slide 13 — LEAN CANVAS — ONDE O DINHEIRO ENTRA E SAI')">
+            <img src="assets/slide_prints/slide_13.png" alt="Slide 13" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Setup 90d + recorrência gerenciada SOC/DLP por complexo Petrobras.</p>
+            <div class="cues">⚡ Falar em linguagem de diretoria/contrato enterprise.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 14</span> · Viabilidade · CFO SSOT</div>
+            <div class="headline">VIABILIDADE ECONÔMICA: ROI 6,4× · VPL R$ 80,55M</div>
+            <div class="visual">🎨 Infográfico viabilidade_economica_financeira.jpg + KPIs SSOT (SEM 47×!)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_14.png', 'Slide 14 — VIABILIDADE ECONÔMICA: ROI 6,4× · VPL R$ 80,55M')">
+            <img src="assets/slide_prints/slide_14.png" alt="Slide 14" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Incluir cenário conservador: F=0,2, C=R$ 75M ainda gera ROI 2,39× e payback 6m.</p>
+            <div class="cues">⚡ REGRA SSOT: falar apenas 6,4× aqui (nunca misturar com 47×).</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 15</span> · Infra &amp; Custos Petrobras</div>
+            <div class="headline">INFRAESTRUTURA REAL: 43,92 TB/MÊS · -83,2% VS SIEM</div>
+            <div class="visual">🎨 Infográfico infra_tech_estrutura_custos_petrobras.jpg + R$ 9.563/TB</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_15.png', 'Slide 15 — INFRAESTRUTURA REAL: 43,92 TB/MÊS · -83,2% VS SIEM')">
+            <img src="assets/slide_prints/slide_15.png" alt="Slide 15" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Comparação direta R$ 9.563/TB vs R$ 56.922/TB SIEM legado (527 TB/ano).</p>
+            <div class="cues">⚡ Apontar a economia de 83,2% no infográfico.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 16</span> · CTA + Respiro 2 · Vídeo 2m</div>
+            <div class="headline">47× DE RETORNO SOBRE EXPOSIÇÃO · PILOTO 90 DIAS</div>
+            <div class="visual">🎨 ROI Exposição 47× (separado do 6,4×) + Player Vídeo Final 2:00 min</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_16.png', 'Slide 16 — 47× DE RETORNO SOBRE EXPOSIÇÃO · PILOTO 90 DIAS')">
+            <img src="assets/slide_prints/slide_16.png" alt="Slide 16" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>CTA executivo + deixa para Vídeo Final 2:00 min.</p>
+            <div class="cues">⚡ REGRA SSOT: 47× exclusivo aqui · clicar Play imediatamente.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 17</span> · Apêndice 1 · Knowledge Graph</div>
+            <div class="headline">GRAFO DE CONHECIMENTO INTERATIVO</div>
+            <div class="visual">🎨 Iframe local: assets/prototypes/pitch_knowledge_graph/index.html</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_17.png', 'Slide 17 — GRAFO DE CONHECIMENTO INTERATIVO')">
+            <img src="assets/slide_prints/slide_17.png" alt="Slide 17" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Mostrar rastreabilidade tese → prova financeira → mecanismo.</p>
+            <div class="cues">⚡ Abrir sob demanda no Q&amp;A.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 18</span> · Apêndice 2 · Archify</div>
+            <div class="headline">TOPOLOGIA DE DEFESA (CYBERSEC ARCHIFY SYSTEM)</div>
+            <div class="visual">🎨 Iframe local: assets/prototypes/cybersec_archify_system/index.html</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_18.png', 'Slide 18 — TOPOLOGIA DE DEFESA (CYBERSEC ARCHIFY SYSTEM)')">
+            <img src="assets/slide_prints/slide_18.png" alt="Slide 18" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Topologia membranas, espinha e sistema nervoso.</p>
+            <div class="cues">⚡ Abrir se avaliador técnico pedir deep-dive.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 19</span> · Roadmap 90 Dias</div>
+            <div class="headline">ROADMAP DE IMPLANTAÇÃO 90 DIAS (SEM PARAR PRODUÇÃO)</div>
+            <div class="visual">🎨 Infográfico roadmap_implantacao_90d_petroshield.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_19.png', 'Slide 19 — ROADMAP DE IMPLANTAÇÃO 90 DIAS (SEM PARAR PRODUÇÃO)')">
+            <img src="assets/slide_prints/slide_19.png" alt="Slide 19" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Mostrar fases: 30d diagnóstico passivo → 30d 4 camadas → 30d operação LGPD/ANP.</p>
+            <div class="cues">⚡ Enfatizar &#x27;zero parada em refinaria/plataforma&#x27;.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 20</span> · Apêndice Final · MkDocs</div>
+            <div class="headline">DOCUMENTAÇÃO VIVA TECH &amp; NEGÓCIO (/docs/)</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/docs/</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_20.png', 'Slide 20 — DOCUMENTAÇÃO VIVA TECH &amp; NEGÓCIO (/docs/)')">
+            <img src="assets/slide_prints/slide_20.png" alt="Slide 20" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M10)</div>
+            <p>Encerramento provando maturidade de entrega enterprise.</p>
+            <div class="cues">⚡ Deixar aberto na tela durante toda a sabatina Q&amp;A.</div>
+          </div>
+        </div></div>
+    </section>
+    <section class="lane" data-lane="m15">
+      <div class="lane-header" style="border-left: 5px solid #ef4444">
+        <h2>RAIA 4 · PITCH 15 MIN (Produção McKinsey Master)</h2>
+        <span>20 Slides Alinhados Horizontalmente</span>
+      </div>
+      <div class="lane-track">
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 01</span> · Abertura · Hook</div>
+            <div class="headline">197 DIAS PARA DESCOBRIR. 12 SEGUNDOS PARA BLOQUEAR.</div>
+            <div class="visual">🎨 Contador gigante 197d (BR 322d) → 12s AxeGuard</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_01.png', 'Slide 01 — 197 DIAS PARA DESCOBRIR. 12 SEGUNDOS PARA BLOQUEAR.')">
+            <img src="assets/slide_prints/slide_01.png" alt="Slide 01" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Abertura McKinsey: 197d/322d não é métrica de TI, é balanço e soberania. PetroShield + AxeGuard: suíte de produtos de dados (Prevenção + Crise) em 12s.</p>
+            <div class="cues">⚡ Contato visual firme · pausa 0,5s após &#x27;322 dias&#x27;.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 02</span> · Problema · Supply Chain</div>
+            <div class="headline">62% DOS ATAQUES EM O&amp;G ENTRAM POR FORNECEDORES</div>
+            <div class="visual">🎨 Cards: NotPetya $10B, Colonial 6d, SolarWinds $100M + BR (Petrobras, OceanPact, Oceânica)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_02.png', 'Slide 02 — 62% DOS ATAQUES EM O&amp;G ENTRAM POR FORNECEDORES')">
+            <img src="assets/slide_prints/slide_02.png" alt="Slide 02" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>SCR Complicação: por que defesas tradicionais falham? 62% supply chain + casos globais + perímetro híbrido Petrobras/OceanPact/Oceânica.</p>
+            <div class="cues">⚡ Traduzir VPN (rede privada) e MFA (2º fator) na hora.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 03</span> · Transição 1 · 5 Vetores</div>
+            <div class="headline">5 SUPERFÍCIES DE ATAQUE CONVERGENTES</div>
+            <div class="visual">🎨 5 cards limpos: Supply Chain, Endpoint XR, OAuth, Proxy L7, Paralisia SOC</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_03.png', 'Slide 03 — 5 SUPERFÍCIES DE ATAQUE CONVERGENTES')">
+            <img src="assets/slide_prints/slide_03.png" alt="Slide 03" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Engenharia reversa dos 5 vetores: Supply Chain, Endpoint XR, Roubo OAuth, Exfiltração Camada 7 e Paralisia Operacional do SOC.</p>
+            <div class="cues">⚡ Marcar os 5 pontos nos dedos · ritmo crescente.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 04</span> · Caso-Âncora + XR</div>
+            <div class="headline">BACIA DE CAMPOS &amp; O PARADOXO XR</div>
+            <div class="visual">🎨 Timeline 90 GB/72h ($15–25M) + Infográfico cyberattack_anatomy_mobile_xrvr.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_04.png', 'Slide 04 — BACIA DE CAMPOS &amp; O PARADOXO XR')">
+            <img src="assets/slide_prints/slide_04.png" alt="Slide 04" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Caso Bacia de Campos completo + infográfico Mobile/XR/VR: produtividade mãos-livres vs exposição exponencial de 180 óculos XR.</p>
+            <div class="cues">⚡ Apontar para o infográfico XR à direita · preparar deixa do vídeo.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 05</span> · Respiro 1 · Vídeo Vertical</div>
+            <div class="headline">DO MAR À SEDE: PETROSHIELD EM 75s / 3m</div>
+            <div class="visual">🎨 Player Vídeo Vertical 9:16 + TOC Animado (8 takes sincronizados)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_05.png', 'Slide 05 — DO MAR À SEDE: PETROSHIELD EM 75s / 3m')">
+            <img src="assets/slide_prints/slide_05.png" alt="Slide 05" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>RESPIRO 1: &#x27;Antes de abrir nossos 3 produtos de dados ao vivo, assistam à jornada completa do mar à sede.&#x27; → PLAY.</p>
+            <div class="cues">⚡ Respirar fundo, beber água, conferir o relógio.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 06</span> · SOC Intro · Infográficos</div>
+            <div class="headline">O QUE É UM SOC 24/7 — FECHANDO O PONTO CEGO</div>
+            <div class="visual">🎨 Infográficos soc_primer_analyst_247.jpg + aba soc_admin_panel.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_06.png', 'Slide 06 — O QUE É UM SOC 24/7 — FECHANDO O PONTO CEGO')">
+            <img src="assets/slide_prints/slide_06.png" alt="Slide 06" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Gestão de crise começa por enxergar o invisível: explicar SOC 24/7 com clareza executiva antes de abrir o sistema.</p>
+            <div class="cues">⚡ Apontar infográfico · transição direta para Demo 01.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 07</span> · LIVE DEMO 01 · SOC-sys</div>
+            <div class="headline">AO VIVO: SOC-SYS · TELEMETRIA &amp; ENTROPIA</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/soc-sys/ (sem Home do Hub)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_07.png', 'Slide 07 — AO VIVO: SOC-SYS · TELEMETRIA &amp; ENTROPIA')">
+            <img src="assets/slide_prints/slide_07.png" alt="Slide 07" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Produto de Dados 1 ao vivo (20s de clique): consciência situacional instantânea matando o ponto cego de 322 dias.</p>
+            <div class="cues">⚡ Clicar direto na interface · sem passar pela Home do Hub.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 08</span> · Arquitetura SOC + DLP</div>
+            <div class="headline">ARQUITETURA INTEGRADA: SOC AGÊNTICO + DLP L7</div>
+            <div class="visual">🎨 Infográfico agentic_dlp_soc_infographic_ptbr_v2_colorful_final.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_08.png', 'Slide 08 — ARQUITETURA INTEGRADA: SOC AGÊNTICO + DLP L7')">
+            <img src="assets/slide_prints/slide_08.png" alt="Slide 08" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Arquitetura Glass-Box (4 camadas COTS sem parar refinaria): hardware, identidade TPM 2.0, alfândega L7 e agentes.</p>
+            <div class="cues">⚡ Usar a metáfora &#x27;do físico ao virtual&#x27; apontando o fluxo.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 09</span> · LIVE DEMO 02 · AXE-Guard</div>
+            <div class="headline">AO VIVO: AXE-GUARD · 6 AGENTES AUTÔNOMOS</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/axe-guard/</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_09.png', 'Slide 09 — AO VIVO: AXE-GUARD · 6 AGENTES AUTÔNOMOS')">
+            <img src="assets/slide_prints/slide_09.png" alt="Slide 09" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Produto de Dados 2 ao vivo (20s): 6 agentes LangGraph cruzando MITRE ATT&amp;CK para conter crise em OT/SCADA em &lt;12s.</p>
+            <div class="cues">⚡ Traduzir SCADA (válvulas/turbinas) e MITRE (mapa de táticas).</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 10</span> · Motor DLP · Infográficos</div>
+            <div class="headline">ALFÂNDEGA DE DADOS: MOTOR DLP &amp; ORQUESTRAÇÃO</div>
+            <div class="visual">🎨 Infográficos axeguard_dlp_engine.jpg + aba dlp_classic_primer.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_10.png', 'Slide 10 — ALFÂNDEGA DE DADOS: MOTOR DLP &amp; ORQUESTRAÇÃO')">
+            <img src="assets/slide_prints/slide_10.png" alt="Slide 10" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Coração da prevenção: DLP Camada 7 mascara ativos e credenciais em 14ms antes do Enclave Privado (retenção zero).</p>
+            <div class="cues">⚡ Enfatizar &#x27;nenhum segredo da Petrobras vai para IA pública&#x27;.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 11</span> · LIVE DEMO 03 · Finance</div>
+            <div class="headline">AO VIVO: FINANCE-CYBERSEC · ZERO MOCK</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/petroshield-finance/</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_11.png', 'Slide 11 — AO VIVO: FINANCE-CYBERSEC · ZERO MOCK')">
+            <img src="assets/slide_prints/slide_11.png" alt="Slide 11" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Produto de Dados 3 ao vivo (35s): simular P-74 → [ATIVO_RESTRITO] e mostrar Profit Matrix auditada em Python para o CFO.</p>
+            <div class="cues">⚡ Clicar no prompt pronto da P-74 e depois na aba Profit Matrix.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 12</span> · Transição 2 · Impacto</div>
+            <div class="headline">ANTES × DEPOIS: ORDEM DE GRANDEZA</div>
+            <div class="visual">🎨 3 comparativos gigantes: 197d→12s · 5,9 TB→4 MB · -83,2% custo/TB</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_12.png', 'Slide 12 — ANTES × DEPOIS: ORDEM DE GRANDEZA')">
+            <img src="assets/slide_prints/slide_12.png" alt="Slide 12" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Síntese McKinsey do salto operacional antes de entrar no modelo de negócio e balanço financeiro.</p>
+            <div class="cues">⚡ Pausa curta de transição · mudar tom para executivo/CFO.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 13</span> · Transição 3 · Negócio</div>
+            <div class="headline">LEAN CANVAS — ONDE O DINHEIRO ENTRA E SAI</div>
+            <div class="visual">🎨 Grid Lean Canvas limpo (B2B Enterprise recorrente)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_13.png', 'Slide 13 — LEAN CANVAS — ONDE O DINHEIRO ENTRA E SAI')">
+            <img src="assets/slide_prints/slide_13.png" alt="Slide 13" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Modelo comercial B2B Enterprise: setup implantação 90d + assinatura mensal SOC Agêntico &amp; DLP que se paga no 1º trimestre.</p>
+            <div class="cues">⚡ Falar em linguagem de diretoria/contrato enterprise.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 14</span> · Viabilidade · CFO SSOT</div>
+            <div class="headline">VIABILIDADE ECONÔMICA: ROI 6,4× · VPL R$ 80,55M</div>
+            <div class="visual">🎨 Infográfico viabilidade_economica_financeira.jpg + KPIs SSOT (SEM 47×!)</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_14.png', 'Slide 14 — VIABILIDADE ECONÔMICA: ROI 6,4× · VPL R$ 80,55M')">
+            <img src="assets/slide_prints/slide_14.png" alt="Slide 14" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Defesa CFO completa: R$ 18,86M vs R$ 120M → VPL R$ 80,55M, ROI 6,4×, Payback 2,3m + teste de estresse conservador (2,39× / 6m).</p>
+            <div class="cues">⚡ REGRA SSOT: falar apenas 6,4× aqui (nunca misturar com 47×).</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 15</span> · Infra &amp; Custos Petrobras</div>
+            <div class="headline">INFRAESTRUTURA REAL: 43,92 TB/MÊS · -83,2% VS SIEM</div>
+            <div class="visual">🎨 Infográfico infra_tech_estrutura_custos_petrobras.jpg + R$ 9.563/TB</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_15.png', 'Slide 15 — INFRAESTRUTURA REAL: 43,92 TB/MÊS · -83,2% VS SIEM')">
+            <img src="assets/slide_prints/slide_15.png" alt="Slide 15" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Escopo 1 Complexo Petrobras (P-74, P-93, REPLAN, REDUC + 180 XR): 43,92 TB/mês a R$ 9.563/TB vs R$ 56.922/TB SIEM (-83,2%).</p>
+            <div class="cues">⚡ Apontar a economia de 83,2% no infográfico.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 16</span> · CTA + Respiro 2 · Vídeo 2m</div>
+            <div class="headline">47× DE RETORNO SOBRE EXPOSIÇÃO · PILOTO 90 DIAS</div>
+            <div class="visual">🎨 ROI Exposição 47× (separado do 6,4×) + Player Vídeo Final 2:00 min</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_16.png', 'Slide 16 — 47× DE RETORNO SOBRE EXPOSIÇÃO · PILOTO 90 DIAS')">
+            <img src="assets/slide_prints/slide_16.png" alt="Slide 16" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Exposição Ano 1: R$ 354M / R$ 7,54M = 47× · De 197 dias para 12 segundos → PLAY VÍDEO FINAL 2:00.</p>
+            <div class="cues">⚡ REGRA SSOT: 47× exclusivo aqui · clicar Play imediatamente.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 17</span> · Apêndice 1 · Knowledge Graph</div>
+            <div class="headline">GRAFO DE CONHECIMENTO INTERATIVO</div>
+            <div class="visual">🎨 Iframe local: assets/prototypes/pitch_knowledge_graph/index.html</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_17.png', 'Slide 17 — GRAFO DE CONHECIMENTO INTERATIVO')">
+            <img src="assets/slide_prints/slide_17.png" alt="Slide 17" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Arsenal Q&amp;A: Grafo de Conhecimento interativo pronto para qualquer pergunta da banca.</p>
+            <div class="cues">⚡ Abrir sob demanda no Q&amp;A.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 18</span> · Apêndice 2 · Archify</div>
+            <div class="headline">TOPOLOGIA DE DEFESA (CYBERSEC ARCHIFY SYSTEM)</div>
+            <div class="visual">🎨 Iframe local: assets/prototypes/cybersec_archify_system/index.html</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_18.png', 'Slide 18 — TOPOLOGIA DE DEFESA (CYBERSEC ARCHIFY SYSTEM)')">
+            <img src="assets/slide_prints/slide_18.png" alt="Slide 18" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Arsenal Q&amp;A técnico: arquitetura visual em camadas do Archify System.</p>
+            <div class="cues">⚡ Abrir se avaliador técnico pedir deep-dive.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 19</span> · Roadmap 90 Dias</div>
+            <div class="headline">ROADMAP DE IMPLANTAÇÃO 90 DIAS (SEM PARAR PRODUÇÃO)</div>
+            <div class="visual">🎨 Infográfico roadmap_implantacao_90d_petroshield.jpg</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_19.png', 'Slide 19 — ROADMAP DE IMPLANTAÇÃO 90 DIAS (SEM PARAR PRODUÇÃO)')">
+            <img src="assets/slide_prints/slide_19.png" alt="Slide 19" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Implantação em 90 dias sem parada operacional: 30d diagnóstico passivo + 30d 4 camadas + 30d operação assistida LGPD/ANP.</p>
+            <div class="cues">⚡ Enfatizar &#x27;zero parada em refinaria/plataforma&#x27;.</div>
+          </div>
+        </div>
+        <div class="col-card">
+          <div class="top-box">
+            <div class="meta"><span class="num">SLIDE 20</span> · Apêndice Final · MkDocs</div>
+            <div class="headline">DOCUMENTAÇÃO VIVA TECH &amp; NEGÓCIO (/docs/)</div>
+            <div class="visual">🎨 Iframe direto: petroshield-hub.netlify.app/docs/</div>
+          </div>
+          <div class="img-box" onclick="openLightbox('assets/slide_prints/slide_20.png', 'Slide 20 — DOCUMENTAÇÃO VIVA TECH &amp; NEGÓCIO (/docs/)')">
+            <img src="assets/slide_prints/slide_20.png" alt="Slide 20" loading="lazy" />
+          </div>
+          <div class="bot-box" contenteditable="true" spellcheck="false">
+            <div class="oral-label">🎙️ Fala (M15)</div>
+            <p>Encerramento soberano: documentação viva completa publicada. Abertura para perguntas.</p>
+            <div class="cues">⚡ Deixar aberto na tela durante toda a sabatina Q&amp;A.</div>
+          </div>
+        </div></div>
+    </section></main>
+<div id="lb" onclick="this.classList.remove('open')"><img id="lb-img" /><p id="lb-cap"></p></div>
+<script>
+  function toggleLane(k, btn) {
+    btn.classList.toggle('active');
+    document.querySelector(`.lane[data-lane="${k}"]`).classList.toggle('hidden');
+  }
+  function setZoom(z) { document.getElementById('board').style.transform = `scale(${z})`; }
+  function openLightbox(src, cap) {
+    document.getElementById('lb-img').src = src;
+    document.getElementById('lb-cap').textContent = cap;
+    document.getElementById('lb').classList.add('open');
+  }
+</script>
+</body>
+</html>

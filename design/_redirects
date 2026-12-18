@@ -1,0 +1,13 @@
+/                  /cybersec_archify_system/index.html                                      200
+/constelacao       /cybersec_archify_system/renders/constelacao_3d_unificada_ptbr.html      200
+/area1             /cybersec_archify_system/renders/area1_data_agentic_classification.html  200
+/area2             /cybersec_archify_system/renders/area2_dls_soc_active_treatment.html     200
+/stage             /cybersec_archify_system/renders/artifact2_sistema_nervoso_animated_stage.html 200
+/membranas         /cybersec_archify_system/renders/artifact1_membranas_espinha_star_map_3d.html  200
+/sistema-nervoso   /cybersec_archify_system/renders/artifact2_sistema_nervoso_star_map_3d.html    200
+/renders/*         /cybersec_archify_system/renders/:splat                                  200
+
+/pitch-graph/      /pitch_knowledge_graph/index.html                                        200
+/pitch-graph/*     /pitch_knowledge_graph/:splat                                            200
+/knowledge-graph/  /pitch_knowledge_graph/index.html                                        200
+/knowledge-graph/* /pitch_knowledge_graph/:splat                                            200

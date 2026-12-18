@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-client="petrobras">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetroShield / AxeGuard — Arquitetura CyberSec &amp; Grafo de Conhecimento do Pitch</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--bg-surface-strong);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+      z-index: 20;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #060A0F;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-chip);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .segmented button.active {
+      background: var(--accent-primary);
+      color: #060A0F;
+    }
+
+    .controls input,
+    .controls select,
+    .controls .btn {
+      background: var(--bg-chip);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+
+    .controls input { width: 200px; }
+    .controls input:focus,
+    .controls select:focus { border-color: var(--accent-secondary); }
+    .controls .btn { cursor: pointer; font-weight: 600; }
+    .controls .btn:hover { border-color: var(--accent-primary); }
+
+    /* Sub-bar: Filters & Tour */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 15;
+      flex-wrap: wrap;
+    }
+
+    .layer-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-chip);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      transition: all 140ms ease;
+    }
+
+    .pill.active {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .pill.dimmed { opacity: 0.42; }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tour-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .tour-status {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 11px;
+      color: var(--accent-secondary);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Structured Graph Viewport */
+    .canvas-viewport {
+      position: relative;
+      overflow: auto;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.14) 1px, transparent 0);
+      background-size: 24px 24px;
+      padding: 20px 24px 36px;
+    }
+
+    .canvas-stage {
+      position: relative;
+      min-width: 1160px;
+      min-height: 720px;
+    }
+
+    /* SVG Edge Layer behind cards & Label Layer above cards */
+    svg.edge-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    svg.edge-label-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+      overflow: visible;
+    }
+
+    .edge-path {
+      fill: none;
+      stroke: var(--edge-default);
+      stroke-width: 1.5;
+      opacity: 0.36;
+      pointer-events: none;
+      transition: stroke 160ms ease, stroke-width 160ms ease, opacity 160ms ease;
+    }
+
+    .edge-path.edge-threat { stroke: var(--layer-threat); stroke-dasharray: 6 4; opacity: 0.42; }
+    .edge-path.edge-defense { stroke: var(--layer-technology); opacity: 0.34; }
+    .edge-path.edge-business { stroke: var(--layer-business); opacity: 0.36; }
+    .edge-path.edge-value { stroke: var(--layer-financial); opacity: 0.38; }
+
+    .edge-path.dimmed { opacity: 0.1; pointer-events: none; }
+    .edge-path.active,
+    .edge-path:hover {
+      stroke-width: 2.6;
+      opacity: 0.98;
+      filter: drop-shadow(0 0 6px currentColor);
+    }
+    .edge-path.active.edge-threat,
+    .edge-path:hover.edge-threat { stroke: var(--layer-threat); filter: drop-shadow(0 0 6px var(--layer-threat)); }
+    .edge-path.active.edge-defense,
+    .edge-path:hover.edge-defense { stroke: var(--layer-technology); filter: drop-shadow(0 0 6px var(--layer-technology)); }
+    .edge-path.active.edge-business,
+    .edge-path:hover.edge-business { stroke: var(--layer-business); filter: drop-shadow(0 0 6px var(--layer-business)); }
+    .edge-path.active.edge-value,
+    .edge-path:hover.edge-value { stroke: var(--layer-financial); filter: drop-shadow(0 0 6px var(--layer-financial)); }
+
+    .edge-hit {
+      fill: none;
+      stroke: transparent;
+      stroke-width: 12;
+      pointer-events: stroke;
+      cursor: pointer;
+    }
+
+    .edge-label-bg {
+      fill: var(--bg-surface-strong);
+      stroke: var(--border-strong);
+      stroke-width: 0.8;
+      rx: 4;
+      ry: 4;
+      opacity: 0.92;
+    }
+
+    .edge-label-text {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 9px;
+      font-weight: 700;
+      fill: var(--text-primary);
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+
+    .edge-tooltip {
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      background: var(--bg-surface-strong);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: var(--text-primary);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      display: none;
+      max-width: 320px;
+      line-height: 1.35;
+    }
+    .edge-tooltip .tt-rel {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin: 0 5px;
+    }
+
+    .edge-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-chip);
+      border: 1px solid var(--border-subtle);
+    }
+    .edge-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .edge-swatch {
+      width: 14px;
+      height: 2px;
+      border-radius: 2px;
+    }
+    .edge-swatch.dashed {
+      background: transparent !important;
+      border-top: 2px dashed var(--layer-threat);
+    }
+
+    .edge-path.tour-path {
+      stroke: var(--accent-primary);
+      stroke-width: 2.6;
+      stroke-dasharray: 6 4;
+      opacity: 0.95;
+    }
+
+    /* Swimlane Columns */
+    .columns-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(255px, 1fr));
+      gap: 34px;
+      align-items: start;
+      pointer-events: none;
+    }
+
+    .columns-grid.narrative-mode {
+      grid-template-columns: repeat(3, minmax(320px, 1fr));
+      gap: 38px;
+    }
+
+    .swimlane {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      pointer-events: none;
+    }
+
+    .swimlane-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      pointer-events: auto;
+    }
+
+    .swimlane-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swimlane-count {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      background: var(--bg-chip);
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    /* Meaningful Architecture Card */
+    .node-card {
+      position: relative;
+      pointer-events: auto;
+      background: var(--bg-surface-strong);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--card-accent, var(--accent-secondary));
+      border-radius: 11px;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .node-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--card-accent, var(--accent-secondary));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .node-card.selected {
+      border-color: var(--card-accent, var(--accent-primary));
+      box-shadow: 0 0 0 1px var(--card-accent, var(--accent-primary)), var(--shadow-glow);
+    }
+
+    .node-card.tour-member {
+      box-shadow: 0 0 0 1px var(--accent-primary);
+    }
+
+    .node-card.dimmed {
+      opacity: 0.28;
+    }
+
+    .card-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .card-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--card-accent, var(--accent-secondary));
+    }
+
+    .card-ref {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .card-desc {
+      font-size: 11.5px;
+      line-height: 1.42;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .card-kpis {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .kpi-pill {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--bg-chip);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      color: var(--text-primary);
+    }
+
+    .kpi-pill span {
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    /* Inspector Drawer */
+    .inspector {
+      background: var(--bg-surface-strong);
+      border-left: 1px solid var(--border-subtle);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .inspector-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-primary);
+    }
+
+    .inspector h2 {
+      font-size: 16px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .inspector p {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .detail-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .detail-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .metric-cell {
+      background: var(--bg-chip);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+
+    .metric-key {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .metric-val {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-positive);
+    }
+
+    .neighbor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .neighbor-btn {
+      text-align: left;
+      background: var(--bg-chip);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-size: 11.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 140ms ease;
+    }
+
+    .neighbor-btn:hover { border-color: var(--accent-secondary); }
+
+    .neighbor-rel {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .source-path {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--accent-secondary);
+      word-break: break-all;
+    }
+
+    .empty-state {
+      display: grid;
+      place-items: center;
+      height: 360px;
+      color: var(--text-muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: 1fr 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">PS</div>
+        <div>
+          <span class="brand-title">PetroShield / AxeGuard</span>
+          <span class="brand-sub">Arquitetura CyberSec &amp; Grafo de Conhecimento do Pitch</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="segmented" role="group" aria-label="Modo de visualização">
+          <button id="modeTopologyBtn" class="active" type="button">Topologia CyberSec</button>
+          <button id="modeNarrativeBtn" type="button">Narrativa do Pitch</button>
+        </div>
+        <button id="showAllBtn" class="btn" type="button" title="Alternar entre todos os cards ativos e modo foco">Todos Ativos: ON</button>
+        <input id="searchInput" type="search" placeholder="Buscar ameaças, tech, ROI..." aria-label="Buscar cards" />
+        <select id="clientThemeSelect" aria-label="Paleta do cliente">
+          <option value="petrobras">Cliente: Petrobras Soberano</option>
+          <option value="axeguard-holographic">Cliente: AxeGuard Holográfico</option>
+          <option value="enterprise-custom">Cliente: Enterprise Custom</option>
+        </select>
+        <select id="tourSelect" aria-label="Tour guiado">
+          <option value="">Tour Guiado: Exploração Livre</option>
+        </select>
+      </div>
+    </header>
+
+    <div class="filter-bar">
+      <div id="layerPills" class="layer-pills"></div>
+      <div class="edge-legend" aria-label="Legenda das setas">
+        <span class="edge-legend-item"><span class="edge-swatch dashed"></span>Ataque / Mitigação</span>
+        <span class="edge-legend-item"><span class="edge-swatch" style="background:var(--layer-technology)"></span>Fluxo Técnico</span>
+        <span class="edge-legend-item"><span class="edge-swatch" style="background:var(--layer-business)"></span>Estratégia</span>
+        <span class="edge-legend-item"><span class="edge-swatch" style="background:var(--layer-financial)"></span>Prova Financeira</span>
+      </div>
+      <div class="tour-bar">
+        <span id="tourStatus" class="tour-status">Clique em qualquer card para rastrear fluxos de ataque, defesa e valor</span>
+        <button id="prevTourBtn" class="btn" type="button" disabled>Anterior</button>
+        <button id="nextTourBtn" class="btn" type="button" disabled>Próximo</button>
+      </div>
+    </div>
+
+    <main class="workspace">
+      <section id="canvasViewport" class="canvas-viewport">
+        <div id="canvasStage" class="canvas-stage">
+          <svg id="edgeLayer" class="edge-layer"></svg>
+          <div id="columnsGrid" class="columns-grid"></div>
+          <svg id="edgeLabelLayer" class="edge-label-layer"></svg>
+        </div>
+      </section>
+      <aside id="inspector" class="inspector"></aside>
+    </main>
+  </div>
+  <div id="edgeTooltip" class="edge-tooltip" role="tooltip"></div>
+
+  <script src="graph-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

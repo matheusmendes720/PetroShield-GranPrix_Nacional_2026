@@ -1,0 +1,256 @@
+{
+  "verdict": "signals-only",
+  "counts": {
+    "findings": 2,
+    "error": 0,
+    "warning": 0,
+    "info": 2,
+    "accepted": 0,
+    "acceptedErrors": 0,
+    "offDiagram": null
+  },
+  "review": null,
+  "groups": [
+    {
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "count": 2,
+      "ids": [
+        "COUP-43bf0e2ca285",
+        "COUP-7d2b04c5d502"
+      ]
+    }
+  ],
+  "priorities": [
+    "COUP-43bf0e2ca285",
+    "COUP-7d2b04c5d502"
+  ],
+  "investigation": {
+    "leads": [
+      {
+        "id": "COUP-43bf0e2ca285",
+        "code": "coupling/internal-leak",
+        "severity": "info",
+        "message": "ganglios_soc has no entry file: 2 modules import 3 of its 3 files directly (4 imports).",
+        "where": "index.ts:2",
+        "symbol": null,
+        "impact": {
+          "modules": 1,
+          "size": 0,
+          "fanIn": 2,
+          "files": 3
+        }
+      },
+      {
+        "id": "COUP-7d2b04c5d502",
+        "code": "coupling/internal-leak",
+        "severity": "info",
+        "message": "reflexo_ativo has no entry file: 2 modules import 3 of its 3 files directly (4 imports).",
+        "where": "imunidade_adaptativa/hunt_and_lessons_feedback.ts:1",
+        "symbol": null,
+        "impact": {
+          "modules": 1,
+          "size": 0,
+          "fanIn": 2,
+          "files": 3
+        }
+      }
+    ],
+    "architecture": {
+      "modules": 5,
+      "edges": 8,
+      "hotspots": [
+        {
+          "id": "sinapses_dlp",
+          "path": "sinapses_dlp",
+          "files": 2,
+          "loc": 50,
+          "fanIn": 3,
+          "fanOut": 0,
+          "instability": 0,
+          "entry": [
+            "sinapses_dlp/packet_color_state_machine.ts",
+            "sinapses_dlp/dlp_alert_receptor.ts"
+          ],
+          "readingWeight": 150
+        },
+        {
+          "id": "ganglios_soc",
+          "path": "ganglios_soc",
+          "files": 3,
+          "loc": 56,
+          "fanIn": 2,
+          "fanOut": 1,
+          "instability": 0.333,
+          "entry": [
+            "ganglios_soc/l3_response_planner_agent.ts",
+            "ganglios_soc/l1_triage_agent.ts",
+            "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts"
+          ],
+          "readingWeight": 144.758
+        },
+        {
+          "id": "reflexo_ativo",
+          "path": "reflexo_ativo",
+          "files": 3,
+          "loc": 55,
+          "fanIn": 2,
+          "fanOut": 2,
+          "instability": 0.5,
+          "entry": [
+            "reflexo_ativo/active_vuln_closer_agent.ts",
+            "reflexo_ativo/active_live_treatment_agent.ts",
+            "reflexo_ativo/hitl_tui_gate.ts"
+          ],
+          "readingWeight": 142.173
+        },
+        {
+          "id": "imunidade_adaptativa",
+          "path": "imunidade_adaptativa",
+          "files": 1,
+          "loc": 15,
+          "fanIn": 1,
+          "fanOut": 1,
+          "instability": 0.5,
+          "entry": [
+            "imunidade_adaptativa/hunt_and_lessons_feedback.ts"
+          ],
+          "readingWeight": 30
+        },
+        {
+          "id": "index",
+          "path": null,
+          "files": 1,
+          "loc": 19,
+          "fanIn": 0,
+          "fanOut": 4,
+          "instability": 1,
+          "entry": [
+            "index.ts"
+          ],
+          "readingWeight": 19
+        }
+      ],
+      "hotspotRanking": "Connected modules ordered by loc * (1 + log2(1 + fanIn)), then fanIn, fanOut and id. A bounded reading order, not inferred business importance, defect severity or refactoring advice.",
+      "strongestEdges": [
+        {
+          "from": "ganglios_soc",
+          "to": "sinapses_dlp",
+          "weight": 3,
+          "sample": "ganglios_soc/l1_triage_agent.ts:1"
+        },
+        {
+          "from": "index",
+          "to": "ganglios_soc",
+          "weight": 3,
+          "sample": "index.ts:2"
+        },
+        {
+          "from": "index",
+          "to": "reflexo_ativo",
+          "weight": 3,
+          "sample": "index.ts:5"
+        },
+        {
+          "from": "reflexo_ativo",
+          "to": "sinapses_dlp",
+          "weight": 2,
+          "sample": "reflexo_ativo/active_vuln_closer_agent.ts:2"
+        },
+        {
+          "from": "imunidade_adaptativa",
+          "to": "reflexo_ativo",
+          "weight": 1,
+          "sample": "imunidade_adaptativa/hunt_and_lessons_feedback.ts:1"
+        }
+      ],
+      "structuralSignals": []
+    }
+  },
+  "findings": [
+    {
+      "id": "COUP-43bf0e2ca285",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "ganglios_soc"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 2,
+        "files": 3
+      },
+      "relatedIds": [],
+      "status": "open"
+    },
+    {
+      "id": "COUP-7d2b04c5d502",
+      "code": "coupling/internal-leak",
+      "severity": "info",
+      "componentIds": [],
+      "moduleIds": [
+        "reflexo_ativo"
+      ],
+      "impact": {
+        "modules": 1,
+        "size": 0,
+        "fanIn": 2,
+        "files": 3
+      },
+      "relatedIds": [],
+      "status": "open"
+    }
+  ],
+  "coverage": {
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "files": {
+      "analyzed": 10,
+      "excludedByRole": 0,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "excludePatterns": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/target/**/*.java",
+        "**/coverage/**",
+        "**/*.d.ts",
+        "**/venv/**",
+        "**/venv-*/**",
+        "**/.venv/**",
+        "**/site-packages/**",
+        "**/__pycache__/**",
+        "**/.pytest_cache/**",
+        "**/.git/**",
+        "**/_archive/**"
+      ],
+      "parseErrors": []
+    },
+    "otherLanguages": [],
+    "unresolved": {
+      "external": 0,
+      "outside": 0,
+      "unknown": 0,
+      "opaque": 0
+    },
+    "rules": {
+      "run": [
+        "coupling/import-cycle",
+        "coupling/cycle",
+        "coupling/hub",
+        "coupling/concentration",
+        "coupling/internal-leak",
+        "complexity/function"
+      ],
+      "suppressed": []
+    },
+    "unmappedModules": [],
+    "boundaries": null,
+    "duplicates": null
+  }
+}

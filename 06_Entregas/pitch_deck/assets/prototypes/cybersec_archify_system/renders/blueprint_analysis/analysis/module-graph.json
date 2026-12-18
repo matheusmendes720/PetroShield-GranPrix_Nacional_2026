@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "6e071d9d39d362d4a5f276fef23ef2fe229b4768",
+    "sourceKind": "working-tree",
+    "root": "design/cybersec_archify_system/blueprint_src",
+    "url": "https://github.com/matheusmendes720/PetroShield-GranPrix_Nacional_2026",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "f64f4f26f3e9a6ce1049c1176d589a6f06a3d5ef9edfdaf10440c80c7192914c"
+  },
+  "grouping": {
+    "depth": 2,
+    "packageBoundaries": true,
+    "groups": []
+  },
+  "excluded": {
+    "roles": [
+      "generated",
+      "test"
+    ],
+    "files": 0
+  },
+  "modules": [
+    {
+      "id": "area1_data_architecture",
+      "label": "area1_data_architecture",
+      "path": "area1_data_architecture",
+      "files": 5,
+      "loc": 278,
+      "fanIn": 2,
+      "fanOut": 1,
+      "instability": 0.333,
+      "entry": [
+        "area1_data_architecture/llm_reasoning_classifier.ts",
+        "area1_data_architecture/outer_memory_router.ts",
+        "area1_data_architecture/packet_tracer.ts"
+      ]
+    },
+    {
+      "id": "area2_soc_active_defense",
+      "label": "area2_soc_active_defense",
+      "path": "area2_soc_active_defense",
+      "files": 5,
+      "loc": 223,
+      "fanIn": 1,
+      "fanOut": 2,
+      "instability": 0.667,
+      "entry": [
+        "area2_soc_active_defense/active_live_treatment.ts",
+        "area2_soc_active_defense/active_vuln_closer.ts",
+        "area2_soc_active_defense/dls_alert_ingestor.ts"
+      ]
+    },
+    {
+      "id": "index",
+      "label": "index.ts",
+      "path": "",
+      "files": 1,
+      "loc": 82,
+      "fanIn": 0,
+      "fanOut": 3,
+      "instability": 1,
+      "entry": [
+        "index.ts"
+      ]
+    },
+    {
+      "id": "observability_plane",
+      "label": "observability_plane",
+      "path": "observability_plane",
+      "files": 1,
+      "loc": 46,
+      "fanIn": 3,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "observability_plane/telemetry_hub.ts"
+      ]
+    }
+  ],
+  "fileModules": {
+    "area1_data_architecture/etl_distill_digest.ts": "area1_data_architecture",
+    "area1_data_architecture/event_log_ingestor.ts": "area1_data_architecture",
+    "area1_data_architecture/llm_reasoning_classifier.ts": "area1_data_architecture",
+    "area1_data_architecture/outer_memory_router.ts": "area1_data_architecture",
+    "area1_data_architecture/packet_tracer.ts": "area1_data_architecture",
+    "area2_soc_active_defense/active_live_treatment.ts": "area2_soc_active_defense",
+    "area2_soc_active_defense/active_vuln_closer.ts": "area2_soc_active_defense",
+    "area2_soc_active_defense/dls_alert_ingestor.ts": "area2_soc_active_defense",
+    "area2_soc_active_defense/recovery_hunt_lessons.ts": "area2_soc_active_defense",
+    "area2_soc_active_defense/soc_enquadramento.ts": "area2_soc_active_defense",
+    "index.ts": "index",
+    "observability_plane/telemetry_hub.ts": "observability_plane"
+  },
+  "edges": [
+    {
+      "from": "area1_data_architecture",
+      "to": "observability_plane",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "area1_data_architecture/llm_reasoning_classifier.ts",
+          "line": 7,
+          "to": "observability_plane/telemetry_hub.ts"
+        }
+      ]
+    },
+    {
+      "from": "area2_soc_active_defense",
+      "to": "area1_data_architecture",
+      "weight": 4,
+      "kinds": {
+        "eager": 4,
+        "static": 4
+      },
+      "evidence": [
+        {
+          "file": "area2_soc_active_defense/active_vuln_closer.ts",
+          "line": 2,
+          "to": "area1_data_architecture/packet_tracer.ts"
+        },
+        {
+          "file": "area2_soc_active_defense/dls_alert_ingestor.ts",
+          "line": 1,
+          "to": "area1_data_architecture/llm_reasoning_classifier.ts"
+        },
+        {
+          "file": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+          "line": 2,
+          "to": "area1_data_architecture/outer_memory_router.ts"
+        },
+        {
+          "file": "area2_soc_active_defense/soc_enquadramento.ts",
+          "line": 2,
+          "to": "area1_data_architecture/outer_memory_router.ts"
+        }
+      ]
+    },
+    {
+      "from": "area2_soc_active_defense",
+      "to": "observability_plane",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "area2_soc_active_defense/active_live_treatment.ts",
+          "line": 2,
+          "to": "observability_plane/telemetry_hub.ts"
+        },
+        {
+          "file": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+          "line": 7,
+          "to": "observability_plane/telemetry_hub.ts"
+        }
+      ]
+    },
+    {
+      "from": "index",
+      "to": "area1_data_architecture",
+      "weight": 4,
+      "kinds": {
+        "eager": 4,
+        "static": 4
+      },
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 1,
+          "to": "area1_data_architecture/packet_tracer.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 5,
+          "to": "area1_data_architecture/event_log_ingestor.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 10,
+          "to": "area1_data_architecture/etl_distill_digest.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 11,
+          "to": "area1_data_architecture/llm_reasoning_classifier.ts"
+        }
+      ]
+    },
+    {
+      "from": "index",
+      "to": "area2_soc_active_defense",
+      "weight": 5,
+      "kinds": {
+        "eager": 5,
+        "static": 5
+      },
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 12,
+          "to": "area2_soc_active_defense/dls_alert_ingestor.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 13,
+          "to": "area2_soc_active_defense/soc_enquadramento.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 14,
+          "to": "area2_soc_active_defense/active_live_treatment.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 15,
+          "to": "area2_soc_active_defense/active_vuln_closer.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 16,
+          "to": "area2_soc_active_defense/recovery_hunt_lessons.ts"
+        }
+      ]
+    },
+    {
+      "from": "index",
+      "to": "observability_plane",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 20,
+          "to": "observability_plane/telemetry_hub.ts"
+        }
+      ]
+    }
+  ],
+  "unresolved": {
+    "external": 0,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}

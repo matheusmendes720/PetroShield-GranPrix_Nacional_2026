@@ -18,3 +18,15 @@ For the university **TCC (Trabalho de Conclusão de Curso)** presentation, the p
 2. **Moment 2 (`AXE-Guard`):** Placed immediately after the Agentic SOC architecture diagram — shows live autonomous 6-agent LangGraph orchestration logs (`/axe-guard/`).
 3. **Moment 3 (`PetroShield Finance-CyberSec` — 3 CTO Tabs):** Placed immediately before Lean Canvas & Viability — shows Tab 1 (`1. Financeira & Perdas`), Tab 2 (`2. Negócio, Cadeia & XR`), and Tab 3 (`3. Infra IT & Contabilidade`) at `/petroshield-finance/`.
 4. **Moment 4 (`Live Tech & Business Docs`):** Placed as the **final closing slide** — embeds the live MkDocs-style documentation portal (`/docs/`) with Table of Contents, Tech Stack, Business Case, Risks, and 90-Day Roadmap.
+
+
+---
+
+## 4. Canonical Update — 15-Minute McKinsey Commercial & Crisis-Defense Contract
+- **Official Live Duration:** **15:00 minutes** (rehearsal compressions `3m / 5m / 10m` preserved in separate artifact `06_Entregas/pitch_deck/19_roteiro_scaffolding_3_5_10min.md`).
+- **Commercial Framing (McKinsey Pyramid Principle + SCR):** Position PetroShield / AxeGuard as a **Data-Product Suite for Petrobras Cyber Defense**, spanning **Attack Prevention** and **Crisis Management** under a strict **CFO + CISO + CTO** financial-technology lens.
+- **Canonical Schedule & Deadlines:**
+  - **Wednesday:** Canonical SDD update, training deck embed verification, and 15-minute master narrative draft (`20_pitch_15min_mckinsey_master.md`).
+  - **Thursday (until 17:00):** Iterative narrative polishing, production deck SDD, and **17:00 YouTube face-cam rehearsal recording** matching the live board delivery.
+  - **Friday (morning):** **Official live board presentation (15 min).**
+- **Deck Separation Rule:** `06_Entregas/pitch_deck/index.html` currently serves as the **training/rehearsal deck**; the final **production deck** will be generated in a dedicated SDD cycle only after the 15-minute script is locked.

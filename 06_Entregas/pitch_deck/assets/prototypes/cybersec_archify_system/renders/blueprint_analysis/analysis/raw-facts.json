@@ -1,0 +1,1681 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "6e071d9d39d362d4a5f276fef23ef2fe229b4768",
+    "sourceKind": "working-tree",
+    "root": "design/cybersec_archify_system/blueprint_src",
+    "url": "https://github.com/matheusmendes720/PetroShield-GranPrix_Nacional_2026",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "f64f4f26f3e9a6ce1049c1176d589a6f06a3d5ef9edfdaf10440c80c7192914c"
+  },
+  "languageScope": {
+    "language": "ts",
+    "sdk": {
+      "version": "5.9.3",
+      "source": "bundled",
+      "status": "fallback"
+    },
+    "sdks": [
+      {
+        "version": "5.9.3",
+        "source": "bundled",
+        "status": "fallback",
+        "packagePath": null
+      }
+    ],
+    "projects": [
+      {
+        "config": null,
+        "optionsDigest": "9167281fd736d5b33fbf5d47ebaf96e43bc05c1e45b269faf80a3020c23a13fd",
+        "files": [
+          "area1_data_architecture/etl_distill_digest.ts",
+          "area1_data_architecture/event_log_ingestor.ts",
+          "area1_data_architecture/llm_reasoning_classifier.ts",
+          "area1_data_architecture/outer_memory_router.ts",
+          "area1_data_architecture/packet_tracer.ts",
+          "area2_soc_active_defense/active_live_treatment.ts",
+          "area2_soc_active_defense/active_vuln_closer.ts",
+          "area2_soc_active_defense/dls_alert_ingestor.ts",
+          "area2_soc_active_defense/recovery_hunt_lessons.ts",
+          "area2_soc_active_defense/soc_enquadramento.ts",
+          "index.ts",
+          "observability_plane/telemetry_hub.ts"
+        ],
+        "members": [
+          "area1_data_architecture/etl_distill_digest.ts",
+          "area1_data_architecture/event_log_ingestor.ts",
+          "area1_data_architecture/llm_reasoning_classifier.ts",
+          "area1_data_architecture/outer_memory_router.ts",
+          "area1_data_architecture/packet_tracer.ts",
+          "area2_soc_active_defense/active_live_treatment.ts",
+          "area2_soc_active_defense/active_vuln_closer.ts",
+          "area2_soc_active_defense/dls_alert_ingestor.ts",
+          "area2_soc_active_defense/recovery_hunt_lessons.ts",
+          "area2_soc_active_defense/soc_enquadramento.ts",
+          "index.ts",
+          "observability_plane/telemetry_hub.ts"
+        ],
+        "sdkIndex": 0,
+        "sdkVersion": "5.9.3"
+      }
+    ],
+    "excludedByProject": [],
+    "limitations": []
+  },
+  "files": [
+    {
+      "path": "area1_data_architecture/etl_distill_digest.ts",
+      "loc": 37,
+      "role": "source",
+      "sourceText": "import { PacketTraceSession } from './packet_tracer';\nimport { NormalizedEvent } from './event_log_ingestor';\n\nexport interface DigestedTelemetry {\n  digestId: string;\n  createdAt: string;\n  traceSessionId: string;\n  correlatedEventIds: string[];\n  affectedAssets: string[];\n  compositeRiskScore: number;\n  distilledNarrative: string;\n}\n\nexport function distillAndDigest(\n  trace: PacketTraceSession,\n  events: NormalizedEvent[]\n): DigestedTelemetry {\n  const affectedAssets = Array.from(new Set(events.map((e) => e.assetId)));\n  const maxEventSeverity = events.reduce(\n    (max, ev) => Math.max(max, ev.severityScore),\n    0\n  );\n  const compositeRiskScore = Math.min(\n    100,\n    Math.round(trace.anomalyScore * 50 + maxEventSeverity * 0.5)\n  );\n\n  return {\n    digestId: `dig-${Date.now().toString(36)}`,\n    createdAt: new Date().toISOString(),\n    traceSessionId: trace.sessionId,\n    correlatedEventIds: events.map((e) => e.eventId),\n    affectedAssets,\n    compositeRiskScore,\n    distilledNarrative: `Correlated ${trace.frames.length} packets (anomaly=${trace.anomalyScore}) with ${events.length} normalized events across ${affectedAssets.join(', ')}.`,\n  };\n}\n"
+    },
+    {
+      "path": "area1_data_architecture/event_log_ingestor.ts",
+      "loc": 60,
+      "role": "source",
+      "sourceText": "export interface RawEventLog {\n  logId: string;\n  sourceSystem: 'SIEM' | 'EDR' | 'OT_SCADA' | 'FIREWALL' | 'IAM';\n  rawTimestamp: string;\n  facility: string;\n  severityHint: 'low' | 'medium' | 'high' | 'critical';\n  rawPayload: Record<string, unknown>;\n}\n\nexport interface NormalizedEvent {\n  eventId: string;\n  sourceSystem: RawEventLog['sourceSystem'];\n  normalizedAt: string;\n  assetId: string;\n  category: 'network' | 'identity' | 'ot_control' | 'endpoint';\n  severityScore: number;\n  summary: string;\n  metadata: Record<string, string | number | boolean>;\n}\n\nconst SEVERITY_MAP: Record<RawEventLog['severityHint'], number> = {\n  low: 25,\n  medium: 50,\n  high: 75,\n  critical: 95,\n};\n\nexport function ingestSiemEvent(raw: RawEventLog): NormalizedEvent {\n  return {\n    eventId: `norm-siem-${raw.logId}`,\n    sourceSystem: raw.sourceSystem,\n    normalizedAt: new Date().toISOString(),\n    assetId: String(raw.rawPayload['assetId'] ?? 'unknown-it-asset'),\n    category: raw.sourceSystem === 'IAM' ? 'identity' : 'network',\n    severityScore: SEVERITY_MAP[raw.severityHint],\n    summary: `SIEM normalized event from ${raw.facility}`,\n    metadata: {\n      facility: raw.facility,\n      source: raw.sourceSystem,\n      rawTimestamp: raw.rawTimestamp,\n    },\n  };\n}\n\nexport function ingestOtScadaLog(raw: RawEventLog): NormalizedEvent {\n  return {\n    eventId: `norm-ot-${raw.logId}`,\n    sourceSystem: 'OT_SCADA',\n    normalizedAt: new Date().toISOString(),\n    assetId: String(raw.rawPayload['plcId'] ?? 'plc-refinery-01'),\n    category: 'ot_control',\n    severityScore: Math.min(100, SEVERITY_MAP[raw.severityHint] + 5),\n    summary: `OT/SCADA telemetry ingested from ${raw.facility}`,\n    metadata: {\n      facility: raw.facility,\n      protocol: String(raw.rawPayload['protocol'] ?? 'MODBUS_TCP'),\n      rawTimestamp: raw.rawTimestamp,\n    },\n  };\n}\n"
+    },
+    {
+      "path": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "loc": 64,
+      "role": "source",
+      "sourceText": "import { DigestedTelemetry } from './etl_distill_digest';\nimport {\n  ContextHit,\n  MemoryStore,\n  queryOuterMemory,\n} from './outer_memory_router';\nimport {\n  emitLangfuseTrace,\n  recordPrometheusMetric,\n} from '../observability_plane/telemetry_hub';\n\nexport interface ThreatClassification {\n  classificationId: string;\n  digestId: string;\n  severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';\n  confidence: number;\n  mitreTechniques: string[];\n  reasoningSummary: string;\n  memoryHits: ContextHit[];\n  requiresSocEscalation: boolean;\n}\n\nexport function classifyTelemetryWithReasoning(\n  digest: DigestedTelemetry,\n  memoryStore: MemoryStore = 'qdrant'\n): ThreatClassification {\n  const memoryHits = queryOuterMemory(digest.distilledNarrative, memoryStore, 3);\n  const severity: ThreatClassification['severity'] =\n    digest.compositeRiskScore >= 80\n      ? 'CRITICAL'\n      : digest.compositeRiskScore >= 60\n      ? 'HIGH'\n      : digest.compositeRiskScore >= 35\n      ? 'MEDIUM'\n      : 'LOW';\n\n  const confidence = Math.min(\n    0.99,\n    Number((0.72 + (memoryHits[0]?.similarity ?? 0.5) * 0.25).toFixed(2))\n  );\n\n  emitLangfuseTrace('llm_reasoning_classify', 'area1', {\n    digestId: digest.digestId,\n    severity,\n    confidence,\n    memoryStore,\n  });\n\n  recordPrometheusMetric('petroshield_threat_classification_score', digest.compositeRiskScore, {\n    severity,\n    store: memoryStore,\n  });\n\n  return {\n    classificationId: `cls-${Date.now().toString(36)}`,\n    digestId: digest.digestId,\n    severity,\n    confidence,\n    mitreTechniques: memoryHits.map((h) => h.mitreTechniqueId),\n    reasoningSummary: `LLM reasoning correlated digest ${digest.digestId} with ${memoryHits.length} outer-memory hits.`,\n    memoryHits,\n    requiresSocEscalation: severity === 'HIGH' || severity === 'CRITICAL',\n  };\n}\n"
+    },
+    {
+      "path": "area1_data_architecture/outer_memory_router.ts",
+      "loc": 59,
+      "role": "source",
+      "sourceText": "export type MemoryStore = 'chroma' | 'qdrant' | 'pgvector';\n\nexport interface ContextHit {\n  hitId: string;\n  store: MemoryStore;\n  similarity: number;\n  mitreTechniqueId: string;\n  summary: string;\n  playbookRef: string;\n}\n\nexport interface MemoryLessonRecord {\n  lessonId: string;\n  store: MemoryStore;\n  persistedAt: string;\n  tags: string[];\n  summary: string;\n}\n\nexport function queryOuterMemory(\n  queryText: string,\n  preferredStore: MemoryStore = 'qdrant',\n  topK = 3\n): ContextHit[] {\n  const baseHits: ContextHit[] = [\n    {\n      hitId: `mem-${preferredStore}-01`,\n      store: preferredStore,\n      similarity: 0.94,\n      mitreTechniqueId: 'T0831',\n      summary: `Historical match for \"${queryText.slice(0, 48)}\" — Manipulation of Control in OT PLC`,\n      playbookRef: 'PB-OT-ISOLATION-04',\n    },\n    {\n      hitId: `mem-${preferredStore}-02`,\n      store: preferredStore,\n      similarity: 0.87,\n      mitreTechniqueId: 'T1078',\n      summary: 'Prior lateral movement via compromised service account credentials',\n      playbookRef: 'PB-IAM-REVOKE-02',\n    },\n  ];\n\n  return baseHits.slice(0, topK);\n}\n\nexport function persistLessonToMemory(\n  store: MemoryStore,\n  summary: string,\n  tags: string[]\n): MemoryLessonRecord {\n  return {\n    lessonId: `lesson-${store}-${Date.now().toString(36)}`,\n    store,\n    persistedAt: new Date().toISOString(),\n    tags,\n    summary,\n  };\n}\n"
+    },
+    {
+      "path": "area1_data_architecture/packet_tracer.ts",
+      "loc": 58,
+      "role": "source",
+      "sourceText": "export interface PacketFrame {\n  frameId: string;\n  timestamp: string;\n  srcIp: string;\n  dstIp: string;\n  srcPort: number;\n  dstPort: number;\n  protocol: 'TCP' | 'UDP' | 'MODBUS_TCP' | 'OPC_UA' | 'HTTPS';\n  payloadBytes: number;\n  flags: string[];\n  vlanId?: number;\n}\n\nexport interface PacketTraceSession {\n  sessionId: string;\n  sensorNode: string;\n  interfaceName: string;\n  capturedAt: string;\n  frames: PacketFrame[];\n  anomalyScore: number;\n}\n\nexport function capturePacketTrace(\n  sensorNode: string,\n  interfaceName: string,\n  frames: PacketFrame[]\n): PacketTraceSession {\n  const anomalyScore = extractFlowAnomaly(frames);\n  return {\n    sessionId: `pcap-${sensorNode}-${Date.now().toString(36)}`,\n    sensorNode,\n    interfaceName,\n    capturedAt: new Date().toISOString(),\n    frames,\n    anomalyScore,\n  };\n}\n\nexport function extractFlowAnomaly(frames: PacketFrame[]): number {\n  if (frames.length === 0) {\n    return 0;\n  }\n  const otFrames = frames.filter(\n    (f) => f.protocol === 'MODBUS_TCP' || f.protocol === 'OPC_UA'\n  );\n  const largePayloads = frames.filter((f) => f.payloadBytes > 4096);\n  const synFloodIndicators = frames.filter(\n    (f) => f.flags.includes('SYN') && !f.flags.includes('ACK')\n  );\n\n  const rawScore =\n    (otFrames.length * 0.35 +\n      largePayloads.length * 0.4 +\n      synFloodIndicators.length * 0.25) /\n    frames.length;\n\n  return Math.min(1, Number(rawScore.toFixed(3)));\n}\n"
+    },
+    {
+      "path": "area2_soc_active_defense/active_live_treatment.ts",
+      "loc": 51,
+      "role": "source",
+      "sourceText": "import { SocEnquadramentoCase } from './soc_enquadramento';\nimport {\n  emitLangfuseTrace,\n  recordPrometheusMetric,\n} from '../observability_plane/telemetry_hub';\n\nexport interface ContainmentAction {\n  actionId: string;\n  caseId: string;\n  executedAt: string;\n  actionType: 'ISOLATE_VLAN' | 'REVOKE_TOKEN' | 'BLOCK_MODBUS_WRITE' | 'RATE_LIMIT';\n  targetAsset: string;\n  status: 'EXECUTED' | 'PARTIAL' | 'FAILED';\n  playbookUsed: string;\n}\n\nexport function executeLiveTreatment(\n  socCase: SocEnquadramentoCase,\n  targetAsset = 'plc-refinery-01'\n): ContainmentAction {\n  const actionType: ContainmentAction['actionType'] =\n    socCase.assignedTier === 'L3_RESPONSE'\n      ? 'ISOLATE_VLAN'\n      : socCase.assignedTier === 'L2_DEEP_ANALYSIS'\n      ? 'BLOCK_MODBUS_WRITE'\n      : 'RATE_LIMIT';\n\n  const playbookUsed = socCase.matchedPlaybooks[0] ?? 'PB-DEFAULT-CONTAIN';\n\n  emitLangfuseTrace('soc_active_live_treatment', 'area2', {\n    caseId: socCase.caseId,\n    tier: socCase.assignedTier,\n    actionType,\n    targetAsset,\n  });\n\n  recordPrometheusMetric('petroshield_containment_actions_total', 1, {\n    actionType,\n    tier: socCase.assignedTier,\n  });\n\n  return {\n    actionId: `act-${Date.now().toString(36)}`,\n    caseId: socCase.caseId,\n    executedAt: new Date().toISOString(),\n    actionType,\n    targetAsset,\n    status: 'EXECUTED',\n    playbookUsed,\n  };\n}\n"
+    },
+    {
+      "path": "area2_soc_active_defense/active_vuln_closer.ts",
+      "loc": 32,
+      "role": "source",
+      "sourceText": "import { ContainmentAction } from './active_live_treatment';\nimport {\n  PacketTraceSession,\n  extractFlowAnomaly,\n} from '../area1_data_architecture/packet_tracer';\n\nexport interface VulnClosureResult {\n  closureId: string;\n  actionId: string;\n  verifiedAt: string;\n  residualAnomalyScore: number;\n  patchApplied: string;\n  vulnerabilityClosed: boolean;\n}\n\nexport function closeTracedVulnerability(\n  containment: ContainmentAction,\n  verificationTrace: PacketTraceSession\n): VulnClosureResult {\n  const residualAnomalyScore = extractFlowAnomaly(verificationTrace.frames);\n  const vulnerabilityClosed =\n    containment.status === 'EXECUTED' && residualAnomalyScore < 0.25;\n\n  return {\n    closureId: `vclose-${Date.now().toString(36)}`,\n    actionId: containment.actionId,\n    verifiedAt: new Date().toISOString(),\n    residualAnomalyScore,\n    patchApplied: `hotfix-${containment.targetAsset}-acl-hardening`,\n    vulnerabilityClosed,\n  };\n}\n"
+    },
+    {
+      "path": "area2_soc_active_defense/dls_alert_ingestor.ts",
+      "loc": 35,
+      "role": "source",
+      "sourceText": "import { ThreatClassification } from '../area1_data_architecture/llm_reasoning_classifier';\n\nexport interface DlsAlert {\n  alertId: string;\n  classificationId: string;\n  receivedAt: string;\n  priority: 'P1' | 'P2' | 'P3' | 'P4';\n  mitreTechniques: string[];\n  dlsStreamChannel: string;\n  summary: string;\n}\n\nexport function correlateDlsAlert(\n  classification: ThreatClassification,\n  dlsStreamChannel = 'dls-ot-refinery-core'\n): DlsAlert {\n  const priority: DlsAlert['priority'] =\n    classification.severity === 'CRITICAL'\n      ? 'P1'\n      : classification.severity === 'HIGH'\n      ? 'P2'\n      : classification.severity === 'MEDIUM'\n      ? 'P3'\n      : 'P4';\n\n  return {\n    alertId: `dls-${Date.now().toString(36)}`,\n    classificationId: classification.classificationId,\n    receivedAt: new Date().toISOString(),\n    priority,\n    mitreTechniques: classification.mitreTechniques,\n    dlsStreamChannel,\n    summary: `DLS alert correlated from ${classification.classificationId} (${classification.severity}, conf=${classification.confidence}).`,\n  };\n}\n"
+    },
+    {
+      "path": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+      "loc": 54,
+      "role": "source",
+      "sourceText": "import { VulnClosureResult } from './active_vuln_closer';\nimport {\n  MemoryLessonRecord,\n  MemoryStore,\n  persistLessonToMemory,\n} from '../area1_data_architecture/outer_memory_router';\nimport {\n  emitLangfuseTrace,\n  recordPrometheusMetric,\n} from '../observability_plane/telemetry_hub';\n\nexport interface LessonsLearntReport {\n  reportId: string;\n  closureId: string;\n  completedAt: string;\n  threatHuntFindings: string[];\n  persistedLesson: MemoryLessonRecord;\n  loopClosed: boolean;\n}\n\nexport function runRecoveryAndHunt(\n  closure: VulnClosureResult,\n  memoryStore: MemoryStore = 'qdrant'\n): LessonsLearntReport {\n  const threatHuntFindings = closure.vulnerabilityClosed\n    ? ['No residual lateral movement indicators found across OT/IT boundary.']\n    : ['Residual anomaly detected; schedule follow-up L3 threat hunt.'];\n\n  const persistedLesson = persistLessonToMemory(\n    memoryStore,\n    `Closed ${closure.closureId} with patch ${closure.patchApplied} (residual=${closure.residualAnomalyScore}).`,\n    ['soc-closed-loop', 'ot-defense', closure.vulnerabilityClosed ? 'verified' : 'followup']\n  );\n\n  emitLangfuseTrace('soc_recovery_hunt_lessons', 'area2', {\n    closureId: closure.closureId,\n    vulnerabilityClosed: closure.vulnerabilityClosed,\n    lessonId: persistedLesson.lessonId,\n  });\n\n  recordPrometheusMetric('petroshield_closed_loop_completions_total', 1, {\n    verified: String(closure.vulnerabilityClosed),\n    store: memoryStore,\n  });\n\n  return {\n    reportId: `ll-${Date.now().toString(36)}`,\n    closureId: closure.closureId,\n    completedAt: new Date().toISOString(),\n    threatHuntFindings,\n    persistedLesson,\n    loopClosed: closure.vulnerabilityClosed,\n  };\n}\n"
+    },
+    {
+      "path": "area2_soc_active_defense/soc_enquadramento.ts",
+      "loc": 51,
+      "role": "source",
+      "sourceText": "import { DlsAlert } from './dls_alert_ingestor';\nimport {\n  ContextHit,\n  queryOuterMemory,\n} from '../area1_data_architecture/outer_memory_router';\n\nexport type SocTier = 'L1_TRIAGE' | 'L2_DEEP_ANALYSIS' | 'L3_RESPONSE';\n\nexport interface SocEnquadramentoCase {\n  caseId: string;\n  alertId: string;\n  assignedTier: SocTier;\n  mitreAttackMapping: string[];\n  lgpdImpactAssessment: {\n    personalDataExposed: boolean;\n    anpdNotificationRequired: boolean;\n    legalBasisNote: string;\n  };\n  matchedPlaybooks: string[];\n  historicalContext: ContextHit[];\n  enquadradoAt: string;\n}\n\nexport function enquadrarNoSoc(alert: DlsAlert): SocEnquadramentoCase {\n  const assignedTier: SocTier =\n    alert.priority === 'P1'\n      ? 'L3_RESPONSE'\n      : alert.priority === 'P2'\n      ? 'L2_DEEP_ANALYSIS'\n      : 'L1_TRIAGE';\n\n  const historicalContext = queryOuterMemory(alert.summary, 'pgvector', 2);\n  const personalDataExposed = alert.mitreTechniques.includes('T1078');\n\n  return {\n    caseId: `soc-case-${Date.now().toString(36)}`,\n    alertId: alert.alertId,\n    assignedTier,\n    mitreAttackMapping: alert.mitreTechniques,\n    lgpdImpactAssessment: {\n      personalDataExposed,\n      anpdNotificationRequired: personalDataExposed && alert.priority === 'P1',\n      legalBasisNote: personalDataExposed\n        ? 'LGPD Art. 48 incident notification review triggered.'\n        : 'OT-only telemetry event; no personal data exposure detected.',\n    },\n    matchedPlaybooks: historicalContext.map((h) => h.playbookRef),\n    historicalContext,\n    enquadradoAt: new Date().toISOString(),\n  };\n}\n"
+    },
+    {
+      "path": "index.ts",
+      "loc": 82,
+      "role": "source",
+      "sourceText": "import {\n  PacketFrame,\n  capturePacketTrace,\n} from './area1_data_architecture/packet_tracer';\nimport {\n  RawEventLog,\n  ingestOtScadaLog,\n  ingestSiemEvent,\n} from './area1_data_architecture/event_log_ingestor';\nimport { distillAndDigest } from './area1_data_architecture/etl_distill_digest';\nimport { classifyTelemetryWithReasoning } from './area1_data_architecture/llm_reasoning_classifier';\nimport { correlateDlsAlert } from './area2_soc_active_defense/dls_alert_ingestor';\nimport { enquadrarNoSoc } from './area2_soc_active_defense/soc_enquadramento';\nimport { executeLiveTreatment } from './area2_soc_active_defense/active_live_treatment';\nimport { closeTracedVulnerability } from './area2_soc_active_defense/active_vuln_closer';\nimport {\n  LessonsLearntReport,\n  runRecoveryAndHunt,\n} from './area2_soc_active_defense/recovery_hunt_lessons';\nimport {\n  emitLangfuseTrace,\n  recordPrometheusMetric,\n} from './observability_plane/telemetry_hub';\n\nexport function runCyberSecClosedLoopPipeline(): LessonsLearntReport {\n  emitLangfuseTrace('pipeline_start', 'pipeline', {\n    architecture: 'PetroShield-CyberSec-AI-SOC',\n  });\n\n  const sampleFrames: PacketFrame[] = [\n    {\n      frameId: 'fr-001',\n      timestamp: new Date().toISOString(),\n      srcIp: '10.20.4.15',\n      dstIp: '10.40.1.10',\n      srcPort: 51422,\n      dstPort: 502,\n      protocol: 'MODBUS_TCP',\n      payloadBytes: 5120,\n      flags: ['SYN'],\n      vlanId: 40,\n    },\n  ];\n\n  const traceSession = capturePacketTrace('sensor-ot-01', 'eth0', sampleFrames);\n\n  const rawSiem: RawEventLog = {\n    logId: 'siem-901',\n    sourceSystem: 'IAM',\n    rawTimestamp: new Date().toISOString(),\n    facility: 'refinery-core',\n    severityHint: 'high',\n    rawPayload: { assetId: 'svc-ot-bridge' },\n  };\n\n  const rawOt: RawEventLog = {\n    logId: 'ot-404',\n    sourceSystem: 'OT_SCADA',\n    rawTimestamp: new Date().toISOString(),\n    facility: 'refinery-core',\n    severityHint: 'critical',\n    rawPayload: { plcId: 'plc-refinery-01', protocol: 'MODBUS_TCP' },\n  };\n\n  const normalizedEvents = [ingestSiemEvent(rawSiem), ingestOtScadaLog(rawOt)];\n  const digested = distillAndDigest(traceSession, normalizedEvents);\n  const classification = classifyTelemetryWithReasoning(digested, 'qdrant');\n\n  const dlsAlert = correlateDlsAlert(classification);\n  const socCase = enquadrarNoSoc(dlsAlert);\n  const containment = executeLiveTreatment(socCase, 'plc-refinery-01');\n\n  const postFixTrace = capturePacketTrace('sensor-ot-01', 'eth0', []);\n  const closure = closeTracedVulnerability(containment, postFixTrace);\n  const report = runRecoveryAndHunt(closure, 'qdrant');\n\n  recordPrometheusMetric('petroshield_pipeline_runs_total', 1, {\n    loopClosed: String(report.loopClosed),\n  });\n\n  return report;\n}\n"
+    },
+    {
+      "path": "observability_plane/telemetry_hub.ts",
+      "loc": 46,
+      "role": "source",
+      "sourceText": "export interface TraceSpan {\n  traceId: string;\n  spanId: string;\n  name: string;\n  stage: 'area1' | 'area2' | 'observability' | 'pipeline';\n  startedAt: string;\n  durationMs: number;\n  attributes: Record<string, string | number | boolean>;\n}\n\nexport interface MetricSample {\n  name: string;\n  value: number;\n  labels: Record<string, string>;\n  recordedAt: string;\n}\n\nexport function emitLangfuseTrace(\n  name: string,\n  stage: TraceSpan['stage'],\n  attributes: Record<string, string | number | boolean>,\n  durationMs = 12\n): TraceSpan {\n  return {\n    traceId: `tr-${Date.now().toString(36)}`,\n    spanId: `sp-${Math.random().toString(36).slice(2, 10)}`,\n    name,\n    stage,\n    startedAt: new Date().toISOString(),\n    durationMs,\n    attributes,\n  };\n}\n\nexport function recordPrometheusMetric(\n  name: string,\n  value: number,\n  labels: Record<string, string>\n): MetricSample {\n  return {\n    name,\n    value,\n    labels,\n    recordedAt: new Date().toISOString(),\n  };\n}\n"
+    }
+  ],
+  "packageMarkers": [],
+  "imports": [
+    {
+      "from": "area1_data_architecture/etl_distill_digest.ts",
+      "specifier": "./packet_tracer",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "PacketTraceSession"
+      ],
+      "to": "area1_data_architecture/packet_tracer.ts"
+    },
+    {
+      "from": "area1_data_architecture/etl_distill_digest.ts",
+      "specifier": "./event_log_ingestor",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "NormalizedEvent"
+      ],
+      "to": "area1_data_architecture/event_log_ingestor.ts"
+    },
+    {
+      "from": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "specifier": "./etl_distill_digest",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "DigestedTelemetry"
+      ],
+      "to": "area1_data_architecture/etl_distill_digest.ts"
+    },
+    {
+      "from": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "specifier": "./outer_memory_router",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "ContextHit",
+        "MemoryStore",
+        "queryOuterMemory"
+      ],
+      "to": "area1_data_architecture/outer_memory_router.ts"
+    },
+    {
+      "from": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "specifier": "../observability_plane/telemetry_hub",
+      "kind": "static",
+      "line": 7,
+      "resolved": true,
+      "names": [
+        "emitLangfuseTrace",
+        "recordPrometheusMetric"
+      ],
+      "to": "observability_plane/telemetry_hub.ts"
+    },
+    {
+      "from": "area2_soc_active_defense/active_live_treatment.ts",
+      "specifier": "./soc_enquadramento",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "SocEnquadramentoCase"
+      ],
+      "to": "area2_soc_active_defense/soc_enquadramento.ts"
+    },
+    {
+      "from": "area2_soc_active_defense/active_live_treatment.ts",
+      "specifier": "../observability_plane/telemetry_hub",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "emitLangfuseTrace",
+        "recordPrometheusMetric"
+      ],
+      "to": "observability_plane/telemetry_hub.ts"
+    },
+    {
+      "from": "area2_soc_active_defense/active_vuln_closer.ts",
+      "specifier": "./active_live_treatment",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "ContainmentAction"
+      ],
+      "to": "area2_soc_active_defense/active_live_treatment.ts"
+    },
+    {
+      "from": "area2_soc_active_defense/active_vuln_closer.ts",
+      "specifier": "../area1_data_architecture/packet_tracer",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "PacketTraceSession",
+        "extractFlowAnomaly"
+      ],
+      "to": "area1_data_architecture/packet_tracer.ts"
+    },
+    {
+      "from": "area2_soc_active_defense/dls_alert_ingestor.ts",
+      "specifier": "../area1_data_architecture/llm_reasoning_classifier",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "ThreatClassification"
+      ],
+      "to": "area1_data_architecture/llm_reasoning_classifier.ts"
+    },
+    {
+      "from": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+      "specifier": "./active_vuln_closer",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "VulnClosureResult"
+      ],
+      "to": "area2_soc_active_defense/active_vuln_closer.ts"
+    },
+    {
+      "from": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+      "specifier": "../area1_data_architecture/outer_memory_router",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "MemoryLessonRecord",
+        "MemoryStore",
+        "persistLessonToMemory"
+      ],
+      "to": "area1_data_architecture/outer_memory_router.ts"
+    },
+    {
+      "from": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+      "specifier": "../observability_plane/telemetry_hub",
+      "kind": "static",
+      "line": 7,
+      "resolved": true,
+      "names": [
+        "emitLangfuseTrace",
+        "recordPrometheusMetric"
+      ],
+      "to": "observability_plane/telemetry_hub.ts"
+    },
+    {
+      "from": "area2_soc_active_defense/soc_enquadramento.ts",
+      "specifier": "./dls_alert_ingestor",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "DlsAlert"
+      ],
+      "to": "area2_soc_active_defense/dls_alert_ingestor.ts"
+    },
+    {
+      "from": "area2_soc_active_defense/soc_enquadramento.ts",
+      "specifier": "../area1_data_architecture/outer_memory_router",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "ContextHit",
+        "queryOuterMemory"
+      ],
+      "to": "area1_data_architecture/outer_memory_router.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./area1_data_architecture/packet_tracer",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "PacketFrame",
+        "capturePacketTrace"
+      ],
+      "to": "area1_data_architecture/packet_tracer.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./area1_data_architecture/event_log_ingestor",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "RawEventLog",
+        "ingestOtScadaLog",
+        "ingestSiemEvent"
+      ],
+      "to": "area1_data_architecture/event_log_ingestor.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./area1_data_architecture/etl_distill_digest",
+      "kind": "static",
+      "line": 10,
+      "resolved": true,
+      "names": [
+        "distillAndDigest"
+      ],
+      "to": "area1_data_architecture/etl_distill_digest.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./area1_data_architecture/llm_reasoning_classifier",
+      "kind": "static",
+      "line": 11,
+      "resolved": true,
+      "names": [
+        "classifyTelemetryWithReasoning"
+      ],
+      "to": "area1_data_architecture/llm_reasoning_classifier.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./area2_soc_active_defense/dls_alert_ingestor",
+      "kind": "static",
+      "line": 12,
+      "resolved": true,
+      "names": [
+        "correlateDlsAlert"
+      ],
+      "to": "area2_soc_active_defense/dls_alert_ingestor.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./area2_soc_active_defense/soc_enquadramento",
+      "kind": "static",
+      "line": 13,
+      "resolved": true,
+      "names": [
+        "enquadrarNoSoc"
+      ],
+      "to": "area2_soc_active_defense/soc_enquadramento.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./area2_soc_active_defense/active_live_treatment",
+      "kind": "static",
+      "line": 14,
+      "resolved": true,
+      "names": [
+        "executeLiveTreatment"
+      ],
+      "to": "area2_soc_active_defense/active_live_treatment.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./area2_soc_active_defense/active_vuln_closer",
+      "kind": "static",
+      "line": 15,
+      "resolved": true,
+      "names": [
+        "closeTracedVulnerability"
+      ],
+      "to": "area2_soc_active_defense/active_vuln_closer.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./area2_soc_active_defense/recovery_hunt_lessons",
+      "kind": "static",
+      "line": 16,
+      "resolved": true,
+      "names": [
+        "LessonsLearntReport",
+        "runRecoveryAndHunt"
+      ],
+      "to": "area2_soc_active_defense/recovery_hunt_lessons.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./observability_plane/telemetry_hub",
+      "kind": "static",
+      "line": 20,
+      "resolved": true,
+      "names": [
+        "emitLangfuseTrace",
+        "recordPrometheusMetric"
+      ],
+      "to": "observability_plane/telemetry_hub.ts"
+    }
+  ],
+  "symbols": [],
+  "functions": [
+    {
+      "file": "area1_data_architecture/etl_distill_digest.ts",
+      "name": "distillAndDigest",
+      "qualname": "distillAndDigest",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 14,
+      "endLine": 37,
+      "sourceRange": {
+        "line": 14,
+        "column": 1,
+        "endLine": 37,
+        "endColumn": 2,
+        "sha256": "a82c17fb3068d2c87c1da982396e243e078d097560a5be60785797bcff67aede"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 14
+    },
+    {
+      "file": "area1_data_architecture/event_log_ingestor.ts",
+      "name": "ingestSiemEvent",
+      "qualname": "ingestSiemEvent",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 28,
+      "endLine": 43,
+      "sourceRange": {
+        "line": 28,
+        "column": 1,
+        "endLine": 43,
+        "endColumn": 2,
+        "sha256": "37f15c83517d6c58e8756623a85991f4c56affc72deb9d7ca27eefb28418a905"
+      },
+      "complexity": 3,
+      "nesting": 0,
+      "deepestLine": 28
+    },
+    {
+      "file": "area1_data_architecture/event_log_ingestor.ts",
+      "name": "ingestOtScadaLog",
+      "qualname": "ingestOtScadaLog",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 45,
+      "endLine": 60,
+      "sourceRange": {
+        "line": 45,
+        "column": 1,
+        "endLine": 60,
+        "endColumn": 2,
+        "sha256": "c52a27977070732e947b2a0e24c3b45d86854f7b99d90b7afb192433ae98f6b1"
+      },
+      "complexity": 3,
+      "nesting": 0,
+      "deepestLine": 45
+    },
+    {
+      "file": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "name": "classifyTelemetryWithReasoning",
+      "qualname": "classifyTelemetryWithReasoning",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 23,
+      "endLine": 64,
+      "sourceRange": {
+        "line": 23,
+        "column": 1,
+        "endLine": 64,
+        "endColumn": 2,
+        "sha256": "7e53d56511ee08a9ceed8d919e3ad2a2b2448441d902d04b1fef22be9d5e5baa"
+      },
+      "complexity": 6,
+      "nesting": 0,
+      "deepestLine": 23
+    },
+    {
+      "file": "area1_data_architecture/outer_memory_router.ts",
+      "name": "queryOuterMemory",
+      "qualname": "queryOuterMemory",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 20,
+      "endLine": 45,
+      "sourceRange": {
+        "line": 20,
+        "column": 1,
+        "endLine": 45,
+        "endColumn": 2,
+        "sha256": "966f74a29eb4fb8743ae8c97faee2fd94ebebf7257b6f543377e3ed0afe04592"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 20
+    },
+    {
+      "file": "area1_data_architecture/outer_memory_router.ts",
+      "name": "persistLessonToMemory",
+      "qualname": "persistLessonToMemory",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 47,
+      "endLine": 59,
+      "sourceRange": {
+        "line": 47,
+        "column": 1,
+        "endLine": 59,
+        "endColumn": 2,
+        "sha256": "3dc316d352537829d6c9782ffd18b22d79a38a30d15e59e1851fc3e508d65c8d"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 47
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "name": "capturePacketTrace",
+      "qualname": "capturePacketTrace",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 23,
+      "endLine": 37,
+      "sourceRange": {
+        "line": 23,
+        "column": 1,
+        "endLine": 37,
+        "endColumn": 2,
+        "sha256": "f1e5e9987d8e7a33fc4b911cab8db27bb13fbcffa2280649f1c79bbae7d68cee"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 23
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "name": "extractFlowAnomaly",
+      "qualname": "extractFlowAnomaly",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 39,
+      "endLine": 58,
+      "sourceRange": {
+        "line": 39,
+        "column": 1,
+        "endLine": 58,
+        "endColumn": 2,
+        "sha256": "16016f2d4be2b27f3adbff3e22d4b3d9158b2c7315547d4b4ead465a0a405631"
+      },
+      "complexity": 4,
+      "nesting": 1,
+      "deepestLine": 40
+    },
+    {
+      "file": "area2_soc_active_defense/active_live_treatment.ts",
+      "name": "executeLiveTreatment",
+      "qualname": "executeLiveTreatment",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 17,
+      "endLine": 51,
+      "sourceRange": {
+        "line": 17,
+        "column": 1,
+        "endLine": 51,
+        "endColumn": 2,
+        "sha256": "c37274aa818f76e9513ac59ff3f45b6e3901df9d609b0cc391e43e0be1acbe93"
+      },
+      "complexity": 4,
+      "nesting": 0,
+      "deepestLine": 17
+    },
+    {
+      "file": "area2_soc_active_defense/active_vuln_closer.ts",
+      "name": "closeTracedVulnerability",
+      "qualname": "closeTracedVulnerability",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 16,
+      "endLine": 32,
+      "sourceRange": {
+        "line": 16,
+        "column": 1,
+        "endLine": 32,
+        "endColumn": 2,
+        "sha256": "3a42cccfd07eb466727f51c8cc9fe5eff60a9bd0feb7999d8b35a4fce457eb76"
+      },
+      "complexity": 2,
+      "nesting": 0,
+      "deepestLine": 16
+    },
+    {
+      "file": "area2_soc_active_defense/dls_alert_ingestor.ts",
+      "name": "correlateDlsAlert",
+      "qualname": "correlateDlsAlert",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 13,
+      "endLine": 35,
+      "sourceRange": {
+        "line": 13,
+        "column": 1,
+        "endLine": 35,
+        "endColumn": 2,
+        "sha256": "e798b8be362a4d4ca7e224f96fd40854935aa587ee08df561262426440ed7e95"
+      },
+      "complexity": 4,
+      "nesting": 0,
+      "deepestLine": 13
+    },
+    {
+      "file": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+      "name": "runRecoveryAndHunt",
+      "qualname": "runRecoveryAndHunt",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 21,
+      "endLine": 54,
+      "sourceRange": {
+        "line": 21,
+        "column": 1,
+        "endLine": 54,
+        "endColumn": 2,
+        "sha256": "5aeabaff4da7571e78b4027340a7308692cc351b51f69749190499330be58c68"
+      },
+      "complexity": 3,
+      "nesting": 0,
+      "deepestLine": 21
+    },
+    {
+      "file": "area2_soc_active_defense/soc_enquadramento.ts",
+      "name": "enquadrarNoSoc",
+      "qualname": "enquadrarNoSoc",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 24,
+      "endLine": 51,
+      "sourceRange": {
+        "line": 24,
+        "column": 1,
+        "endLine": 51,
+        "endColumn": 2,
+        "sha256": "27631b5e1e566e6fde30d7883bb992db33bed2d64cefc18af7c12bb6e1287905"
+      },
+      "complexity": 5,
+      "nesting": 0,
+      "deepestLine": 24
+    },
+    {
+      "file": "index.ts",
+      "name": "runCyberSecClosedLoopPipeline",
+      "qualname": "runCyberSecClosedLoopPipeline",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 25,
+      "endLine": 82,
+      "sourceRange": {
+        "line": 25,
+        "column": 1,
+        "endLine": 82,
+        "endColumn": 2,
+        "sha256": "1bdaf1af06d92192547877ad8fd8aab16a1059ada1343e2a605bb268a303424f"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 25
+    },
+    {
+      "file": "observability_plane/telemetry_hub.ts",
+      "name": "emitLangfuseTrace",
+      "qualname": "emitLangfuseTrace",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 18,
+      "endLine": 33,
+      "sourceRange": {
+        "line": 18,
+        "column": 1,
+        "endLine": 33,
+        "endColumn": 2,
+        "sha256": "6cdec351966a499d7f6b42031e40783765a736f61647c043ef92a3616efeb127"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 18
+    },
+    {
+      "file": "observability_plane/telemetry_hub.ts",
+      "name": "recordPrometheusMetric",
+      "qualname": "recordPrometheusMetric",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 35,
+      "endLine": 46,
+      "sourceRange": {
+        "line": 35,
+        "column": 1,
+        "endLine": 46,
+        "endColumn": 2,
+        "sha256": "96b01b4a1bd09dfffd1e824a25bf131cacfd3316b80f87d3891979ba91f25f1c"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 35
+    }
+  ],
+  "callModel": "js-ts-lexical-v6",
+  "calls": [
+    {
+      "file": "area1_data_architecture/etl_distill_digest.ts",
+      "line": 18,
+      "column": 26,
+      "endLine": 18,
+      "endColumn": 75,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/etl_distill_digest.ts",
+      "line": 18,
+      "column": 45,
+      "endLine": 18,
+      "endColumn": 73,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/etl_distill_digest.ts",
+      "line": 19,
+      "column": 28,
+      "endLine": 22,
+      "endColumn": 4,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/etl_distill_digest.ts",
+      "line": 20,
+      "column": 18,
+      "endLine": 20,
+      "endColumn": 49,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/etl_distill_digest.ts",
+      "line": 23,
+      "column": 30,
+      "endLine": 26,
+      "endColumn": 4,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/etl_distill_digest.ts",
+      "line": 25,
+      "column": 5,
+      "endLine": 25,
+      "endColumn": 65,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/etl_distill_digest.ts",
+      "line": 29,
+      "column": 22,
+      "endLine": 29,
+      "endColumn": 45,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/etl_distill_digest.ts",
+      "line": 29,
+      "column": 22,
+      "endLine": 29,
+      "endColumn": 32,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/etl_distill_digest.ts",
+      "line": 30,
+      "column": 16,
+      "endLine": 30,
+      "endColumn": 40,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/etl_distill_digest.ts",
+      "line": 32,
+      "column": 25,
+      "endLine": 32,
+      "endColumn": 53,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/etl_distill_digest.ts",
+      "line": 35,
+      "column": 149,
+      "endLine": 35,
+      "endColumn": 174,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/event_log_ingestor.ts",
+      "line": 32,
+      "column": 19,
+      "endLine": 32,
+      "endColumn": 43,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/event_log_ingestor.ts",
+      "line": 33,
+      "column": 14,
+      "endLine": 33,
+      "endColumn": 69,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "area1_data_architecture/event_log_ingestor.ts",
+      "line": 49,
+      "column": 19,
+      "endLine": 49,
+      "endColumn": 43,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/event_log_ingestor.ts",
+      "line": 50,
+      "column": 14,
+      "endLine": 50,
+      "endColumn": 66,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "area1_data_architecture/event_log_ingestor.ts",
+      "line": 52,
+      "column": 20,
+      "endLine": 52,
+      "endColumn": 69,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/event_log_ingestor.ts",
+      "line": 56,
+      "column": 17,
+      "endLine": 56,
+      "endColumn": 67,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "line": 27,
+      "column": 22,
+      "endLine": 27,
+      "endColumn": 81,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area1_data_architecture/outer_memory_router.ts",
+        "name": "queryOuterMemory",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "file": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "line": 37,
+      "column": 22,
+      "endLine": 40,
+      "endColumn": 4,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "line": 39,
+      "column": 5,
+      "endLine": 39,
+      "endColumn": 74,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "line": 39,
+      "column": 12,
+      "endLine": 39,
+      "endColumn": 73,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "line": 42,
+      "column": 3,
+      "endLine": 47,
+      "endColumn": 5,
+      "resolution": "imported-function",
+      "target": {
+        "file": "observability_plane/telemetry_hub.ts",
+        "name": "emitLangfuseTrace",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "file": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "line": 49,
+      "column": 3,
+      "endLine": 52,
+      "endColumn": 5,
+      "resolution": "imported-function",
+      "target": {
+        "file": "observability_plane/telemetry_hub.ts",
+        "name": "recordPrometheusMetric",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "file": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "line": 55,
+      "column": 30,
+      "endLine": 55,
+      "endColumn": 53,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "line": 55,
+      "column": 30,
+      "endLine": 55,
+      "endColumn": 40,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/llm_reasoning_classifier.ts",
+      "line": 59,
+      "column": 22,
+      "endLine": 59,
+      "endColumn": 63,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/outer_memory_router.ts",
+      "line": 31,
+      "column": 41,
+      "endLine": 31,
+      "endColumn": 63,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/outer_memory_router.ts",
+      "line": 44,
+      "column": 10,
+      "endLine": 44,
+      "endColumn": 33,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/outer_memory_router.ts",
+      "line": 53,
+      "column": 34,
+      "endLine": 53,
+      "endColumn": 57,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/outer_memory_router.ts",
+      "line": 53,
+      "column": 34,
+      "endLine": 53,
+      "endColumn": 44,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/outer_memory_router.ts",
+      "line": 55,
+      "column": 18,
+      "endLine": 55,
+      "endColumn": 42,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "line": 28,
+      "column": 24,
+      "endLine": 28,
+      "endColumn": 50,
+      "resolution": "same-file-function",
+      "target": {
+        "name": "extractFlowAnomaly",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "line": 30,
+      "column": 38,
+      "endLine": 30,
+      "endColumn": 61,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "line": 30,
+      "column": 38,
+      "endLine": 30,
+      "endColumn": 48,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "line": 33,
+      "column": 17,
+      "endLine": 33,
+      "endColumn": 41,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "line": 43,
+      "column": 20,
+      "endLine": 45,
+      "endColumn": 4,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "line": 46,
+      "column": 25,
+      "endLine": 46,
+      "endColumn": 68,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "line": 47,
+      "column": 30,
+      "endLine": 49,
+      "endColumn": 4,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "line": 48,
+      "column": 12,
+      "endLine": 48,
+      "endColumn": 35,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "line": 48,
+      "column": 40,
+      "endLine": 48,
+      "endColumn": 63,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "line": 57,
+      "column": 10,
+      "endLine": 57,
+      "endColumn": 50,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "line": 57,
+      "column": 22,
+      "endLine": 57,
+      "endColumn": 49,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "area1_data_architecture/packet_tracer.ts",
+      "line": 57,
+      "column": 29,
+      "endLine": 57,
+      "endColumn": 48,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/active_live_treatment.ts",
+      "line": 30,
+      "column": 3,
+      "endLine": 35,
+      "endColumn": 5,
+      "resolution": "imported-function",
+      "target": {
+        "file": "observability_plane/telemetry_hub.ts",
+        "name": "emitLangfuseTrace",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "file": "area2_soc_active_defense/active_live_treatment.ts",
+      "line": 37,
+      "column": 3,
+      "endLine": 40,
+      "endColumn": 5,
+      "resolution": "imported-function",
+      "target": {
+        "file": "observability_plane/telemetry_hub.ts",
+        "name": "recordPrometheusMetric",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "file": "area2_soc_active_defense/active_live_treatment.ts",
+      "line": 43,
+      "column": 22,
+      "endLine": 43,
+      "endColumn": 45,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/active_live_treatment.ts",
+      "line": 43,
+      "column": 22,
+      "endLine": 43,
+      "endColumn": 32,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/active_live_treatment.ts",
+      "line": 45,
+      "column": 17,
+      "endLine": 45,
+      "endColumn": 41,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/active_vuln_closer.ts",
+      "line": 20,
+      "column": 32,
+      "endLine": 20,
+      "endColumn": 76,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area1_data_architecture/packet_tracer.ts",
+        "name": "extractFlowAnomaly",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "file": "area2_soc_active_defense/active_vuln_closer.ts",
+      "line": 25,
+      "column": 26,
+      "endLine": 25,
+      "endColumn": 49,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/active_vuln_closer.ts",
+      "line": 25,
+      "column": 26,
+      "endLine": 25,
+      "endColumn": 36,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/active_vuln_closer.ts",
+      "line": 27,
+      "column": 17,
+      "endLine": 27,
+      "endColumn": 41,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/dls_alert_ingestor.ts",
+      "line": 27,
+      "column": 21,
+      "endLine": 27,
+      "endColumn": 44,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/dls_alert_ingestor.ts",
+      "line": 27,
+      "column": 21,
+      "endLine": 27,
+      "endColumn": 31,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/dls_alert_ingestor.ts",
+      "line": 29,
+      "column": 17,
+      "endLine": 29,
+      "endColumn": 41,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+      "line": 29,
+      "column": 27,
+      "endLine": 33,
+      "endColumn": 4,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area1_data_architecture/outer_memory_router.ts",
+        "name": "persistLessonToMemory",
+        "line": 47,
+        "column": 1
+      }
+    },
+    {
+      "file": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+      "line": 35,
+      "column": 3,
+      "endLine": 39,
+      "endColumn": 5,
+      "resolution": "imported-function",
+      "target": {
+        "file": "observability_plane/telemetry_hub.ts",
+        "name": "emitLangfuseTrace",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "file": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+      "line": 41,
+      "column": 3,
+      "endLine": 44,
+      "endColumn": 5,
+      "resolution": "imported-function",
+      "target": {
+        "file": "observability_plane/telemetry_hub.ts",
+        "name": "recordPrometheusMetric",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "file": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+      "line": 42,
+      "column": 15,
+      "endLine": 42,
+      "endColumn": 50,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+      "line": 47,
+      "column": 21,
+      "endLine": 47,
+      "endColumn": 44,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+      "line": 47,
+      "column": 21,
+      "endLine": 47,
+      "endColumn": 31,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+      "line": 49,
+      "column": 18,
+      "endLine": 49,
+      "endColumn": 42,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/soc_enquadramento.ts",
+      "line": 32,
+      "column": 29,
+      "endLine": 32,
+      "endColumn": 75,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area1_data_architecture/outer_memory_router.ts",
+        "name": "queryOuterMemory",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "file": "area2_soc_active_defense/soc_enquadramento.ts",
+      "line": 33,
+      "column": 31,
+      "endLine": 33,
+      "endColumn": 70,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/soc_enquadramento.ts",
+      "line": 36,
+      "column": 25,
+      "endLine": 36,
+      "endColumn": 48,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/soc_enquadramento.ts",
+      "line": 36,
+      "column": 25,
+      "endLine": 36,
+      "endColumn": 35,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/soc_enquadramento.ts",
+      "line": 47,
+      "column": 23,
+      "endLine": 47,
+      "endColumn": 66,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "area2_soc_active_defense/soc_enquadramento.ts",
+      "line": 49,
+      "column": 19,
+      "endLine": 49,
+      "endColumn": 43,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "index.ts",
+      "line": 26,
+      "column": 3,
+      "endLine": 28,
+      "endColumn": 5,
+      "resolution": "imported-function",
+      "target": {
+        "file": "observability_plane/telemetry_hub.ts",
+        "name": "emitLangfuseTrace",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 33,
+      "column": 18,
+      "endLine": 33,
+      "endColumn": 42,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "index.ts",
+      "line": 45,
+      "column": 24,
+      "endLine": 45,
+      "endColumn": 80,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area1_data_architecture/packet_tracer.ts",
+        "name": "capturePacketTrace",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 50,
+      "column": 19,
+      "endLine": 50,
+      "endColumn": 43,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "index.ts",
+      "line": 59,
+      "column": 19,
+      "endLine": 59,
+      "endColumn": 43,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "index.ts",
+      "line": 65,
+      "column": 29,
+      "endLine": 65,
+      "endColumn": 53,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area1_data_architecture/event_log_ingestor.ts",
+        "name": "ingestSiemEvent",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 65,
+      "column": 55,
+      "endLine": 65,
+      "endColumn": 78,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area1_data_architecture/event_log_ingestor.ts",
+        "name": "ingestOtScadaLog",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 66,
+      "column": 20,
+      "endLine": 66,
+      "endColumn": 68,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area1_data_architecture/etl_distill_digest.ts",
+        "name": "distillAndDigest",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 67,
+      "column": 26,
+      "endLine": 67,
+      "endColumn": 76,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area1_data_architecture/llm_reasoning_classifier.ts",
+        "name": "classifyTelemetryWithReasoning",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 69,
+      "column": 20,
+      "endLine": 69,
+      "endColumn": 53,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area2_soc_active_defense/dls_alert_ingestor.ts",
+        "name": "correlateDlsAlert",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 70,
+      "column": 19,
+      "endLine": 70,
+      "endColumn": 43,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area2_soc_active_defense/soc_enquadramento.ts",
+        "name": "enquadrarNoSoc",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 71,
+      "column": 23,
+      "endLine": 71,
+      "endColumn": 71,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area2_soc_active_defense/active_live_treatment.ts",
+        "name": "executeLiveTreatment",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 73,
+      "column": 24,
+      "endLine": 73,
+      "endColumn": 70,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area1_data_architecture/packet_tracer.ts",
+        "name": "capturePacketTrace",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 74,
+      "column": 19,
+      "endLine": 74,
+      "endColumn": 70,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area2_soc_active_defense/active_vuln_closer.ts",
+        "name": "closeTracedVulnerability",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 75,
+      "column": 18,
+      "endLine": 75,
+      "endColumn": 55,
+      "resolution": "imported-function",
+      "target": {
+        "file": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+        "name": "runRecoveryAndHunt",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 77,
+      "column": 3,
+      "endLine": 79,
+      "endColumn": 5,
+      "resolution": "imported-function",
+      "target": {
+        "file": "observability_plane/telemetry_hub.ts",
+        "name": "recordPrometheusMetric",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 78,
+      "column": 17,
+      "endLine": 78,
+      "endColumn": 42,
+      "resolution": "unresolved",
+      "reason": "no-local-function-binding"
+    },
+    {
+      "file": "observability_plane/telemetry_hub.ts",
+      "line": 25,
+      "column": 20,
+      "endLine": 25,
+      "endColumn": 43,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "observability_plane/telemetry_hub.ts",
+      "line": 25,
+      "column": 20,
+      "endLine": 25,
+      "endColumn": 30,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "observability_plane/telemetry_hub.ts",
+      "line": 26,
+      "column": 19,
+      "endLine": 26,
+      "endColumn": 58,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "observability_plane/telemetry_hub.ts",
+      "line": 26,
+      "column": 19,
+      "endLine": 26,
+      "endColumn": 45,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "observability_plane/telemetry_hub.ts",
+      "line": 26,
+      "column": 19,
+      "endLine": 26,
+      "endColumn": 32,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "observability_plane/telemetry_hub.ts",
+      "line": 29,
+      "column": 16,
+      "endLine": 29,
+      "endColumn": 40,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "observability_plane/telemetry_hub.ts",
+      "line": 44,
+      "column": 17,
+      "endLine": 44,
+      "endColumn": 41,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    }
+  ],
+  "unresolved": {
+    "external": 0,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}

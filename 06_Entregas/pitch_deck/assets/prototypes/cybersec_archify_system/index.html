@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetroShield — Guardião dos Dados Sensíveis | Hub Archify 3D (PT-BR)</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-soft: #131f38;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+      --amber: #f59e0b;
+      --orange: #f97316;
+      --crimson: #ef4444;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #0e1d36 0%, var(--bg) 58%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header { margin-bottom: 2.25rem; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--cyan); background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 999px;
+      padding: 0.3rem 0.85rem; margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(1.9rem, 3.2vw, 2.75rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.65rem; }
+    .subtitle { color: var(--muted); max-width: 78ch; font-size: 1.02rem; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.35rem;
+      margin: 2rem 0 2.5rem;
+    }
+    .card {
+      background: linear-gradient(180deg, var(--surface) 0%, var(--surface-soft) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      text-decoration: none; color: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--cyan);
+      box-shadow: 0 14px 36px rgba(6, 182, 212, 0.14);
+    }
+    .card.featured {
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow: 0 10px 30px rgba(6, 182, 212, 0.08);
+    }
+    .badge-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; gap: 0.5rem; }
+    .tag {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 0.25rem 0.6rem; border-radius: 6px;
+    }
+    .tag-3d { background: rgba(6, 182, 212, 0.16); color: var(--cyan); }
+    .tag-a1 { background: rgba(139, 92, 246, 0.16); color: #c4b5fd; }
+    .tag-a2 { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 0.15rem 0.5rem; background: rgba(15, 23, 42, 0.8);
+    }
+    .card h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
+    .soft-list { list-style: none; display: grid; gap: 0.4rem; margin-bottom: 1.25rem; font-size: 0.85rem; color: #cbd5e1; }
+    .soft-list li::before { content: "• "; color: var(--cyan); font-weight: 700; }
+    .cta {
+      display: inline-flex; align-items: center; justify-content: space-between;
+      font-weight: 600; font-size: 0.9rem; color: var(--cyan);
+      padding-top: 0.85rem; border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .section-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 1rem; color: #f8fafc; }
+    .soft-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem; margin-bottom: 2.25rem;
+    }
+    .soft-card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+    .soft-card h3 { font-size: 0.92rem; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.5rem; }
+    .soft-card p { font-size: 0.82rem; color: var(--muted); }
+    .dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">PetroShield · Archify Design System · 100% Offline &amp; PT-BR</div>
+      <h1>Guardião dos Dados Sensíveis — Hub de Arquitetura 3D</h1>
+      <p class="subtitle">
+        Apresentação executiva e técnica unificada em <strong>3 subpáginas interativas</strong>:
+        a nova <strong>Constelação 3D Unificada</strong> (24 módulos em 5 setores fundindo Blueprint + Topologia Real)
+        e os dois diagramas de fluxo das Áreas 1 e 2. Use as teclas <strong>[1]</strong>, <strong>[2]</strong> ou <strong>[3]</strong> para abrir direto.
+      </p>
+    </header>
+
+    <section class="grid-3">
+      <a class="card featured" href="./renders/constelacao_3d_unificada_ptbr.html" id="link-1">
+        <div>
+          <div class="badge-row">
+            <span class="tag tag-3d">Constelação 3D · Unificada (1 + 2)</span>
+            <span class="kbd">[1] Atalho</span>
+          </div>
+          <h2>Constelação 3D Unificada — Membranas, Sistema Nervoso &amp; Topologia Real</h2>
+          <p>
+            Mapa estelar de dependências (<strong>Dependency Star Map &amp;&amp; Modelo 3D</strong>) de alta densidade com
+            <strong>24 módulos PT-BR interconectados</strong> em 5 setores: inspeção ao vivo de pacotes, espinha esquelética de dados,
+            agentes LLM, SOC e pontes reais (AXE-Guard &amp; PetroShield Finance).
+          </p>
+          <ul class="soft-list">
+            <li>01 · Membrana Externa &amp; Captura L3–L7 / SCADA</li>
+            <li>02 · Espinha Esquelética ETL, DLP/LGPD &amp; Córtex Vetorial</li>
+            <li>03 · Sistema Nervoso de Agentes &amp; Cores de Pacotes</li>
+            <li>04 · SOC L1/L2/L3, HITL TUI &amp; Fechamento Ativo</li>
+            <li>05 · Topologia Real, Langfuse/Prometheus &amp; Imunidade</li>
+          </ul>
+        </div>
+        <div class="cta"><span>Abrir Constelação 3D</span><span>→</span></div>
+      </a>
+
+      <a class="card" href="./renders/area1_data_agentic_classification.html" id="link-2">
+        <div>
+          <div class="badge-row">
+            <span class="tag tag-a1">Área 1 · Arquitetura de Dados</span>
+            <span class="kbd">[2] Atalho</span>
+          </div>
+          <h2>Arquitetura de Dados &amp; Classificação por Raciocínio LLM</h2>
+          <p>
+            Visão de arquitetura do pipeline de dados: rastreamento de pacotes L3–L7 e logs SIEM/OT passando por
+            ETL Distill &amp; Digest, Memória Externa (Chroma, Qdrant, pgvector) e Classificador Agêntico LLM.
+          </p>
+          <ul class="soft-list">
+            <li>Correlação em tempo real entre pacotes e logs SIEM/OT</li>
+            <li>RAG isolado em Chroma, Qdrant e pgvector</li>
+            <li>Telemetria contínua para Langfuse, LangSmith e Prometheus</li>
+          </ul>
+        </div>
+        <div class="cta"><span>Abrir Área 1</span><span>→</span></div>
+      </a>
+
+      <a class="card" href="./renders/area2_dls_soc_active_treatment.html" id="link-3">
+        <div>
+          <div class="badge-row">
+            <span class="tag tag-a2">Área 2 · Defesa Ativa SOC</span>
+            <span class="kbd">[3] Atalho</span>
+          </div>
+          <h2>Alertas DLP/DLS → Enquadramento SOC &amp; Tratamento Ativo</h2>
+          <p>
+            Fluxo completo de resposta viva: alertas DLP/DLS entram na triagem L1, enquadramento L2 (MITRE ATT&amp;CK + LGPD),
+            plano L3 com portão HITL TUI, contenção ao vivo e fechamento ativo de vulnerabilidades.
+          </p>
+          <ul class="soft-list">
+            <li>Enquadramento estruturado L1 → L2 (MITRE/LGPD) → L3</li>
+            <li>Aprovação humana (HITL TUI) para ações críticas</li>
+            <li>Fechamento ativo de vulnerabilidades + lições aprendidas</li>
+          </ul>
+        </div>
+        <div class="cta"><span>Abrir Área 2</span><span>→</span></div>
+      </a>
+    </section>
+
+    <section>
+      <div class="section-title">Espectro de Cores ao Vivo — Classificação de Pacotes por Camada</div>
+      <div class="soft-cards">
+        <div class="soft-card">
+          <h3><span class="dot" style="background: var(--cyan);"></span>1. Ingresso (Ciano)</h3>
+          <p>Pacotes L3–L7 e eventos OT/SCADA cruzam a Membrana Externa em inspeção contínua.</p>
+        </div>
+        <div class="soft-card">
+          <h3><span class="dot" style="background: var(--amber);"></span>2. Alerta DLP (Âmbar)</h3>
+          <p>Membrana DLP/LGPD detecta dado sensível ou alta entropia e dispara sinapse de alerta.</p>
+        </div>
+        <div class="soft-card">
+          <h3><span class="dot" style="background: var(--orange);"></span>3. Triagem L1 (Laranja)</h3>
+          <p>Deduplicação automática e score de prioridade antes de acionar análise profunda.</p>
+        </div>
+        <div class="soft-card">
+          <h3><span class="dot" style="background: var(--crimson);"></span>4. SOC L2 (Carmesim)</h3>
+          <p>Enquadramento completo em MITRE ATT&amp;CK e LGPD Art. 48 com evidência rastreada.</p>
+        </div>
+        <div class="soft-card">
+          <h3><span class="dot" style="background: var(--violet);"></span>5. HITL L3 (Violeta)</h3>
+          <p>Playbook de contenção validado pelo analista SOC diretamente no portão TUI.</p>
+        </div>
+        <div class="soft-card">
+          <h3><span class="dot" style="background: var(--emerald);"></span>6. Fechado (Esmeralda)</h3>
+          <p>Vulnerabilidade fechada com regra WAF/pacote verificada e imunidade salva na memória.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Atalhos de teclado: pressione <strong>1</strong>, <strong>2</strong> ou <strong>3</strong> para navegar instantaneamente.</span>
+      <span>Gerado com <strong>tt-a1i/archify</strong> · PetroShield GranPrix Nacional 2026</span>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const map = { '1': 'link-1', '2': 'link-2', '3': 'link-3' };
+      const id = map[e.key];
+      if (id) {
+        const el = document.getElementById(id);
+        if (el) window.location.href = el.getAttribute('href');
+      }
+    });
+  </script>
+</body>
+</html>

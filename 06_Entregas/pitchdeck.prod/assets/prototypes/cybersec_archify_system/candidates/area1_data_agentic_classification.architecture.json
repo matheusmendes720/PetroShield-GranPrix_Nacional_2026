@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Área 1: Arquitetura de Dados, Membranas & Classificação por Raciocínio LLM",
+    "output": "PetroShield-GranPrix_Nacional_2026/design/cybersec_archify_system/renders/area1_data_agentic_classification.html",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "packet_tracer",
+      "type": "external",
+      "label": "Rastreador de Pacotes",
+      "sublabel": "DPI & Sondas L3–L7",
+      "tag": "Membrana Externa"
+    },
+    {
+      "id": "siem_logs",
+      "type": "external",
+      "label": "Logs SIEM & OT/SCADA",
+      "sublabel": "Eventos Industriais",
+      "tag": "Syslog / CEF"
+    },
+    {
+      "id": "etl_digest",
+      "type": "messagebus",
+      "label": "Espinha ETL & Digest",
+      "sublabel": "Normalização & DLP",
+      "tag": "LGPD Art. 46"
+    },
+    {
+      "id": "outer_memory",
+      "type": "database",
+      "label": "Córtex de Memória",
+      "sublabel": "Chroma / Qdrant / pgvector",
+      "tag": "RAG Self-hosted"
+    },
+    {
+      "id": "llm_classifier",
+      "type": "backend",
+      "label": "Classificador LLM",
+      "sublabel": "Multi-Agentes LangGraph",
+      "tag": "Pacotes + Logs IA"
+    },
+    {
+      "id": "observability",
+      "type": "cloud",
+      "label": "Observabilidade",
+      "sublabel": "Langfuse / LangSmith / Prom",
+      "tag": "Traces & KPIs"
+    },
+    {
+      "id": "dls_handoff",
+      "type": "security",
+      "label": "Sinapse Alertas DLP/DLS",
+      "sublabel": "Para Área 2 (SOC)",
+      "tag": "MITRE-tagged"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Área 1: Espinha Esquelética & Plano de Inteligência",
+      "wraps": ["etl_digest", "outer_memory", "llm_classifier"]
+    },
+    {
+      "kind": "security-group",
+      "label": "Fronteira de Telemetria & Auditoria",
+      "wraps": ["observability", "dls_handoff"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "pkt-to-etl",
+      "from": "packet_tracer",
+      "to": "etl_digest",
+      "label": "traços de pacotes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "siem-to-etl",
+      "from": "siem_logs",
+      "to": "etl_digest",
+      "label": "logs de eventos",
+      "variant": "emphasis"
+    },
+    {
+      "id": "etl-to-llm",
+      "from": "etl_digest",
+      "to": "llm_classifier",
+      "label": "telemetria digerida",
+      "variant": "emphasis"
+    },
+    {
+      "id": "mem-to-llm",
+      "from": "outer_memory",
+      "to": "llm_classifier",
+      "label": "contexto RAG",
+      "variant": "dashed"
+    },
+    {
+      "id": "llm-to-obs",
+      "from": "llm_classifier",
+      "to": "observability",
+      "label": "spans e métricas",
+      "variant": "dashed"
+    },
+    {
+      "id": "llm-to-dls",
+      "from": "llm_classifier",
+      "to": "dls_handoff",
+      "label": "ameaças classificadas",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Membrana Externa & Espinha ETL",
+      "items": [
+        "Rastreamento profundo de pacotes L3–L7 correlacionado a logs SIEM e OT/SCADA",
+        "ETL Distill & Digest normaliza eventos e aplica a Membrana DLP/LGPD"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Raciocínio Agêntico & Córtex Vetorial",
+      "items": [
+        "Contexto RAG isolado via Chroma, Qdrant e pgvector sem vazamento global",
+        "Classificação LLM multi-agentes pontua severidade e técnicas MITRE ATT&CK"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Observabilidade & Sinapse DLP/DLS",
+      "items": [
+        "Langfuse, LangSmith e Prometheus rastreiam cada passo de raciocínio",
+        "Hipóteses estruturadas alimentam diretamente os Alertas DLP/DLS da Área 2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+/* ==========================================================================
+   PetroShield / AxeGuard — Production Pitch Deck Design Tokens
+   Verde PetroShield + Ponte Azul-Escuro (NotebookLM) + Adaptive Bezel
+   ========================================================================== */
+
+:root {
+  /* ── Base Escura Verde-Petróleo (Identidade Verde + Ponte Azul-Escuro) ── */
+  --bg-abyss:         #040D10;
+  --bg-petrol-green:  #071A1D;
+  --bg-navy-bridge:   #091B26;
+  --surface-glass:    rgba(10, 32, 34, 0.72);
+  --surface-elevated: rgba(12, 42, 44, 0.82);
+  --surface-border:   rgba(0, 229, 153, 0.22);
+  --surface-border-strong: rgba(0, 229, 153, 0.45);
+
+  /* ── Hierarquia Verde PetroShield (Cor Dominante) ── */
+  --green-hero:       #00E599;
+  --green-primary:    #10B981;
+  --green-heritage:   #008542;
+  --green-deep:       #064E3B;
+  --green-soft:       rgba(0, 229, 153, 0.12);
+
+  /* ── Acentos Semânticos & Ponte NotebookLM ── */
+  --cyan-bridge:      #22D3EE;
+  --cyan-soft:        rgba(34, 211, 238, 0.12);
+  --amber-gold:       #F59E0B;
+  --amber-soft:       rgba(245, 158, 11, 0.14);
+  --red-breach:       #EF4444;
+  --red-soft:         rgba(239, 68, 68, 0.14);
+  --violet-exposure:  #A78BFA;
+  --violet-soft:      rgba(167, 139, 250, 0.16);
+
+  /* ── Tipografia ── */
+  --font-display:     'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans:        'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono:        'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+
+  --text-primary:     #F0FDF9;
+  --text-secondary:   #9BC2BE;
+  --text-muted:       #5E8582;
+
+  /* ── Gradientes Assinatura ── */
+  --grad-stage-aurora:
+    radial-gradient(ellipse 65% 55% at 14% 12%, rgba(0, 229, 153, 0.15) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 50% at 88% 86%, rgba(34, 211, 238, 0.11) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 40% at 50% 0%,  rgba(0, 133, 66, 0.10) 0%, transparent 70%),
+    linear-gradient(145deg, #040D10 0%, #071A1D 52%, #081824 100%);
+
+  --grad-emerald-cyan: linear-gradient(90deg, #00E599 0%, #10B981 55%, #22D3EE 100%);
+  --grad-card-glass:   linear-gradient(160deg, rgba(16, 185, 129, 0.10) 0%, rgba(9, 27, 38, 0.88) 100%);
+  --grad-danger-card:  linear-gradient(160deg, rgba(239, 68, 68, 0.12) 0%, rgba(9, 20, 30, 0.88) 100%);
+
+  /* ── Espaçamento & Raios ── */
+  --radius-sm:  8px;
+  --radius-md:  14px;
+  --radius-lg:  20px;
+  --radius-xl:  28px;
+  --shadow-card: 0 20px 55px rgba(0, 0, 0, 0.52);
+  --shadow-glow: 0 0 36px rgba(0, 229, 153, 0.14);
+}

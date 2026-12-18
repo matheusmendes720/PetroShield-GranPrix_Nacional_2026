@@ -1,0 +1,1173 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "6e071d9d39d362d4a5f276fef23ef2fe229b4768",
+    "sourceKind": "working-tree",
+    "root": "design/cybersec_archify_system/blueprint_constelacao_unificada_ptbr",
+    "url": "https://github.com/matheusmendes720/PetroShield-GranPrix_Nacional_2026",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "1312aadb41d6c22df59da260e6c51f59d3fc357f2830f009ede0c264a7c5bf06"
+  },
+  "languageScope": {
+    "language": "ts",
+    "sdk": {
+      "version": "5.9.3",
+      "source": "bundled",
+      "status": "fallback"
+    },
+    "sdks": [
+      {
+        "version": "5.9.3",
+        "source": "bundled",
+        "status": "fallback",
+        "packagePath": null
+      }
+    ],
+    "projects": [
+      {
+        "config": null,
+        "optionsDigest": "9167281fd736d5b33fbf5d47ebaf96e43bc05c1e45b269faf80a3020c23a13fd",
+        "files": [
+          "01_membrana_externa_pacotes/captura_pacotes_l3_l7.ts",
+          "01_membrana_externa_pacotes/coletor_siem_syslog.ts",
+          "01_membrana_externa_pacotes/detector_entropia_exfiltracao.ts",
+          "01_membrana_externa_pacotes/inspecao_tls_modbus_scada.ts",
+          "01_membrana_externa_pacotes/sensor_telemetria_ot.ts",
+          "02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector.ts",
+          "02_espinha_esqueletica_dados/digestor_esquemas_tipados.ts",
+          "02_espinha_esqueletica_dados/membrana_dlp_lgpd_art46.ts",
+          "02_espinha_esqueletica_dados/normalizador_etl_distill.ts",
+          "02_espinha_esqueletica_dados/selo_linhagem_sha256.ts",
+          "03_sistema_nervoso_agentes/classificador_raciocinio_llm.ts",
+          "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts",
+          "03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph.ts",
+          "03_sistema_nervoso_agentes/roteador_contexto_rag.ts",
+          "03_sistema_nervoso_agentes/sinapse_alertas_dlp_dls.ts",
+          "04_soc_enquadramento_reflexo/enquadramento_l2_mitre_lgpd.ts",
+          "04_soc_enquadramento_reflexo/planejador_resposta_l3.ts",
+          "04_soc_enquadramento_reflexo/portao_aprovacao_hitl_tui.ts",
+          "04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln.ts",
+          "04_soc_enquadramento_reflexo/triagem_soc_l1_dedup.ts",
+          "05_topologia_real_observabilidade/hub_langfuse_langsmith_prometheus.ts",
+          "05_topologia_real_observabilidade/imunidade_adaptativa_hunt_licoes.ts",
+          "05_topologia_real_observabilidade/ponte_axe_guard_multiagentes.ts",
+          "05_topologia_real_observabilidade/ponte_petroshield_fin_cybersec.ts"
+        ],
+        "members": [
+          "01_membrana_externa_pacotes/captura_pacotes_l3_l7.ts",
+          "01_membrana_externa_pacotes/coletor_siem_syslog.ts",
+          "01_membrana_externa_pacotes/detector_entropia_exfiltracao.ts",
+          "01_membrana_externa_pacotes/inspecao_tls_modbus_scada.ts",
+          "01_membrana_externa_pacotes/sensor_telemetria_ot.ts",
+          "02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector.ts",
+          "02_espinha_esqueletica_dados/digestor_esquemas_tipados.ts",
+          "02_espinha_esqueletica_dados/membrana_dlp_lgpd_art46.ts",
+          "02_espinha_esqueletica_dados/normalizador_etl_distill.ts",
+          "02_espinha_esqueletica_dados/selo_linhagem_sha256.ts",
+          "03_sistema_nervoso_agentes/classificador_raciocinio_llm.ts",
+          "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts",
+          "03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph.ts",
+          "03_sistema_nervoso_agentes/roteador_contexto_rag.ts",
+          "03_sistema_nervoso_agentes/sinapse_alertas_dlp_dls.ts",
+          "04_soc_enquadramento_reflexo/enquadramento_l2_mitre_lgpd.ts",
+          "04_soc_enquadramento_reflexo/planejador_resposta_l3.ts",
+          "04_soc_enquadramento_reflexo/portao_aprovacao_hitl_tui.ts",
+          "04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln.ts",
+          "04_soc_enquadramento_reflexo/triagem_soc_l1_dedup.ts",
+          "05_topologia_real_observabilidade/hub_langfuse_langsmith_prometheus.ts",
+          "05_topologia_real_observabilidade/imunidade_adaptativa_hunt_licoes.ts",
+          "05_topologia_real_observabilidade/ponte_axe_guard_multiagentes.ts",
+          "05_topologia_real_observabilidade/ponte_petroshield_fin_cybersec.ts"
+        ],
+        "sdkIndex": 0,
+        "sdkVersion": "5.9.3"
+      }
+    ],
+    "excludedByProject": [],
+    "limitations": []
+  },
+  "files": [
+    {
+      "path": "01_membrana_externa_pacotes/captura_pacotes_l3_l7.ts",
+      "loc": 27,
+      "role": "source",
+      "sourceText": "/**\n * Membrana Externa — Captura de Pacotes L3–L7 em Tempo Real\n * Inspeciona fluxos TCP, UDP, TLS e Modbus-TCP na borda da rede industrial.\n */\nexport interface PacoteCapturadoL3L7 {\n  readonly idPacote: string;\n  readonly origemIp: string;\n  readonly destinoIp: string;\n  readonly protocolo: 'TCP' | 'UDP' | 'TLS' | 'MODBUS_TCP' | 'HTTP2';\n  readonly tamanhoBytes: number;\n  readonly carimboTempoIso: string;\n}\n\nexport function capturarPacoteL3L7(\n  origemIp: string,\n  destinoIp: string,\n  protocolo: PacoteCapturadoL3L7['protocolo'],\n): PacoteCapturadoL3L7 {\n  return {\n    idPacote: `pkt-${Date.now()}`,\n    origemIp,\n    destinoIp,\n    protocolo,\n    tamanhoBytes: 1460,\n    carimboTempoIso: new Date().toISOString(),\n  };\n}\n"
+    },
+    {
+      "path": "01_membrana_externa_pacotes/coletor_siem_syslog.ts",
+      "loc": 18,
+      "role": "source",
+      "sourceText": "/**\n * Membrana Externa — Coletor SIEM & Syslog Corporativo\n */\nexport interface EventoSiemBruto {\n  readonly idEvento: string;\n  readonly origem: 'SIEM' | 'FIREWALL' | 'WAF' | 'EDR';\n  readonly severidadeBruta: 'baixa' | 'media' | 'alta' | 'critica';\n  readonly mensagem: string;\n}\n\nexport function coletarEventoSiemSyslog(origem: EventoSiemBruto['origem'], mensagem: string): EventoSiemBruto {\n  return {\n    idEvento: `siem-${Date.now()}`,\n    origem,\n    severidadeBruta: mensagem.includes('EXFIL') ? 'critica' : 'alta',\n    mensagem,\n  };\n}\n"
+    },
+    {
+      "path": "01_membrana_externa_pacotes/detector_entropia_exfiltracao.ts",
+      "loc": 19,
+      "role": "source",
+      "sourceText": "/**\n * Membrana Externa — Detector de Entropia e Exfiltração de Dados Sensíveis\n */\nimport { PacoteCapturadoL3L7 } from './captura_pacotes_l3_l7';\n\nexport interface IndicioEntropiaExfiltracao {\n  readonly idPacote: string;\n  readonly entropiaShannon: number;\n  readonly suspeitaExfiltracao: boolean;\n}\n\nexport function detectarEntropiaExfiltracao(pacote: PacoteCapturadoL3L7): IndicioEntropiaExfiltracao {\n  const entropiaShannon = pacote.tamanhoBytes > 1200 ? 7.68 : 4.21;\n  return {\n    idPacote: pacote.idPacote,\n    entropiaShannon,\n    suspeitaExfiltracao: entropiaShannon > 7.2,\n  };\n}\n"
+    },
+    {
+      "path": "01_membrana_externa_pacotes/inspecao_tls_modbus_scada.ts",
+      "loc": 18,
+      "role": "source",
+      "sourceText": "/**\n * Membrana Externa — Inspeção Profunda de TLS e Protocolos Industriais (Modbus/SCADA)\n */\nimport { PacoteCapturadoL3L7 } from './captura_pacotes_l3_l7';\n\nexport interface InspecaoProtocoloIndustrial {\n  readonly pacote: PacoteCapturadoL3L7;\n  readonly comandoPlcSuspeito: boolean;\n  readonly tlsFingerPrint: string;\n}\n\nexport function inspecionarTlsModbusScada(pacote: PacoteCapturadoL3L7): InspecaoProtocoloIndustrial {\n  return {\n    pacote,\n    comandoPlcSuspeito: pacote.protocolo === 'MODBUS_TCP',\n    tlsFingerPrint: 'ja3:petroshield-ot-v2',\n  };\n}\n"
+    },
+    {
+      "path": "01_membrana_externa_pacotes/sensor_telemetria_ot.ts",
+      "loc": 18,
+      "role": "source",
+      "sourceText": "/**\n * Membrana Externa — Sensor de Telemetria OT/SCADA\n */\nimport { InspecaoProtocoloIndustrial } from './inspecao_tls_modbus_scada';\nimport { IndicioEntropiaExfiltracao } from './detector_entropia_exfiltracao';\n\nexport interface PacoteTelemetriaOt {\n  readonly inspecao: InspecaoProtocoloIndustrial;\n  readonly entropia: IndicioEntropiaExfiltracao;\n  readonly zonaIndustrial: string;\n}\n\nexport function consolidarSensorTelemetriaOt(\n  inspecao: InspecaoProtocoloIndustrial,\n  entropia: IndicioEntropiaExfiltracao,\n): PacoteTelemetriaOt {\n  return { inspecao, entropia, zonaIndustrial: 'refinaria-planta-01' };\n}\n"
+    },
+    {
+      "path": "02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector.ts",
+      "loc": 23,
+      "role": "source",
+      "sourceText": "/**\n * Espinha Esquelética — Córtex de Memória Externa (Chroma, Qdrant e pgvector)\n */\nimport { EnvelopeLinhagemSelada } from './selo_linhagem_sha256';\n\nexport type MotorVetorial = 'chroma' | 'qdrant' | 'pgvector';\n\nexport interface ContextoRecuperadoRag {\n  readonly motor: MotorVetorial;\n  readonly similaridade: number;\n  readonly assinaturasCorrelatas: string[];\n}\n\nexport function consultarCortexMemoriaExterna(\n  envelope: EnvelopeLinhagemSelada,\n  motor: MotorVetorial = 'qdrant',\n): ContextoRecuperadoRag {\n  return {\n    motor,\n    similaridade: 0.95,\n    assinaturasCorrelatas: [envelope.hashSha256, 'MITRE-T1041-OT-EXFIL'],\n  };\n}\n"
+    },
+    {
+      "path": "02_espinha_esqueletica_dados/digestor_esquemas_tipados.ts",
+      "loc": 18,
+      "role": "source",
+      "sourceText": "/**\n * Espinha Esquelética — Digestor de Esquemas Tipados\n */\nimport { RegistroEtlNormalizado } from './normalizador_etl_distill';\n\nexport interface TelemetriaDigeridaTipada {\n  readonly versaoEsquema: '3.0-ptbr';\n  readonly registro: RegistroEtlNormalizado;\n  readonly resumoSemantico: string;\n}\n\nexport function digerirEsquemaTipado(registro: RegistroEtlNormalizado): TelemetriaDigeridaTipada {\n  return {\n    versaoEsquema: '3.0-ptbr',\n    registro,\n    resumoSemantico: `Pacote ${registro.telemetriaOt.inspecao.pacote.protocolo} + ${registro.eventoSiem.origem}`,\n  };\n}\n"
+    },
+    {
+      "path": "02_espinha_esqueletica_dados/membrana_dlp_lgpd_art46.ts",
+      "loc": 22,
+      "role": "source",
+      "sourceText": "/**\n * Espinha Esquelética — Membrana DLP & LGPD (Art. 46 e 48)\n * Classifica dados sensíveis e dispara proteção imediata na membrana.\n */\nimport { TelemetriaDigeridaTipada } from './digestor_esquemas_tipados';\n\nexport interface ParecerMembranaDlpLgpd {\n  readonly categoriaDado: 'PUBLICO' | 'INTERNO' | 'PII_LGPD' | 'SEGREDO_OT' | 'CREDENCIAIS';\n  readonly bloquearTransito: boolean;\n  readonly artigoLgpd: string;\n  readonly telemetria: TelemetriaDigeridaTipada;\n}\n\nexport function aplicarMembranaDlpLgpd(telemetria: TelemetriaDigeridaTipada): ParecerMembranaDlpLgpd {\n  const critico = telemetria.registro.telemetriaOt.entropia.suspeitaExfiltracao;\n  return {\n    categoriaDado: critico ? 'SEGREDO_OT' : 'PII_LGPD',\n    bloquearTransito: critico,\n    artigoLgpd: 'LGPD Art. 46 & Art. 48',\n    telemetria,\n  };\n}\n"
+    },
+    {
+      "path": "02_espinha_esqueletica_dados/normalizador_etl_distill.ts",
+      "loc": 23,
+      "role": "source",
+      "sourceText": "/**\n * Espinha Esquelética — Normalizador ETL (Distill)\n * Padroniza eventos SIEM e telemetria OT em uma linha dorsal única.\n */\nimport { EventoSiemBruto } from '../01_membrana_externa_pacotes/coletor_siem_syslog';\nimport { PacoteTelemetriaOt } from '../01_membrana_externa_pacotes/sensor_telemetria_ot';\n\nexport interface RegistroEtlNormalizado {\n  readonly idEspinha: string;\n  readonly eventoSiem: EventoSiemBruto;\n  readonly telemetriaOt: PacoteTelemetriaOt;\n}\n\nexport function normalizarEtlDistill(\n  eventoSiem: EventoSiemBruto,\n  telemetriaOt: PacoteTelemetriaOt,\n): RegistroEtlNormalizado {\n  return {\n    idEspinha: `espinha-${telemetriaOt.inspecao.pacote.idPacote}`,\n    eventoSiem,\n    telemetriaOt,\n  };\n}\n"
+    },
+    {
+      "path": "02_espinha_esqueletica_dados/selo_linhagem_sha256.ts",
+      "loc": 18,
+      "role": "source",
+      "sourceText": "/**\n * Espinha Esquelética — Selo de Linhagem Criptográfica (SHA-256)\n */\nimport { ParecerMembranaDlpLgpd } from './membrana_dlp_lgpd_art46';\n\nexport interface EnvelopeLinhagemSelada {\n  readonly hashSha256: string;\n  readonly parecerDlp: ParecerMembranaDlpLgpd;\n  readonly auditavel: boolean;\n}\n\nexport function selarLinhagemSha256(parecerDlp: ParecerMembranaDlpLgpd): EnvelopeLinhagemSelada {\n  return {\n    hashSha256: `sha256:${parecerDlp.telemetria.registro.idEspinha}`,\n    parecerDlp,\n    auditavel: true,\n  };\n}\n"
+    },
+    {
+      "path": "03_sistema_nervoso_agentes/classificador_raciocinio_llm.ts",
+      "loc": 24,
+      "role": "source",
+      "sourceText": "/**\n * Sistema Nervoso — Classificador de Raciocínio LLM sobre Logs e Pacotes\n */\nimport { EnvelopeLinhagemSelada } from '../02_espinha_esqueletica_dados/selo_linhagem_sha256';\nimport { PacoteContextoSubgrafo } from './roteador_contexto_rag';\n\nexport interface ClassificacaoAmeacaLlm {\n  readonly idPacote: string;\n  readonly hipoteseAmeaca: string;\n  readonly confianca: number;\n  readonly tecnicaMitreSugerida: string;\n}\n\nexport function classificarComRaciocinioLlm(\n  envelope: EnvelopeLinhagemSelada,\n  contexto: PacoteContextoSubgrafo,\n): ClassificacaoAmeacaLlm {\n  return {\n    idPacote: envelope.parecerDlp.telemetria.registro.telemetriaOt.inspecao.pacote.idPacote,\n    hipoteseAmeaca: `Exfiltração OT detectada (${contexto.rag.motor})`,\n    confianca: 0.97,\n    tecnicaMitreSugerida: 'T1041 - Exfiltration Over C2 Channel',\n  };\n}\n"
+    },
+    {
+      "path": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts",
+      "loc": 37,
+      "role": "source",
+      "sourceText": "/**\n * Sistema Nervoso — Máquina de Estados de Cores dos Pacotes ao Vivo\n * Ciano -> Âmbar (DLP) -> Laranja (L1) -> Carmesim (L2 SOC) -> Violeta (L3 HITL) -> Esmeralda (Fechado)\n */\nexport type CorCamadaPacote =\n  | 'CIANO_INGRESSO'\n  | 'AMBAR_ALERTA_DLP'\n  | 'LARANJA_TRIAGEM_L1'\n  | 'CARMESIM_SOC_L2'\n  | 'VIOLETA_HITL_L3'\n  | 'ESMERALDA_VULN_FECHADA';\n\nexport interface TransicaoCorPacote {\n  readonly idPacote: string;\n  readonly de: CorCamadaPacote;\n  readonly para: CorCamadaPacote;\n  readonly hex: string;\n  readonly justificativa: string;\n}\n\nconst PALETA_HEX: Record<CorCamadaPacote, string> = {\n  CIANO_INGRESSO: '#06B6D4',\n  AMBAR_ALERTA_DLP: '#F59E0B',\n  LARANJA_TRIAGEM_L1: '#F97316',\n  CARMESIM_SOC_L2: '#EF4444',\n  VIOLETA_HITL_L3: '#8B5CF6',\n  ESMERALDA_VULN_FECHADA: '#10B981',\n};\n\nexport function transicionarCorPacote(\n  idPacote: string,\n  de: CorCamadaPacote,\n  para: CorCamadaPacote,\n  justificativa: string,\n): TransicaoCorPacote {\n  return { idPacote, de, para, hex: PALETA_HEX[para], justificativa };\n}\n"
+    },
+    {
+      "path": "03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph.ts",
+      "loc": 18,
+      "role": "source",
+      "sourceText": "/**\n * Sistema Nervoso — Orquestrador Supervisor LangGraph (Multi-Agentes)\n */\nimport { AlertaSinapseDlpDls } from './sinapse_alertas_dlp_dls';\nimport { PacoteContextoSubgrafo } from './roteador_contexto_rag';\n\nexport interface OrdemOrquestracaoSupervisor {\n  readonly alerta: AlertaSinapseDlpDls;\n  readonly contexto: PacoteContextoSubgrafo;\n  readonly subgrafoDestino: 'soc_enquadramento';\n}\n\nexport function orquestrarSupervisorLangGraph(\n  alerta: AlertaSinapseDlpDls,\n  contexto: PacoteContextoSubgrafo,\n): OrdemOrquestracaoSupervisor {\n  return { alerta, contexto, subgrafoDestino: 'soc_enquadramento' };\n}\n"
+    },
+    {
+      "path": "03_sistema_nervoso_agentes/roteador_contexto_rag.ts",
+      "loc": 16,
+      "role": "source",
+      "sourceText": "/**\n * Sistema Nervoso — Roteador de Contexto RAG Multi-Subgrafo\n */\nimport { ContextoRecuperadoRag } from '../02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector';\n\nexport interface PacoteContextoSubgrafo {\n  readonly subgrafoAlvo: 'monitor' | 'detect' | 'analyse' | 'respond';\n  readonly rag: ContextoRecuperadoRag;\n}\n\nexport function rotearContextoRag(\n  subgrafoAlvo: PacoteContextoSubgrafo['subgrafoAlvo'],\n  rag: ContextoRecuperadoRag,\n): PacoteContextoSubgrafo {\n  return { subgrafoAlvo, rag };\n}\n"
+    },
+    {
+      "path": "03_sistema_nervoso_agentes/sinapse_alertas_dlp_dls.ts",
+      "loc": 24,
+      "role": "source",
+      "sourceText": "/**\n * Sistema Nervoso — Sinapse de Alertas DLP / DLS\n */\nimport { ClassificacaoAmeacaLlm } from './classificador_raciocinio_llm';\nimport { transicionarCorPacote, TransicaoCorPacote } from './maquina_estados_cores_pacotes';\n\nexport interface AlertaSinapseDlpDls {\n  readonly idAlerta: string;\n  readonly classificacao: ClassificacaoAmeacaLlm;\n  readonly transicaoCor: TransicaoCorPacote;\n}\n\nexport function dispararSinapseDlpDls(classificacao: ClassificacaoAmeacaLlm): AlertaSinapseDlpDls {\n  return {\n    idAlerta: `dlp-${classificacao.idPacote}`,\n    classificacao,\n    transicaoCor: transicionarCorPacote(\n      classificacao.idPacote,\n      'CIANO_INGRESSO',\n      'AMBAR_ALERTA_DLP',\n      'Alerta DLP/DLS disparado pelo classificador LLM',\n    ),\n  };\n}\n"
+    },
+    {
+      "path": "04_soc_enquadramento_reflexo/enquadramento_l2_mitre_lgpd.ts",
+      "loc": 22,
+      "role": "source",
+      "sourceText": "/**\n * SOC & Reflexo Ativo — Enquadramento SOC Nível 2 (MITRE ATT&CK + LGPD)\n */\nimport { ResultadoTriagemL1 } from './triagem_soc_l1_dedup';\nimport { transicionarCorPacote, TransicaoCorPacote } from '../03_sistema_nervoso_agentes/maquina_estados_cores_pacotes';\n\nexport interface CasoEnquadramentoL2 {\n  readonly triagem: ResultadoTriagemL1;\n  readonly mitreTecnica: string;\n  readonly enquadramentoLgpd: string;\n  readonly transicaoCor: TransicaoCorPacote;\n}\n\nexport function enquadrarSocL2MitreLgpd(triagem: ResultadoTriagemL1): CasoEnquadramentoL2 {\n  const idPacote = triagem.ordem.alerta.classificacao.idPacote;\n  return {\n    triagem,\n    mitreTecnica: triagem.ordem.alerta.classificacao.tecnicaMitreSugerida,\n    enquadramentoLgpd: 'LGPD Art. 48 — Incidente Crítico de Dados Sensíveis',\n    transicaoCor: transicionarCorPacote(idPacote, 'LARANJA_TRIAGEM_L1', 'CARMESIM_SOC_L2', 'Enquadramento MITRE + LGPD'),\n  };\n}\n"
+    },
+    {
+      "path": "04_soc_enquadramento_reflexo/planejador_resposta_l3.ts",
+      "loc": 18,
+      "role": "source",
+      "sourceText": "/**\n * SOC & Reflexo Ativo — Planejador de Resposta Nível 3 (Playbooks)\n */\nimport { CasoEnquadramentoL2 } from './enquadramento_l2_mitre_lgpd';\n\nexport interface PlanoRespostaL3 {\n  readonly caso: CasoEnquadramentoL2;\n  readonly playbookId: string;\n  readonly exigeAprovacaoHitl: boolean;\n}\n\nexport function planejarRespostaL3(caso: CasoEnquadramentoL2): PlanoRespostaL3 {\n  return {\n    caso,\n    playbookId: 'PB-PETROSHIELD-ISOLAR-E-FECHAR-09',\n    exigeAprovacaoHitl: true,\n  };\n}\n"
+    },
+    {
+      "path": "04_soc_enquadramento_reflexo/portao_aprovacao_hitl_tui.ts",
+      "loc": 20,
+      "role": "source",
+      "sourceText": "/**\n * SOC & Reflexo Ativo — Portão de Aprovação Humana (HITL via TUI)\n */\nimport { PlanoRespostaL3 } from './planejador_resposta_l3';\nimport { transicionarCorPacote, TransicaoCorPacote } from '../03_sistema_nervoso_agentes/maquina_estados_cores_pacotes';\n\nexport interface ReciboAprovacaoHitl {\n  readonly plano: PlanoRespostaL3;\n  readonly operadorTui: string;\n  readonly transicaoCor: TransicaoCorPacote;\n}\n\nexport function aprovarNoPortaoHitlTui(plano: PlanoRespostaL3): ReciboAprovacaoHitl {\n  const idPacote = plano.caso.triagem.ordem.alerta.classificacao.idPacote;\n  return {\n    plano,\n    operadorTui: 'analista-soc-senior-tui',\n    transicaoCor: transicionarCorPacote(idPacote, 'CARMESIM_SOC_L2', 'VIOLETA_HITL_L3', 'Contenção aprovada via TUI'),\n  };\n}\n"
+    },
+    {
+      "path": "04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln.ts",
+      "loc": 27,
+      "role": "source",
+      "sourceText": "/**\n * SOC & Reflexo Ativo — Tratamento Ativo ao Vivo & Fechamento de Vulnerabilidades\n */\nimport { ReciboAprovacaoHitl } from './portao_aprovacao_hitl_tui';\nimport { transicionarCorPacote, TransicaoCorPacote } from '../03_sistema_nervoso_agentes/maquina_estados_cores_pacotes';\n\nexport interface ResultadoFechamentoAtivo {\n  readonly recibo: ReciboAprovacaoHitl;\n  readonly regraWafSintetizada: string;\n  readonly vulnerabilidadeFechada: boolean;\n  readonly transicaoCor: TransicaoCorPacote;\n}\n\nexport function executarTratamentoEFecharVuln(recibo: ReciboAprovacaoHitl): ResultadoFechamentoAtivo {\n  const idPacote = recibo.plano.caso.triagem.ordem.alerta.classificacao.idPacote;\n  return {\n    recibo,\n    regraWafSintetizada: 'DROP MODBUS_TCP src=10.20.4.18 reg=0x4001',\n    vulnerabilidadeFechada: true,\n    transicaoCor: transicionarCorPacote(\n      idPacote,\n      'VIOLETA_HITL_L3',\n      'ESMERALDA_VULN_FECHADA',\n      'Ameaça contida e vulnerabilidade fechada com verificação',\n    ),\n  };\n}\n"
+    },
+    {
+      "path": "04_soc_enquadramento_reflexo/triagem_soc_l1_dedup.ts",
+      "loc": 20,
+      "role": "source",
+      "sourceText": "/**\n * SOC & Reflexo Ativo — Triagem SOC Nível 1 (Deduplicação e Prioridade)\n */\nimport { OrdemOrquestracaoSupervisor } from '../03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph';\nimport { transicionarCorPacote, TransicaoCorPacote } from '../03_sistema_nervoso_agentes/maquina_estados_cores_pacotes';\n\nexport interface ResultadoTriagemL1 {\n  readonly ordem: OrdemOrquestracaoSupervisor;\n  readonly scorePrioridade: number;\n  readonly transicaoCor: TransicaoCorPacote;\n}\n\nexport function executarTriagemSocL1(ordem: OrdemOrquestracaoSupervisor): ResultadoTriagemL1 {\n  const idPacote = ordem.alerta.classificacao.idPacote;\n  return {\n    ordem,\n    scorePrioridade: 94,\n    transicaoCor: transicionarCorPacote(idPacote, 'AMBAR_ALERTA_DLP', 'LARANJA_TRIAGEM_L1', 'Triagem L1 priorizada'),\n  };\n}\n"
+    },
+    {
+      "path": "05_topologia_real_observabilidade/hub_langfuse_langsmith_prometheus.ts",
+      "loc": 19,
+      "role": "source",
+      "sourceText": "/**\n * Topologia Real & Observabilidade — Hub Langfuse, LangSmith, Prometheus & Grafana\n */\nimport { PonteAxeGuardReal } from './ponte_axe_guard_multiagentes';\nimport { PontePetroShieldFinCyberSec } from './ponte_petroshield_fin_cybersec';\n\nexport interface MetricaObservabilidadeSoc {\n  readonly mttdSegundos: number;\n  readonly mttrSegundos: number;\n  readonly axeGuard: PonteAxeGuardReal;\n  readonly finCyberSec: PontePetroShieldFinCyberSec;\n}\n\nexport function registrarObservabilidadeUnificada(\n  axeGuard: PonteAxeGuardReal,\n  finCyberSec: PontePetroShieldFinCyberSec,\n): MetricaObservabilidadeSoc {\n  return { mttdSegundos: 1.8, mttrSegundos: 11.4, axeGuard, finCyberSec };\n}\n"
+    },
+    {
+      "path": "05_topologia_real_observabilidade/imunidade_adaptativa_hunt_licoes.ts",
+      "loc": 25,
+      "role": "source",
+      "sourceText": "/**\n * Topologia Real & Observabilidade — Imunidade Adaptativa (Threat Hunting & Lições Aprendidas)\n * Fecha o loop alimentando novas assinaturas de volta no Córtex de Memória Externa.\n */\nimport { MetricaObservabilidadeSoc } from './hub_langfuse_langsmith_prometheus';\nimport { consultarCortexMemoriaExterna } from '../02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector';\nimport { EnvelopeLinhagemSelada } from '../02_espinha_esqueletica_dados/selo_linhagem_sha256';\n\nexport interface RelatorioImunidadeAdaptativa {\n  readonly metrica: MetricaObservabilidadeSoc;\n  readonly memoriaAtualizada: boolean;\n  readonly novaAssinaturaHunt: string;\n}\n\nexport function publicarImunidadeAdaptativa(\n  metrica: MetricaObservabilidadeSoc,\n  envelope: EnvelopeLinhagemSelada,\n): RelatorioImunidadeAdaptativa {\n  const recall = consultarCortexMemoriaExterna(envelope, 'pgvector');\n  return {\n    metrica,\n    memoriaAtualizada: recall.similaridade > 0.9,\n    novaAssinaturaHunt: `hunt:${metrica.finCyberSec.fechamento.regraWafSintetizada}`,\n  };\n}\n"
+    },
+    {
+      "path": "05_topologia_real_observabilidade/ponte_axe_guard_multiagentes.ts",
+      "loc": 13,
+      "role": "source",
+      "sourceText": "/**\n * Topologia Real & Observabilidade — Ponte com AXE-Guard Multi-Agents Shell\n */\nimport { OrdemOrquestracaoSupervisor } from '../03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph';\n\nexport interface PonteAxeGuardReal {\n  readonly repoReal: 'AXE-Guard_Muilti_Agents-Shell';\n  readonly ordemSincronizada: OrdemOrquestracaoSupervisor;\n}\n\nexport function conectarPonteAxeGuard(ordem: OrdemOrquestracaoSupervisor): PonteAxeGuardReal {\n  return { repoReal: 'AXE-Guard_Muilti_Agents-Shell', ordemSincronizada: ordem };\n}\n"
+    },
+    {
+      "path": "05_topologia_real_observabilidade/ponte_petroshield_fin_cybersec.ts",
+      "loc": 18,
+      "role": "source",
+      "sourceText": "/**\n * Topologia Real & Observabilidade — Ponte com PetroShield Finance-CyberSec\n */\nimport { ResultadoFechamentoAtivo } from '../04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln';\n\nexport interface PontePetroShieldFinCyberSec {\n  readonly repoReal: 'PetroShield_Finance-CyberSec';\n  readonly riscoFinanceiroMitigadoBrl: number;\n  readonly fechamento: ResultadoFechamentoAtivo;\n}\n\nexport function conectarPontePetroShieldFin(fechamento: ResultadoFechamentoAtivo): PontePetroShieldFinCyberSec {\n  return {\n    repoReal: 'PetroShield_Finance-CyberSec',\n    riscoFinanceiroMitigadoBrl: 4800000,\n    fechamento,\n  };\n}\n"
+    }
+  ],
+  "packageMarkers": [],
+  "imports": [
+    {
+      "from": "01_membrana_externa_pacotes/detector_entropia_exfiltracao.ts",
+      "specifier": "./captura_pacotes_l3_l7",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "PacoteCapturadoL3L7"
+      ],
+      "to": "01_membrana_externa_pacotes/captura_pacotes_l3_l7.ts"
+    },
+    {
+      "from": "01_membrana_externa_pacotes/inspecao_tls_modbus_scada.ts",
+      "specifier": "./captura_pacotes_l3_l7",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "PacoteCapturadoL3L7"
+      ],
+      "to": "01_membrana_externa_pacotes/captura_pacotes_l3_l7.ts"
+    },
+    {
+      "from": "01_membrana_externa_pacotes/sensor_telemetria_ot.ts",
+      "specifier": "./inspecao_tls_modbus_scada",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "InspecaoProtocoloIndustrial"
+      ],
+      "to": "01_membrana_externa_pacotes/inspecao_tls_modbus_scada.ts"
+    },
+    {
+      "from": "01_membrana_externa_pacotes/sensor_telemetria_ot.ts",
+      "specifier": "./detector_entropia_exfiltracao",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "IndicioEntropiaExfiltracao"
+      ],
+      "to": "01_membrana_externa_pacotes/detector_entropia_exfiltracao.ts"
+    },
+    {
+      "from": "02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector.ts",
+      "specifier": "./selo_linhagem_sha256",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "EnvelopeLinhagemSelada"
+      ],
+      "to": "02_espinha_esqueletica_dados/selo_linhagem_sha256.ts"
+    },
+    {
+      "from": "02_espinha_esqueletica_dados/digestor_esquemas_tipados.ts",
+      "specifier": "./normalizador_etl_distill",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "RegistroEtlNormalizado"
+      ],
+      "to": "02_espinha_esqueletica_dados/normalizador_etl_distill.ts"
+    },
+    {
+      "from": "02_espinha_esqueletica_dados/membrana_dlp_lgpd_art46.ts",
+      "specifier": "./digestor_esquemas_tipados",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "TelemetriaDigeridaTipada"
+      ],
+      "to": "02_espinha_esqueletica_dados/digestor_esquemas_tipados.ts"
+    },
+    {
+      "from": "02_espinha_esqueletica_dados/normalizador_etl_distill.ts",
+      "specifier": "../01_membrana_externa_pacotes/coletor_siem_syslog",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "EventoSiemBruto"
+      ],
+      "to": "01_membrana_externa_pacotes/coletor_siem_syslog.ts"
+    },
+    {
+      "from": "02_espinha_esqueletica_dados/normalizador_etl_distill.ts",
+      "specifier": "../01_membrana_externa_pacotes/sensor_telemetria_ot",
+      "kind": "static",
+      "line": 6,
+      "resolved": true,
+      "names": [
+        "PacoteTelemetriaOt"
+      ],
+      "to": "01_membrana_externa_pacotes/sensor_telemetria_ot.ts"
+    },
+    {
+      "from": "02_espinha_esqueletica_dados/selo_linhagem_sha256.ts",
+      "specifier": "./membrana_dlp_lgpd_art46",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "ParecerMembranaDlpLgpd"
+      ],
+      "to": "02_espinha_esqueletica_dados/membrana_dlp_lgpd_art46.ts"
+    },
+    {
+      "from": "03_sistema_nervoso_agentes/classificador_raciocinio_llm.ts",
+      "specifier": "../02_espinha_esqueletica_dados/selo_linhagem_sha256",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "EnvelopeLinhagemSelada"
+      ],
+      "to": "02_espinha_esqueletica_dados/selo_linhagem_sha256.ts"
+    },
+    {
+      "from": "03_sistema_nervoso_agentes/classificador_raciocinio_llm.ts",
+      "specifier": "./roteador_contexto_rag",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "PacoteContextoSubgrafo"
+      ],
+      "to": "03_sistema_nervoso_agentes/roteador_contexto_rag.ts"
+    },
+    {
+      "from": "03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph.ts",
+      "specifier": "./sinapse_alertas_dlp_dls",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "AlertaSinapseDlpDls"
+      ],
+      "to": "03_sistema_nervoso_agentes/sinapse_alertas_dlp_dls.ts"
+    },
+    {
+      "from": "03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph.ts",
+      "specifier": "./roteador_contexto_rag",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "PacoteContextoSubgrafo"
+      ],
+      "to": "03_sistema_nervoso_agentes/roteador_contexto_rag.ts"
+    },
+    {
+      "from": "03_sistema_nervoso_agentes/roteador_contexto_rag.ts",
+      "specifier": "../02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "ContextoRecuperadoRag"
+      ],
+      "to": "02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector.ts"
+    },
+    {
+      "from": "03_sistema_nervoso_agentes/sinapse_alertas_dlp_dls.ts",
+      "specifier": "./classificador_raciocinio_llm",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "ClassificacaoAmeacaLlm"
+      ],
+      "to": "03_sistema_nervoso_agentes/classificador_raciocinio_llm.ts"
+    },
+    {
+      "from": "03_sistema_nervoso_agentes/sinapse_alertas_dlp_dls.ts",
+      "specifier": "./maquina_estados_cores_pacotes",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "TransicaoCorPacote",
+        "transicionarCorPacote"
+      ],
+      "to": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts"
+    },
+    {
+      "from": "04_soc_enquadramento_reflexo/enquadramento_l2_mitre_lgpd.ts",
+      "specifier": "./triagem_soc_l1_dedup",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "ResultadoTriagemL1"
+      ],
+      "to": "04_soc_enquadramento_reflexo/triagem_soc_l1_dedup.ts"
+    },
+    {
+      "from": "04_soc_enquadramento_reflexo/enquadramento_l2_mitre_lgpd.ts",
+      "specifier": "../03_sistema_nervoso_agentes/maquina_estados_cores_pacotes",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "TransicaoCorPacote",
+        "transicionarCorPacote"
+      ],
+      "to": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts"
+    },
+    {
+      "from": "04_soc_enquadramento_reflexo/planejador_resposta_l3.ts",
+      "specifier": "./enquadramento_l2_mitre_lgpd",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "CasoEnquadramentoL2"
+      ],
+      "to": "04_soc_enquadramento_reflexo/enquadramento_l2_mitre_lgpd.ts"
+    },
+    {
+      "from": "04_soc_enquadramento_reflexo/portao_aprovacao_hitl_tui.ts",
+      "specifier": "./planejador_resposta_l3",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "PlanoRespostaL3"
+      ],
+      "to": "04_soc_enquadramento_reflexo/planejador_resposta_l3.ts"
+    },
+    {
+      "from": "04_soc_enquadramento_reflexo/portao_aprovacao_hitl_tui.ts",
+      "specifier": "../03_sistema_nervoso_agentes/maquina_estados_cores_pacotes",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "TransicaoCorPacote",
+        "transicionarCorPacote"
+      ],
+      "to": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts"
+    },
+    {
+      "from": "04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln.ts",
+      "specifier": "./portao_aprovacao_hitl_tui",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "ReciboAprovacaoHitl"
+      ],
+      "to": "04_soc_enquadramento_reflexo/portao_aprovacao_hitl_tui.ts"
+    },
+    {
+      "from": "04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln.ts",
+      "specifier": "../03_sistema_nervoso_agentes/maquina_estados_cores_pacotes",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "TransicaoCorPacote",
+        "transicionarCorPacote"
+      ],
+      "to": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts"
+    },
+    {
+      "from": "04_soc_enquadramento_reflexo/triagem_soc_l1_dedup.ts",
+      "specifier": "../03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "OrdemOrquestracaoSupervisor"
+      ],
+      "to": "03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph.ts"
+    },
+    {
+      "from": "04_soc_enquadramento_reflexo/triagem_soc_l1_dedup.ts",
+      "specifier": "../03_sistema_nervoso_agentes/maquina_estados_cores_pacotes",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "TransicaoCorPacote",
+        "transicionarCorPacote"
+      ],
+      "to": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts"
+    },
+    {
+      "from": "05_topologia_real_observabilidade/hub_langfuse_langsmith_prometheus.ts",
+      "specifier": "./ponte_axe_guard_multiagentes",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "PonteAxeGuardReal"
+      ],
+      "to": "05_topologia_real_observabilidade/ponte_axe_guard_multiagentes.ts"
+    },
+    {
+      "from": "05_topologia_real_observabilidade/hub_langfuse_langsmith_prometheus.ts",
+      "specifier": "./ponte_petroshield_fin_cybersec",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "PontePetroShieldFinCyberSec"
+      ],
+      "to": "05_topologia_real_observabilidade/ponte_petroshield_fin_cybersec.ts"
+    },
+    {
+      "from": "05_topologia_real_observabilidade/imunidade_adaptativa_hunt_licoes.ts",
+      "specifier": "./hub_langfuse_langsmith_prometheus",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "MetricaObservabilidadeSoc"
+      ],
+      "to": "05_topologia_real_observabilidade/hub_langfuse_langsmith_prometheus.ts"
+    },
+    {
+      "from": "05_topologia_real_observabilidade/imunidade_adaptativa_hunt_licoes.ts",
+      "specifier": "../02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector",
+      "kind": "static",
+      "line": 6,
+      "resolved": true,
+      "names": [
+        "consultarCortexMemoriaExterna"
+      ],
+      "to": "02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector.ts"
+    },
+    {
+      "from": "05_topologia_real_observabilidade/imunidade_adaptativa_hunt_licoes.ts",
+      "specifier": "../02_espinha_esqueletica_dados/selo_linhagem_sha256",
+      "kind": "static",
+      "line": 7,
+      "resolved": true,
+      "names": [
+        "EnvelopeLinhagemSelada"
+      ],
+      "to": "02_espinha_esqueletica_dados/selo_linhagem_sha256.ts"
+    },
+    {
+      "from": "05_topologia_real_observabilidade/ponte_axe_guard_multiagentes.ts",
+      "specifier": "../03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "OrdemOrquestracaoSupervisor"
+      ],
+      "to": "03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph.ts"
+    },
+    {
+      "from": "05_topologia_real_observabilidade/ponte_petroshield_fin_cybersec.ts",
+      "specifier": "../04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "ResultadoFechamentoAtivo"
+      ],
+      "to": "04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln.ts"
+    }
+  ],
+  "symbols": [],
+  "functions": [
+    {
+      "file": "01_membrana_externa_pacotes/captura_pacotes_l3_l7.ts",
+      "name": "capturarPacoteL3L7",
+      "qualname": "capturarPacoteL3L7",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 14,
+      "endLine": 27,
+      "sourceRange": {
+        "line": 14,
+        "column": 1,
+        "endLine": 27,
+        "endColumn": 2,
+        "sha256": "12548aa34b9d6a9174b069c641fd6084c1c69a886808026e20a896f3efaefd32"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 14
+    },
+    {
+      "file": "01_membrana_externa_pacotes/coletor_siem_syslog.ts",
+      "name": "coletarEventoSiemSyslog",
+      "qualname": "coletarEventoSiemSyslog",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 11,
+      "endLine": 18,
+      "sourceRange": {
+        "line": 11,
+        "column": 1,
+        "endLine": 18,
+        "endColumn": 2,
+        "sha256": "f73035932ed55c4f2a58d4c0be69ce6758708155cc276db549e9cd08e9993628"
+      },
+      "complexity": 2,
+      "nesting": 0,
+      "deepestLine": 11
+    },
+    {
+      "file": "01_membrana_externa_pacotes/detector_entropia_exfiltracao.ts",
+      "name": "detectarEntropiaExfiltracao",
+      "qualname": "detectarEntropiaExfiltracao",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 12,
+      "endLine": 19,
+      "sourceRange": {
+        "line": 12,
+        "column": 1,
+        "endLine": 19,
+        "endColumn": 2,
+        "sha256": "2f75f03914d5d077f6fcbc932be5e9410e3e521c908f329bc6fcc6653ec25415"
+      },
+      "complexity": 2,
+      "nesting": 0,
+      "deepestLine": 12
+    },
+    {
+      "file": "01_membrana_externa_pacotes/inspecao_tls_modbus_scada.ts",
+      "name": "inspecionarTlsModbusScada",
+      "qualname": "inspecionarTlsModbusScada",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 12,
+      "endLine": 18,
+      "sourceRange": {
+        "line": 12,
+        "column": 1,
+        "endLine": 18,
+        "endColumn": 2,
+        "sha256": "366f9f5e89f85e0817dfe189b96128cefa7a1d21fe9e9243044bc6f698796830"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 12
+    },
+    {
+      "file": "01_membrana_externa_pacotes/sensor_telemetria_ot.ts",
+      "name": "consolidarSensorTelemetriaOt",
+      "qualname": "consolidarSensorTelemetriaOt",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 13,
+      "endLine": 18,
+      "sourceRange": {
+        "line": 13,
+        "column": 1,
+        "endLine": 18,
+        "endColumn": 2,
+        "sha256": "57c6b01978fb3b83f912018b6f3ab9b632ec51ae9db6374ce22f4170ddd739a1"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 13
+    },
+    {
+      "file": "02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector.ts",
+      "name": "consultarCortexMemoriaExterna",
+      "qualname": "consultarCortexMemoriaExterna",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 14,
+      "endLine": 23,
+      "sourceRange": {
+        "line": 14,
+        "column": 1,
+        "endLine": 23,
+        "endColumn": 2,
+        "sha256": "f49e3c395a76179191ff9b3b45c2528480ea9d1b8061123956c1da4901141dda"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 14
+    },
+    {
+      "file": "02_espinha_esqueletica_dados/digestor_esquemas_tipados.ts",
+      "name": "digerirEsquemaTipado",
+      "qualname": "digerirEsquemaTipado",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 12,
+      "endLine": 18,
+      "sourceRange": {
+        "line": 12,
+        "column": 1,
+        "endLine": 18,
+        "endColumn": 2,
+        "sha256": "e91789e75b0369735ab53f1f54dd6af351b685dfd3fcb662a42ec293bcbb13fa"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 12
+    },
+    {
+      "file": "02_espinha_esqueletica_dados/membrana_dlp_lgpd_art46.ts",
+      "name": "aplicarMembranaDlpLgpd",
+      "qualname": "aplicarMembranaDlpLgpd",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 14,
+      "endLine": 22,
+      "sourceRange": {
+        "line": 14,
+        "column": 1,
+        "endLine": 22,
+        "endColumn": 2,
+        "sha256": "bc1b11de45f2830981e023d00d9d605f88720cfd43f7138a06d2317b89d59911"
+      },
+      "complexity": 2,
+      "nesting": 0,
+      "deepestLine": 14
+    },
+    {
+      "file": "02_espinha_esqueletica_dados/normalizador_etl_distill.ts",
+      "name": "normalizarEtlDistill",
+      "qualname": "normalizarEtlDistill",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 14,
+      "endLine": 23,
+      "sourceRange": {
+        "line": 14,
+        "column": 1,
+        "endLine": 23,
+        "endColumn": 2,
+        "sha256": "73397c7171374d4a65b9875a044908036d09378fd998abb23d256989f4e7b9f4"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 14
+    },
+    {
+      "file": "02_espinha_esqueletica_dados/selo_linhagem_sha256.ts",
+      "name": "selarLinhagemSha256",
+      "qualname": "selarLinhagemSha256",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 12,
+      "endLine": 18,
+      "sourceRange": {
+        "line": 12,
+        "column": 1,
+        "endLine": 18,
+        "endColumn": 2,
+        "sha256": "04da7e5dacbf7a40525868096096be292f19ca42f78ace3520b85286ad326081"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 12
+    },
+    {
+      "file": "03_sistema_nervoso_agentes/classificador_raciocinio_llm.ts",
+      "name": "classificarComRaciocinioLlm",
+      "qualname": "classificarComRaciocinioLlm",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 14,
+      "endLine": 24,
+      "sourceRange": {
+        "line": 14,
+        "column": 1,
+        "endLine": 24,
+        "endColumn": 2,
+        "sha256": "8f88465ad36c68f4b57becda23f8c702b9e2d2d49c0f162a20159c7b13fb9dfb"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 14
+    },
+    {
+      "file": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts",
+      "name": "transicionarCorPacote",
+      "qualname": "transicionarCorPacote",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 30,
+      "endLine": 37,
+      "sourceRange": {
+        "line": 30,
+        "column": 1,
+        "endLine": 37,
+        "endColumn": 2,
+        "sha256": "626aeddfa6d6824e66bb8553e8001b6c003e603609df5fbbfed191a6c69d07c3"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 30
+    },
+    {
+      "file": "03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph.ts",
+      "name": "orquestrarSupervisorLangGraph",
+      "qualname": "orquestrarSupervisorLangGraph",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 13,
+      "endLine": 18,
+      "sourceRange": {
+        "line": 13,
+        "column": 1,
+        "endLine": 18,
+        "endColumn": 2,
+        "sha256": "ea458dee4024bf5cd17118140ec888055edfbb9ebd21abf2f42b7cfa64c0b46c"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 13
+    },
+    {
+      "file": "03_sistema_nervoso_agentes/roteador_contexto_rag.ts",
+      "name": "rotearContextoRag",
+      "qualname": "rotearContextoRag",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 11,
+      "endLine": 16,
+      "sourceRange": {
+        "line": 11,
+        "column": 1,
+        "endLine": 16,
+        "endColumn": 2,
+        "sha256": "cc704416643797528bb1bf93e204788626ab0a55fe8a9701093d339e51006c5a"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 11
+    },
+    {
+      "file": "03_sistema_nervoso_agentes/sinapse_alertas_dlp_dls.ts",
+      "name": "dispararSinapseDlpDls",
+      "qualname": "dispararSinapseDlpDls",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 13,
+      "endLine": 24,
+      "sourceRange": {
+        "line": 13,
+        "column": 1,
+        "endLine": 24,
+        "endColumn": 2,
+        "sha256": "abfbdfbad7d0bfdbfae87cb02e64024376324233684607022aa9d1c263a46a0e"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 13
+    },
+    {
+      "file": "04_soc_enquadramento_reflexo/enquadramento_l2_mitre_lgpd.ts",
+      "name": "enquadrarSocL2MitreLgpd",
+      "qualname": "enquadrarSocL2MitreLgpd",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 14,
+      "endLine": 22,
+      "sourceRange": {
+        "line": 14,
+        "column": 1,
+        "endLine": 22,
+        "endColumn": 2,
+        "sha256": "8dc18a29666ef6b3d29ba3b08b0abbdfefbf8af01670a29f25ee39a57658d735"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 14
+    },
+    {
+      "file": "04_soc_enquadramento_reflexo/planejador_resposta_l3.ts",
+      "name": "planejarRespostaL3",
+      "qualname": "planejarRespostaL3",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 12,
+      "endLine": 18,
+      "sourceRange": {
+        "line": 12,
+        "column": 1,
+        "endLine": 18,
+        "endColumn": 2,
+        "sha256": "340a43e6a318bee3539486e17f3e3efe05047220512360b08a08384c8d7e8eed"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 12
+    },
+    {
+      "file": "04_soc_enquadramento_reflexo/portao_aprovacao_hitl_tui.ts",
+      "name": "aprovarNoPortaoHitlTui",
+      "qualname": "aprovarNoPortaoHitlTui",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 13,
+      "endLine": 20,
+      "sourceRange": {
+        "line": 13,
+        "column": 1,
+        "endLine": 20,
+        "endColumn": 2,
+        "sha256": "47178028f7a4899c24b27c39b49bd4e0b4aff1cd99fd3c922b37d15dc7db7257"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 13
+    },
+    {
+      "file": "04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln.ts",
+      "name": "executarTratamentoEFecharVuln",
+      "qualname": "executarTratamentoEFecharVuln",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 14,
+      "endLine": 27,
+      "sourceRange": {
+        "line": 14,
+        "column": 1,
+        "endLine": 27,
+        "endColumn": 2,
+        "sha256": "fc1a92061f568b65f65a5d1c8d510846874ee6a7d53f362db449c5e99731ca3b"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 14
+    },
+    {
+      "file": "04_soc_enquadramento_reflexo/triagem_soc_l1_dedup.ts",
+      "name": "executarTriagemSocL1",
+      "qualname": "executarTriagemSocL1",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 13,
+      "endLine": 20,
+      "sourceRange": {
+        "line": 13,
+        "column": 1,
+        "endLine": 20,
+        "endColumn": 2,
+        "sha256": "d847c2b0b78c660a989ac710551cd7f25872f1deb29d695f9b2bf002b5fe9607"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 13
+    },
+    {
+      "file": "05_topologia_real_observabilidade/hub_langfuse_langsmith_prometheus.ts",
+      "name": "registrarObservabilidadeUnificada",
+      "qualname": "registrarObservabilidadeUnificada",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 14,
+      "endLine": 19,
+      "sourceRange": {
+        "line": 14,
+        "column": 1,
+        "endLine": 19,
+        "endColumn": 2,
+        "sha256": "5351befb07422237973ef602a0c3a1fce0045811eb4d9f82dab0e5ef3f9064b6"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 14
+    },
+    {
+      "file": "05_topologia_real_observabilidade/imunidade_adaptativa_hunt_licoes.ts",
+      "name": "publicarImunidadeAdaptativa",
+      "qualname": "publicarImunidadeAdaptativa",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 15,
+      "endLine": 25,
+      "sourceRange": {
+        "line": 15,
+        "column": 1,
+        "endLine": 25,
+        "endColumn": 2,
+        "sha256": "d9f08b1bbff01eea8b9b394b26036c3b47dfc7148d98d9a056d3182f881d74c7"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 15
+    },
+    {
+      "file": "05_topologia_real_observabilidade/ponte_axe_guard_multiagentes.ts",
+      "name": "conectarPonteAxeGuard",
+      "qualname": "conectarPonteAxeGuard",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 11,
+      "endLine": 13,
+      "sourceRange": {
+        "line": 11,
+        "column": 1,
+        "endLine": 13,
+        "endColumn": 2,
+        "sha256": "b6e8b606bc29cca2e9dd285d1e1bccecdc8404296cfbd213cdb5d174598e85b6"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 11
+    },
+    {
+      "file": "05_topologia_real_observabilidade/ponte_petroshield_fin_cybersec.ts",
+      "name": "conectarPontePetroShieldFin",
+      "qualname": "conectarPontePetroShieldFin",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 12,
+      "endLine": 18,
+      "sourceRange": {
+        "line": 12,
+        "column": 1,
+        "endLine": 18,
+        "endColumn": 2,
+        "sha256": "8a66bb80338779608d51cbccc122d07e740d6707fecd481a0a8eee94e2da4008"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 12
+    }
+  ],
+  "callModel": "js-ts-lexical-v6",
+  "calls": [
+    {
+      "file": "01_membrana_externa_pacotes/captura_pacotes_l3_l7.ts",
+      "line": 20,
+      "column": 22,
+      "endLine": 20,
+      "endColumn": 32,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "01_membrana_externa_pacotes/captura_pacotes_l3_l7.ts",
+      "line": 25,
+      "column": 22,
+      "endLine": 25,
+      "endColumn": 46,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "01_membrana_externa_pacotes/coletor_siem_syslog.ts",
+      "line": 13,
+      "column": 23,
+      "endLine": 13,
+      "endColumn": 33,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "01_membrana_externa_pacotes/coletor_siem_syslog.ts",
+      "line": 15,
+      "column": 22,
+      "endLine": 15,
+      "endColumn": 48,
+      "resolution": "unresolved",
+      "reason": "unsupported-callee"
+    },
+    {
+      "file": "03_sistema_nervoso_agentes/sinapse_alertas_dlp_dls.ts",
+      "line": 17,
+      "column": 19,
+      "endLine": 22,
+      "endColumn": 6,
+      "resolution": "imported-function",
+      "target": {
+        "file": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts",
+        "name": "transicionarCorPacote",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "file": "04_soc_enquadramento_reflexo/enquadramento_l2_mitre_lgpd.ts",
+      "line": 20,
+      "column": 19,
+      "endLine": 20,
+      "endColumn": 121,
+      "resolution": "imported-function",
+      "target": {
+        "file": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts",
+        "name": "transicionarCorPacote",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "file": "04_soc_enquadramento_reflexo/portao_aprovacao_hitl_tui.ts",
+      "line": 18,
+      "column": 19,
+      "endLine": 18,
+      "endColumn": 118,
+      "resolution": "imported-function",
+      "target": {
+        "file": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts",
+        "name": "transicionarCorPacote",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "file": "04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln.ts",
+      "line": 20,
+      "column": 19,
+      "endLine": 25,
+      "endColumn": 6,
+      "resolution": "imported-function",
+      "target": {
+        "file": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts",
+        "name": "transicionarCorPacote",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "file": "04_soc_enquadramento_reflexo/triagem_soc_l1_dedup.ts",
+      "line": 18,
+      "column": 19,
+      "endLine": 18,
+      "endColumn": 117,
+      "resolution": "imported-function",
+      "target": {
+        "file": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts",
+        "name": "transicionarCorPacote",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "file": "05_topologia_real_observabilidade/imunidade_adaptativa_hunt_licoes.ts",
+      "line": 19,
+      "column": 18,
+      "endLine": 19,
+      "endColumn": 69,
+      "resolution": "imported-function",
+      "target": {
+        "file": "02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector.ts",
+        "name": "consultarCortexMemoriaExterna",
+        "line": 14,
+        "column": 1
+      }
+    }
+  ],
+  "unresolved": {
+    "external": 0,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}

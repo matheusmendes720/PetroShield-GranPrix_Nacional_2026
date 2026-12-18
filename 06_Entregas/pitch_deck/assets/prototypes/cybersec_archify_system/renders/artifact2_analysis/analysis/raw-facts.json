@@ -1,0 +1,728 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "6e071d9d39d362d4a5f276fef23ef2fe229b4768",
+    "sourceKind": "working-tree",
+    "root": "design/cybersec_archify_system/blueprint_artifact2_sistema_nervoso",
+    "url": "https://github.com/matheusmendes720/PetroShield-GranPrix_Nacional_2026",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "c0f599cbfc5a99dac63a0e11f02d6a84fd23b9d315f65be2fd9494d5ed556f27"
+  },
+  "languageScope": {
+    "language": "ts",
+    "sdk": {
+      "version": "5.9.3",
+      "source": "bundled",
+      "status": "fallback"
+    },
+    "sdks": [
+      {
+        "version": "5.9.3",
+        "source": "bundled",
+        "status": "fallback",
+        "packagePath": null
+      }
+    ],
+    "projects": [
+      {
+        "config": null,
+        "optionsDigest": "9167281fd736d5b33fbf5d47ebaf96e43bc05c1e45b269faf80a3020c23a13fd",
+        "files": [
+          "ganglios_soc/l1_triage_agent.ts",
+          "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts",
+          "ganglios_soc/l3_response_planner_agent.ts",
+          "imunidade_adaptativa/hunt_and_lessons_feedback.ts",
+          "index.ts",
+          "reflexo_ativo/active_live_treatment_agent.ts",
+          "reflexo_ativo/active_vuln_closer_agent.ts",
+          "reflexo_ativo/hitl_tui_gate.ts",
+          "sinapses_dlp/dlp_alert_receptor.ts",
+          "sinapses_dlp/packet_color_state_machine.ts"
+        ],
+        "members": [
+          "ganglios_soc/l1_triage_agent.ts",
+          "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts",
+          "ganglios_soc/l3_response_planner_agent.ts",
+          "imunidade_adaptativa/hunt_and_lessons_feedback.ts",
+          "index.ts",
+          "reflexo_ativo/active_live_treatment_agent.ts",
+          "reflexo_ativo/active_vuln_closer_agent.ts",
+          "reflexo_ativo/hitl_tui_gate.ts",
+          "sinapses_dlp/dlp_alert_receptor.ts",
+          "sinapses_dlp/packet_color_state_machine.ts"
+        ],
+        "sdkIndex": 0,
+        "sdkVersion": "5.9.3"
+      }
+    ],
+    "excludedByProject": [],
+    "limitations": []
+  },
+  "files": [
+    {
+      "path": "ganglios_soc/l1_triage_agent.ts",
+      "loc": 18,
+      "role": "source",
+      "sourceText": "import { DlsAlertSynapse } from '../sinapses_dlp/dlp_alert_receptor';\nimport { transitionPacketColor, ColorTransitionEvent } from '../sinapses_dlp/packet_color_state_machine';\n\nexport interface L1TriageResult {\n  readonly synapse: DlsAlertSynapse;\n  readonly deduplicated: boolean;\n  readonly priorityScore: number;\n  readonly colorEvent: ColorTransitionEvent;\n}\n\nexport function runL1TriageAgent(synapse: DlsAlertSynapse): L1TriageResult {\n  return {\n    synapse,\n    deduplicated: true,\n    priorityScore: 92,\n    colorEvent: transitionPacketColor(synapse.packetId, 'AMBER_DLP_ALERT', 'ORANGE_L1_TRIAGE', 'High-confidence DLP exfil'),\n  };\n}\n"
+    },
+    {
+      "path": "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts",
+      "loc": 23,
+      "role": "source",
+      "sourceText": "import { L1TriageResult } from './l1_triage_agent';\nimport { transitionPacketColor, ColorTransitionEvent } from '../sinapses_dlp/packet_color_state_machine';\n\nexport interface SocEnquadramentoVerdict {\n  readonly triage: L1TriageResult;\n  readonly mitreTechnique: string;\n  readonly lgpdImpact: string;\n  readonly colorEvent: ColorTransitionEvent;\n}\n\nexport function runL2MitreLgpdEnquadramento(triage: L1TriageResult): SocEnquadramentoVerdict {\n  return {\n    triage,\n    mitreTechnique: 'T1041 - Exfiltration Over C2 Channel',\n    lgpdImpact: 'LGPD Art. 48 - Mandatory Incident Framing',\n    colorEvent: transitionPacketColor(\n      triage.synapse.packetId,\n      'ORANGE_L1_TRIAGE',\n      'CRIMSON_L2_SOC',\n      'MITRE ATT&CK + LGPD Enquadramento confirmed',\n    ),\n  };\n}\n"
+    },
+    {
+      "path": "ganglios_soc/l3_response_planner_agent.ts",
+      "loc": 15,
+      "role": "source",
+      "sourceText": "import { SocEnquadramentoVerdict } from './l2_mitre_lgpd_enquadramento_agent';\n\nexport interface L3ResponsePlaybook {\n  readonly verdict: SocEnquadramentoVerdict;\n  readonly playbookId: string;\n  readonly requiresHitlApproval: boolean;\n}\n\nexport function planL3Response(verdict: SocEnquadramentoVerdict): L3ResponsePlaybook {\n  return {\n    verdict,\n    playbookId: 'PB-OT-ISOLATE-AND-PATCH-07',\n    requiresHitlApproval: true,\n  };\n}\n"
+    },
+    {
+      "path": "imunidade_adaptativa/hunt_and_lessons_feedback.ts",
+      "loc": 15,
+      "role": "source",
+      "sourceText": "import { ActiveVulnClosure } from '../reflexo_ativo/active_vuln_closer_agent';\n\nexport interface AdaptiveImmunityRecord {\n  readonly closure: ActiveVulnClosure;\n  readonly huntQueryAdded: string;\n  readonly syncedToOuterMemory: boolean;\n}\n\nexport function publishAdaptiveImmunity(closure: ActiveVulnClosure): AdaptiveImmunityRecord {\n  return {\n    closure,\n    huntQueryAdded: `hunt:${closure.synthesizedWafRule}`,\n    syncedToOuterMemory: true,\n  };\n}\n"
+    },
+    {
+      "path": "index.ts",
+      "loc": 19,
+      "role": "source",
+      "sourceText": "import { receiveDlpAlertSynapse } from './sinapses_dlp/dlp_alert_receptor';\nimport { runL1TriageAgent } from './ganglios_soc/l1_triage_agent';\nimport { runL2MitreLgpdEnquadramento } from './ganglios_soc/l2_mitre_lgpd_enquadramento_agent';\nimport { planL3Response } from './ganglios_soc/l3_response_planner_agent';\nimport { requestHitlTuiApproval } from './reflexo_ativo/hitl_tui_gate';\nimport { executeActiveLiveTreatment } from './reflexo_ativo/active_live_treatment_agent';\nimport { closeActiveVulnerability } from './reflexo_ativo/active_vuln_closer_agent';\nimport { publishAdaptiveImmunity } from './imunidade_adaptativa/hunt_and_lessons_feedback';\n\nexport function runSistemaNervosoPipeline(packetId: string) {\n  const synapse = receiveDlpAlertSynapse(packetId, 'DLP-OT-EXFIL-001');\n  const l1 = runL1TriageAgent(synapse);\n  const l2 = runL2MitreLgpdEnquadramento(l1);\n  const l3 = planL3Response(l2);\n  const hitl = requestHitlTuiApproval(l3);\n  const live = executeActiveLiveTreatment(hitl);\n  const closed = closeActiveVulnerability(live);\n  return publishAdaptiveImmunity(closed);\n}\n"
+    },
+    {
+      "path": "reflexo_ativo/active_live_treatment_agent.ts",
+      "loc": 15,
+      "role": "source",
+      "sourceText": "import { HitlApprovalReceipt } from './hitl_tui_gate';\n\nexport interface LiveContainmentOutcome {\n  readonly receipt: HitlApprovalReceipt;\n  readonly hostIsolated: boolean;\n  readonly sessionTerminated: boolean;\n}\n\nexport function executeActiveLiveTreatment(receipt: HitlApprovalReceipt): LiveContainmentOutcome {\n  return {\n    receipt,\n    hostIsolated: true,\n    sessionTerminated: true,\n  };\n}\n"
+    },
+    {
+      "path": "reflexo_ativo/active_vuln_closer_agent.ts",
+      "loc": 19,
+      "role": "source",
+      "sourceText": "import { LiveContainmentOutcome } from './active_live_treatment_agent';\nimport { transitionPacketColor, ColorTransitionEvent } from '../sinapses_dlp/packet_color_state_machine';\n\nexport interface ActiveVulnClosure {\n  readonly containment: LiveContainmentOutcome;\n  readonly synthesizedWafRule: string;\n  readonly verifiedClosed: boolean;\n  readonly colorEvent: ColorTransitionEvent;\n}\n\nexport function closeActiveVulnerability(containment: LiveContainmentOutcome): ActiveVulnClosure {\n  const packetId = containment.receipt.playbook.verdict.triage.synapse.packetId;\n  return {\n    containment,\n    synthesizedWafRule: 'DROP MODBUS_TCP src=10.20.4.18 reg=0x4001',\n    verifiedClosed: true,\n    colorEvent: transitionPacketColor(packetId, 'VIOLET_L3_HITL', 'EMERALD_VULN_CLOSED', 'Vulnerability closed & verified'),\n  };\n}\n"
+    },
+    {
+      "path": "reflexo_ativo/hitl_tui_gate.ts",
+      "loc": 21,
+      "role": "source",
+      "sourceText": "import { L3ResponsePlaybook } from '../ganglios_soc/l3_response_planner_agent';\nimport { transitionPacketColor, ColorTransitionEvent } from '../sinapses_dlp/packet_color_state_machine';\n\nexport interface HitlApprovalReceipt {\n  readonly playbook: L3ResponsePlaybook;\n  readonly approvedBy: string;\n  readonly colorEvent: ColorTransitionEvent;\n}\n\nexport function requestHitlTuiApproval(playbook: L3ResponsePlaybook): HitlApprovalReceipt {\n  return {\n    playbook,\n    approvedBy: 'soc-operator-tui',\n    colorEvent: transitionPacketColor(\n      playbook.verdict.triage.synapse.packetId,\n      'CRIMSON_L2_SOC',\n      'VIOLET_L3_HITL',\n      'Operator approved live containment via TUI',\n    ),\n  };\n}\n"
+    },
+    {
+      "path": "sinapses_dlp/dlp_alert_receptor.ts",
+      "loc": 17,
+      "role": "source",
+      "sourceText": "import { transitionPacketColor, ColorTransitionEvent } from './packet_color_state_machine';\n\nexport interface DlsAlertSynapse {\n  readonly alertId: string;\n  readonly packetId: string;\n  readonly dlpRule: string;\n  readonly colorEvent: ColorTransitionEvent;\n}\n\nexport function receiveDlpAlertSynapse(packetId: string, dlpRule: string): DlsAlertSynapse {\n  return {\n    alertId: `dlp-${packetId}`,\n    packetId,\n    dlpRule,\n    colorEvent: transitionPacketColor(packetId, 'CYAN_INGRESS', 'AMBER_DLP_ALERT', `Matched ${dlpRule}`),\n  };\n}\n"
+    },
+    {
+      "path": "sinapses_dlp/packet_color_state_machine.ts",
+      "loc": 33,
+      "role": "source",
+      "sourceText": "export type PacketColorLayer =\n  | 'CYAN_INGRESS'\n  | 'AMBER_DLP_ALERT'\n  | 'ORANGE_L1_TRIAGE'\n  | 'CRIMSON_L2_SOC'\n  | 'VIOLET_L3_HITL'\n  | 'EMERALD_VULN_CLOSED';\n\nexport interface ColorTransitionEvent {\n  readonly packetId: string;\n  readonly fromColor: PacketColorLayer;\n  readonly toColor: PacketColorLayer;\n  readonly hex: string;\n  readonly reason: string;\n}\n\nconst COLOR_HEX: Record<PacketColorLayer, string> = {\n  CYAN_INGRESS: '#06B6D4',\n  AMBER_DLP_ALERT: '#F59E0B',\n  ORANGE_L1_TRIAGE: '#F97316',\n  CRIMSON_L2_SOC: '#EF4444',\n  VIOLET_L3_HITL: '#8B5CF6',\n  EMERALD_VULN_CLOSED: '#10B981',\n};\n\nexport function transitionPacketColor(\n  packetId: string,\n  fromColor: PacketColorLayer,\n  toColor: PacketColorLayer,\n  reason: string,\n): ColorTransitionEvent {\n  return { packetId, fromColor, toColor, hex: COLOR_HEX[toColor], reason };\n}\n"
+    }
+  ],
+  "packageMarkers": [],
+  "imports": [
+    {
+      "from": "ganglios_soc/l1_triage_agent.ts",
+      "specifier": "../sinapses_dlp/dlp_alert_receptor",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "DlsAlertSynapse"
+      ],
+      "to": "sinapses_dlp/dlp_alert_receptor.ts"
+    },
+    {
+      "from": "ganglios_soc/l1_triage_agent.ts",
+      "specifier": "../sinapses_dlp/packet_color_state_machine",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "ColorTransitionEvent",
+        "transitionPacketColor"
+      ],
+      "to": "sinapses_dlp/packet_color_state_machine.ts"
+    },
+    {
+      "from": "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts",
+      "specifier": "./l1_triage_agent",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "L1TriageResult"
+      ],
+      "to": "ganglios_soc/l1_triage_agent.ts"
+    },
+    {
+      "from": "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts",
+      "specifier": "../sinapses_dlp/packet_color_state_machine",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "ColorTransitionEvent",
+        "transitionPacketColor"
+      ],
+      "to": "sinapses_dlp/packet_color_state_machine.ts"
+    },
+    {
+      "from": "ganglios_soc/l3_response_planner_agent.ts",
+      "specifier": "./l2_mitre_lgpd_enquadramento_agent",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "SocEnquadramentoVerdict"
+      ],
+      "to": "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts"
+    },
+    {
+      "from": "imunidade_adaptativa/hunt_and_lessons_feedback.ts",
+      "specifier": "../reflexo_ativo/active_vuln_closer_agent",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "ActiveVulnClosure"
+      ],
+      "to": "reflexo_ativo/active_vuln_closer_agent.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./sinapses_dlp/dlp_alert_receptor",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "receiveDlpAlertSynapse"
+      ],
+      "to": "sinapses_dlp/dlp_alert_receptor.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./ganglios_soc/l1_triage_agent",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "runL1TriageAgent"
+      ],
+      "to": "ganglios_soc/l1_triage_agent.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./ganglios_soc/l2_mitre_lgpd_enquadramento_agent",
+      "kind": "static",
+      "line": 3,
+      "resolved": true,
+      "names": [
+        "runL2MitreLgpdEnquadramento"
+      ],
+      "to": "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./ganglios_soc/l3_response_planner_agent",
+      "kind": "static",
+      "line": 4,
+      "resolved": true,
+      "names": [
+        "planL3Response"
+      ],
+      "to": "ganglios_soc/l3_response_planner_agent.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./reflexo_ativo/hitl_tui_gate",
+      "kind": "static",
+      "line": 5,
+      "resolved": true,
+      "names": [
+        "requestHitlTuiApproval"
+      ],
+      "to": "reflexo_ativo/hitl_tui_gate.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./reflexo_ativo/active_live_treatment_agent",
+      "kind": "static",
+      "line": 6,
+      "resolved": true,
+      "names": [
+        "executeActiveLiveTreatment"
+      ],
+      "to": "reflexo_ativo/active_live_treatment_agent.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./reflexo_ativo/active_vuln_closer_agent",
+      "kind": "static",
+      "line": 7,
+      "resolved": true,
+      "names": [
+        "closeActiveVulnerability"
+      ],
+      "to": "reflexo_ativo/active_vuln_closer_agent.ts"
+    },
+    {
+      "from": "index.ts",
+      "specifier": "./imunidade_adaptativa/hunt_and_lessons_feedback",
+      "kind": "static",
+      "line": 8,
+      "resolved": true,
+      "names": [
+        "publishAdaptiveImmunity"
+      ],
+      "to": "imunidade_adaptativa/hunt_and_lessons_feedback.ts"
+    },
+    {
+      "from": "reflexo_ativo/active_live_treatment_agent.ts",
+      "specifier": "./hitl_tui_gate",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "HitlApprovalReceipt"
+      ],
+      "to": "reflexo_ativo/hitl_tui_gate.ts"
+    },
+    {
+      "from": "reflexo_ativo/active_vuln_closer_agent.ts",
+      "specifier": "./active_live_treatment_agent",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "LiveContainmentOutcome"
+      ],
+      "to": "reflexo_ativo/active_live_treatment_agent.ts"
+    },
+    {
+      "from": "reflexo_ativo/active_vuln_closer_agent.ts",
+      "specifier": "../sinapses_dlp/packet_color_state_machine",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "ColorTransitionEvent",
+        "transitionPacketColor"
+      ],
+      "to": "sinapses_dlp/packet_color_state_machine.ts"
+    },
+    {
+      "from": "reflexo_ativo/hitl_tui_gate.ts",
+      "specifier": "../ganglios_soc/l3_response_planner_agent",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "L3ResponsePlaybook"
+      ],
+      "to": "ganglios_soc/l3_response_planner_agent.ts"
+    },
+    {
+      "from": "reflexo_ativo/hitl_tui_gate.ts",
+      "specifier": "../sinapses_dlp/packet_color_state_machine",
+      "kind": "static",
+      "line": 2,
+      "resolved": true,
+      "names": [
+        "ColorTransitionEvent",
+        "transitionPacketColor"
+      ],
+      "to": "sinapses_dlp/packet_color_state_machine.ts"
+    },
+    {
+      "from": "sinapses_dlp/dlp_alert_receptor.ts",
+      "specifier": "./packet_color_state_machine",
+      "kind": "static",
+      "line": 1,
+      "resolved": true,
+      "names": [
+        "ColorTransitionEvent",
+        "transitionPacketColor"
+      ],
+      "to": "sinapses_dlp/packet_color_state_machine.ts"
+    }
+  ],
+  "symbols": [],
+  "functions": [
+    {
+      "file": "ganglios_soc/l1_triage_agent.ts",
+      "name": "runL1TriageAgent",
+      "qualname": "runL1TriageAgent",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 11,
+      "endLine": 18,
+      "sourceRange": {
+        "line": 11,
+        "column": 1,
+        "endLine": 18,
+        "endColumn": 2,
+        "sha256": "da231ead348288dd3ecbc87a127a509c643443d998106fc6ae3a94f755e9a2e8"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 11
+    },
+    {
+      "file": "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts",
+      "name": "runL2MitreLgpdEnquadramento",
+      "qualname": "runL2MitreLgpdEnquadramento",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 11,
+      "endLine": 23,
+      "sourceRange": {
+        "line": 11,
+        "column": 1,
+        "endLine": 23,
+        "endColumn": 2,
+        "sha256": "f32625ecb480ae3594390718515b187ff248f16d6926f4e42865c26815122915"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 11
+    },
+    {
+      "file": "ganglios_soc/l3_response_planner_agent.ts",
+      "name": "planL3Response",
+      "qualname": "planL3Response",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 9,
+      "endLine": 15,
+      "sourceRange": {
+        "line": 9,
+        "column": 1,
+        "endLine": 15,
+        "endColumn": 2,
+        "sha256": "9736e95f28c6d3c37965a61cba3164c5e8827f91471f435a959e4e0741f56842"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 9
+    },
+    {
+      "file": "imunidade_adaptativa/hunt_and_lessons_feedback.ts",
+      "name": "publishAdaptiveImmunity",
+      "qualname": "publishAdaptiveImmunity",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 9,
+      "endLine": 15,
+      "sourceRange": {
+        "line": 9,
+        "column": 1,
+        "endLine": 15,
+        "endColumn": 2,
+        "sha256": "4f5f7316d935c89f6f31f7eaa768192c09bcfea66ec6674b94d3d74eca999e41"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 9
+    },
+    {
+      "file": "index.ts",
+      "name": "runSistemaNervosoPipeline",
+      "qualname": "runSistemaNervosoPipeline",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 10,
+      "endLine": 19,
+      "sourceRange": {
+        "line": 10,
+        "column": 1,
+        "endLine": 19,
+        "endColumn": 2,
+        "sha256": "225cec1202b7dc3bc39cc9e1a0bd9fa42ea0135b296c41b2f597ee2239d6b25d"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 10
+    },
+    {
+      "file": "reflexo_ativo/active_live_treatment_agent.ts",
+      "name": "executeActiveLiveTreatment",
+      "qualname": "executeActiveLiveTreatment",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 9,
+      "endLine": 15,
+      "sourceRange": {
+        "line": 9,
+        "column": 1,
+        "endLine": 15,
+        "endColumn": 2,
+        "sha256": "f8bab86f527b18f489928dac6aaffd05b980f7e44e1914e30a8cc7b4b5e6de49"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 9
+    },
+    {
+      "file": "reflexo_ativo/active_vuln_closer_agent.ts",
+      "name": "closeActiveVulnerability",
+      "qualname": "closeActiveVulnerability",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 11,
+      "endLine": 19,
+      "sourceRange": {
+        "line": 11,
+        "column": 1,
+        "endLine": 19,
+        "endColumn": 2,
+        "sha256": "84231c047df0355ff9f6c89a08ae510c65c08a0703a5b139decb8626044fb4d7"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 11
+    },
+    {
+      "file": "reflexo_ativo/hitl_tui_gate.ts",
+      "name": "requestHitlTuiApproval",
+      "qualname": "requestHitlTuiApproval",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 10,
+      "endLine": 21,
+      "sourceRange": {
+        "line": 10,
+        "column": 1,
+        "endLine": 21,
+        "endColumn": 2,
+        "sha256": "0b7b1e8916540e13050503feaa0625478fd504a985effd5cc10486dbb0aea397"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 10
+    },
+    {
+      "file": "sinapses_dlp/dlp_alert_receptor.ts",
+      "name": "receiveDlpAlertSynapse",
+      "qualname": "receiveDlpAlertSynapse",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 10,
+      "endLine": 17,
+      "sourceRange": {
+        "line": 10,
+        "column": 1,
+        "endLine": 17,
+        "endColumn": 2,
+        "sha256": "19e9df2b8edfff09d934a01910d22ba748bd65a069f7dd074644313cdc0f4d0b"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 10
+    },
+    {
+      "file": "sinapses_dlp/packet_color_state_machine.ts",
+      "name": "transitionPacketColor",
+      "qualname": "transitionPacketColor",
+      "syntaxKind": "FunctionDeclaration",
+      "line": 26,
+      "endLine": 33,
+      "sourceRange": {
+        "line": 26,
+        "column": 1,
+        "endLine": 33,
+        "endColumn": 2,
+        "sha256": "36e1b22e92ac8f594bd5e4b0c80c446dd83890102d474dec02246dc7fe5f505a"
+      },
+      "complexity": 1,
+      "nesting": 0,
+      "deepestLine": 26
+    }
+  ],
+  "callModel": "js-ts-lexical-v6",
+  "calls": [
+    {
+      "file": "ganglios_soc/l1_triage_agent.ts",
+      "line": 16,
+      "column": 17,
+      "endLine": 16,
+      "endColumn": 124,
+      "resolution": "imported-function",
+      "target": {
+        "file": "sinapses_dlp/packet_color_state_machine.ts",
+        "name": "transitionPacketColor",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "file": "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts",
+      "line": 16,
+      "column": 17,
+      "endLine": 21,
+      "endColumn": 6,
+      "resolution": "imported-function",
+      "target": {
+        "file": "sinapses_dlp/packet_color_state_machine.ts",
+        "name": "transitionPacketColor",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 11,
+      "column": 19,
+      "endLine": 11,
+      "endColumn": 71,
+      "resolution": "imported-function",
+      "target": {
+        "file": "sinapses_dlp/dlp_alert_receptor.ts",
+        "name": "receiveDlpAlertSynapse",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 12,
+      "column": 14,
+      "endLine": 12,
+      "endColumn": 39,
+      "resolution": "imported-function",
+      "target": {
+        "file": "ganglios_soc/l1_triage_agent.ts",
+        "name": "runL1TriageAgent",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 13,
+      "column": 14,
+      "endLine": 13,
+      "endColumn": 45,
+      "resolution": "imported-function",
+      "target": {
+        "file": "ganglios_soc/l2_mitre_lgpd_enquadramento_agent.ts",
+        "name": "runL2MitreLgpdEnquadramento",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 14,
+      "column": 14,
+      "endLine": 14,
+      "endColumn": 32,
+      "resolution": "imported-function",
+      "target": {
+        "file": "ganglios_soc/l3_response_planner_agent.ts",
+        "name": "planL3Response",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 15,
+      "column": 16,
+      "endLine": 15,
+      "endColumn": 42,
+      "resolution": "imported-function",
+      "target": {
+        "file": "reflexo_ativo/hitl_tui_gate.ts",
+        "name": "requestHitlTuiApproval",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 16,
+      "column": 16,
+      "endLine": 16,
+      "endColumn": 48,
+      "resolution": "imported-function",
+      "target": {
+        "file": "reflexo_ativo/active_live_treatment_agent.ts",
+        "name": "executeActiveLiveTreatment",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 17,
+      "column": 18,
+      "endLine": 17,
+      "endColumn": 48,
+      "resolution": "imported-function",
+      "target": {
+        "file": "reflexo_ativo/active_vuln_closer_agent.ts",
+        "name": "closeActiveVulnerability",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "file": "index.ts",
+      "line": 18,
+      "column": 10,
+      "endLine": 18,
+      "endColumn": 41,
+      "resolution": "imported-function",
+      "target": {
+        "file": "imunidade_adaptativa/hunt_and_lessons_feedback.ts",
+        "name": "publishAdaptiveImmunity",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "file": "reflexo_ativo/active_vuln_closer_agent.ts",
+      "line": 17,
+      "column": 17,
+      "endLine": 17,
+      "endColumn": 124,
+      "resolution": "imported-function",
+      "target": {
+        "file": "sinapses_dlp/packet_color_state_machine.ts",
+        "name": "transitionPacketColor",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "file": "reflexo_ativo/hitl_tui_gate.ts",
+      "line": 14,
+      "column": 17,
+      "endLine": 19,
+      "endColumn": 6,
+      "resolution": "imported-function",
+      "target": {
+        "file": "sinapses_dlp/packet_color_state_machine.ts",
+        "name": "transitionPacketColor",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "file": "sinapses_dlp/dlp_alert_receptor.ts",
+      "line": 15,
+      "column": 17,
+      "endLine": 15,
+      "endColumn": 105,
+      "resolution": "imported-function",
+      "target": {
+        "file": "sinapses_dlp/packet_color_state_machine.ts",
+        "name": "transitionPacketColor",
+        "line": 26,
+        "column": 1
+      }
+    }
+  ],
+  "unresolved": {
+    "external": 0,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}

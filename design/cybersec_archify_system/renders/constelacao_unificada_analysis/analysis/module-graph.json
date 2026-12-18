@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "6e071d9d39d362d4a5f276fef23ef2fe229b4768",
+    "sourceKind": "working-tree",
+    "root": "design/cybersec_archify_system/blueprint_constelacao_unificada_ptbr",
+    "url": "https://github.com/matheusmendes720/PetroShield-GranPrix_Nacional_2026",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "1312aadb41d6c22df59da260e6c51f59d3fc357f2830f009ede0c264a7c5bf06"
+  },
+  "grouping": {
+    "depth": 2,
+    "packageBoundaries": true,
+    "groups": []
+  },
+  "excluded": {
+    "roles": [
+      "generated",
+      "test"
+    ],
+    "files": 0
+  },
+  "modules": [
+    {
+      "id": "01_membrana_externa_pacotes",
+      "label": "01_membrana_externa_pacotes",
+      "path": "01_membrana_externa_pacotes",
+      "files": 5,
+      "loc": 100,
+      "fanIn": 1,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "01_membrana_externa_pacotes/coletor_siem_syslog.ts",
+        "01_membrana_externa_pacotes/sensor_telemetria_ot.ts",
+        "01_membrana_externa_pacotes/captura_pacotes_l3_l7.ts"
+      ]
+    },
+    {
+      "id": "02_espinha_esqueletica_dados",
+      "label": "02_espinha_esqueletica_dados",
+      "path": "02_espinha_esqueletica_dados",
+      "files": 5,
+      "loc": 104,
+      "fanIn": 2,
+      "fanOut": 1,
+      "instability": 0.333,
+      "entry": [
+        "02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector.ts",
+        "02_espinha_esqueletica_dados/selo_linhagem_sha256.ts",
+        "02_espinha_esqueletica_dados/digestor_esquemas_tipados.ts"
+      ]
+    },
+    {
+      "id": "03_sistema_nervoso_agentes",
+      "label": "03_sistema_nervoso_agentes",
+      "path": "03_sistema_nervoso_agentes",
+      "files": 5,
+      "loc": 119,
+      "fanIn": 2,
+      "fanOut": 1,
+      "instability": 0.333,
+      "entry": [
+        "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts",
+        "03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph.ts",
+        "03_sistema_nervoso_agentes/classificador_raciocinio_llm.ts"
+      ]
+    },
+    {
+      "id": "04_soc_enquadramento_reflexo",
+      "label": "04_soc_enquadramento_reflexo",
+      "path": "04_soc_enquadramento_reflexo",
+      "files": 5,
+      "loc": 107,
+      "fanIn": 1,
+      "fanOut": 1,
+      "instability": 0.5,
+      "entry": [
+        "04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln.ts",
+        "04_soc_enquadramento_reflexo/enquadramento_l2_mitre_lgpd.ts",
+        "04_soc_enquadramento_reflexo/planejador_resposta_l3.ts"
+      ]
+    },
+    {
+      "id": "05_topologia_real_observabilidade",
+      "label": "05_topologia_real_observabilidade",
+      "path": "05_topologia_real_observabilidade",
+      "files": 4,
+      "loc": 75,
+      "fanIn": 0,
+      "fanOut": 3,
+      "instability": 1,
+      "entry": [
+        "05_topologia_real_observabilidade/hub_langfuse_langsmith_prometheus.ts",
+        "05_topologia_real_observabilidade/imunidade_adaptativa_hunt_licoes.ts",
+        "05_topologia_real_observabilidade/ponte_axe_guard_multiagentes.ts"
+      ]
+    }
+  ],
+  "fileModules": {
+    "01_membrana_externa_pacotes/captura_pacotes_l3_l7.ts": "01_membrana_externa_pacotes",
+    "01_membrana_externa_pacotes/coletor_siem_syslog.ts": "01_membrana_externa_pacotes",
+    "01_membrana_externa_pacotes/detector_entropia_exfiltracao.ts": "01_membrana_externa_pacotes",
+    "01_membrana_externa_pacotes/inspecao_tls_modbus_scada.ts": "01_membrana_externa_pacotes",
+    "01_membrana_externa_pacotes/sensor_telemetria_ot.ts": "01_membrana_externa_pacotes",
+    "02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector.ts": "02_espinha_esqueletica_dados",
+    "02_espinha_esqueletica_dados/digestor_esquemas_tipados.ts": "02_espinha_esqueletica_dados",
+    "02_espinha_esqueletica_dados/membrana_dlp_lgpd_art46.ts": "02_espinha_esqueletica_dados",
+    "02_espinha_esqueletica_dados/normalizador_etl_distill.ts": "02_espinha_esqueletica_dados",
+    "02_espinha_esqueletica_dados/selo_linhagem_sha256.ts": "02_espinha_esqueletica_dados",
+    "03_sistema_nervoso_agentes/classificador_raciocinio_llm.ts": "03_sistema_nervoso_agentes",
+    "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts": "03_sistema_nervoso_agentes",
+    "03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph.ts": "03_sistema_nervoso_agentes",
+    "03_sistema_nervoso_agentes/roteador_contexto_rag.ts": "03_sistema_nervoso_agentes",
+    "03_sistema_nervoso_agentes/sinapse_alertas_dlp_dls.ts": "03_sistema_nervoso_agentes",
+    "04_soc_enquadramento_reflexo/enquadramento_l2_mitre_lgpd.ts": "04_soc_enquadramento_reflexo",
+    "04_soc_enquadramento_reflexo/planejador_resposta_l3.ts": "04_soc_enquadramento_reflexo",
+    "04_soc_enquadramento_reflexo/portao_aprovacao_hitl_tui.ts": "04_soc_enquadramento_reflexo",
+    "04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln.ts": "04_soc_enquadramento_reflexo",
+    "04_soc_enquadramento_reflexo/triagem_soc_l1_dedup.ts": "04_soc_enquadramento_reflexo",
+    "05_topologia_real_observabilidade/hub_langfuse_langsmith_prometheus.ts": "05_topologia_real_observabilidade",
+    "05_topologia_real_observabilidade/imunidade_adaptativa_hunt_licoes.ts": "05_topologia_real_observabilidade",
+    "05_topologia_real_observabilidade/ponte_axe_guard_multiagentes.ts": "05_topologia_real_observabilidade",
+    "05_topologia_real_observabilidade/ponte_petroshield_fin_cybersec.ts": "05_topologia_real_observabilidade"
+  },
+  "edges": [
+    {
+      "from": "02_espinha_esqueletica_dados",
+      "to": "01_membrana_externa_pacotes",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "02_espinha_esqueletica_dados/normalizador_etl_distill.ts",
+          "line": 5,
+          "to": "01_membrana_externa_pacotes/coletor_siem_syslog.ts"
+        },
+        {
+          "file": "02_espinha_esqueletica_dados/normalizador_etl_distill.ts",
+          "line": 6,
+          "to": "01_membrana_externa_pacotes/sensor_telemetria_ot.ts"
+        }
+      ]
+    },
+    {
+      "from": "03_sistema_nervoso_agentes",
+      "to": "02_espinha_esqueletica_dados",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "03_sistema_nervoso_agentes/classificador_raciocinio_llm.ts",
+          "line": 4,
+          "to": "02_espinha_esqueletica_dados/selo_linhagem_sha256.ts"
+        },
+        {
+          "file": "03_sistema_nervoso_agentes/roteador_contexto_rag.ts",
+          "line": 4,
+          "to": "02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector.ts"
+        }
+      ]
+    },
+    {
+      "from": "04_soc_enquadramento_reflexo",
+      "to": "03_sistema_nervoso_agentes",
+      "weight": 5,
+      "kinds": {
+        "eager": 5,
+        "static": 5
+      },
+      "evidence": [
+        {
+          "file": "04_soc_enquadramento_reflexo/enquadramento_l2_mitre_lgpd.ts",
+          "line": 5,
+          "to": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts"
+        },
+        {
+          "file": "04_soc_enquadramento_reflexo/portao_aprovacao_hitl_tui.ts",
+          "line": 5,
+          "to": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts"
+        },
+        {
+          "file": "04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln.ts",
+          "line": 5,
+          "to": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts"
+        },
+        {
+          "file": "04_soc_enquadramento_reflexo/triagem_soc_l1_dedup.ts",
+          "line": 4,
+          "to": "03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph.ts"
+        },
+        {
+          "file": "04_soc_enquadramento_reflexo/triagem_soc_l1_dedup.ts",
+          "line": 5,
+          "to": "03_sistema_nervoso_agentes/maquina_estados_cores_pacotes.ts"
+        }
+      ]
+    },
+    {
+      "from": "05_topologia_real_observabilidade",
+      "to": "02_espinha_esqueletica_dados",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "05_topologia_real_observabilidade/imunidade_adaptativa_hunt_licoes.ts",
+          "line": 6,
+          "to": "02_espinha_esqueletica_dados/cortex_memoria_chroma_qdrant_pgvector.ts"
+        },
+        {
+          "file": "05_topologia_real_observabilidade/imunidade_adaptativa_hunt_licoes.ts",
+          "line": 7,
+          "to": "02_espinha_esqueletica_dados/selo_linhagem_sha256.ts"
+        }
+      ]
+    },
+    {
+      "from": "05_topologia_real_observabilidade",
+      "to": "03_sistema_nervoso_agentes",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "05_topologia_real_observabilidade/ponte_axe_guard_multiagentes.ts",
+          "line": 4,
+          "to": "03_sistema_nervoso_agentes/orquestrador_supervisor_langgraph.ts"
+        }
+      ]
+    },
+    {
+      "from": "05_topologia_real_observabilidade",
+      "to": "04_soc_enquadramento_reflexo",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "05_topologia_real_observabilidade/ponte_petroshield_fin_cybersec.ts",
+          "line": 4,
+          "to": "04_soc_enquadramento_reflexo/tratamento_ativo_e_fechamento_vuln.ts"
+        }
+      ]
+    }
+  ],
+  "unresolved": {
+    "external": 0,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}

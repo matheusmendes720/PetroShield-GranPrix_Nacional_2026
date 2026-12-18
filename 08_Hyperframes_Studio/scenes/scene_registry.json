@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0.0",
+  "project": "PetroShield — GranPrix Nacional 2026",
+  "studio": "Hyperframes Motion Canvas",
+  "default_fps": 30,
+  "supported_aspects": {
+    "16x9": { "width": 1920, "height": 1080 },
+    "9x16": { "width": 1080, "height": 1920 }
+  },
+  "palette": {
+    "obsidian": "#060A0F",
+    "surface": "#0C131D",
+    "border": "#1A2636",
+    "emerald": "#00FF41",
+    "cyan": "#00F2FF",
+    "gold": "#D4A017",
+    "alert_red": "#FF3131",
+    "text_primary": "#F0F6FC",
+    "text_muted": "#8B9BB4"
+  },
+  "scenes": [
+    {
+      "id": "HF-01",
+      "slug": "mttc-containment-delta",
+      "title": "197d Global / 322d Brasil -> 12s AxeGuard",
+      "subtitle": "Tempo Médio de Contenção & Custo de Oportunidade de Exfiltração",
+      "duration_sec": 8,
+      "metrics": {
+        "mttc_global_days": 197,
+        "mttc_brasil_days": 322,
+        "mttc_axeguard_sec": 12,
+        "exfil_global_tb": 5.91,
+        "exfil_brasil_tb": 9.66,
+        "exfil_axeguard_mb": 4.17,
+        "reduction_pct": 99.9999
+      },
+      "beats": [
+        { "t": 0.0, "label": "Header & tactical grid lock-in" },
+        { "t": 0.6, "label": "Global 197d & Brasil 322d kinetic counters" },
+        { "t": 2.4, "label": "Opportunity-cost exfiltration bars (5,91 TB / 9,66 TB)" },
+        { "t": 4.2, "label": "AXE-Guard 12s containment snap & 4,17 MB floor" },
+        { "t": 6.2, "label": "Delta callout & final hold" }
+      ]
+    },
+    {
+      "id": "HF-02",
+      "slug": "tco-vs-perdas-evitadas",
+      "title": "TCO vs Perdas Evitadas",
+      "subtitle": "Retorno Financeiro Auditado em 3 Anos (PetroShield)",
+      "duration_sec": 10,
+      "metrics": {
+        "tco_3y_brl_m": 18.86,
+        "perdas_evitadas_brl_m": 120.0,
+        "vpl_brl_m": 80.55,
+        "roi_multiple": 6.4,
+        "payback_months": 2.3
+      },
+      "beats": [
+        { "t": 0.0, "label": "Header & financial ledger grid" },
+        { "t": 0.8, "label": "Waterfall: Perdas Evitadas R$ 120M" },
+        { "t": 2.6, "label": "Waterfall: TCO 3Y -R$ 18,86M" },
+        { "t": 4.4, "label": "Waterfall: VPL Líquido R$ 80,55M" },
+        { "t": 6.0, "label": "KPI cards reveal: ROI 6,4x & Payback 2,3 meses" },
+        { "t": 8.0, "label": "Executive summary hold" }
+      ]
+    },
+    {
+      "id": "HF-03",
+      "slug": "telemetria-unit-economics",
+      "title": "Telemetria & Unit Economics",
+      "subtitle": "Escala de Ingestão e Eficiência de Custo por Terabyte",
+      "duration_sec": 10,
+      "metrics": {
+        "telemetry_tb_month": 43.92,
+        "telemetry_tb_year": 527.04,
+        "cost_petroshield_brl_tb": 9563,
+        "cost_siem_legado_brl_tb": 56922,
+        "savings_pct": -83.2
+      },
+      "beats": [
+        { "t": 0.0, "label": "Header & telemetry volume banner" },
+        { "t": 0.9, "label": "Volume counters: 43,92 TB/mês = 527,04 TB/ano" },
+        { "t": 2.8, "label": "SIEM Legado bar: R$ 56.922/TB" },
+        { "t": 4.8, "label": "PetroShield bar: R$ 9.563/TB" },
+        { "t": 6.6, "label": "Delta badge: -83,2% custo unitário" },
+        { "t": 8.2, "label": "Final comparison hold" }
+      ]
+    },
+    {
+      "id": "HF-04",
+      "slug": "grafo-multiagente-langgraph-dlp",
+      "title": "Grafo Multi-Agente LangGraph + DLP Sandbox",
+      "subtitle": "Orquestração Autônoma Convergente para Contenção < 12s",
+      "duration_sec": 8,
+      "metrics": {
+        "agent_nodes": 6,
+        "orchestrator": "AXE-Guard Orchestrator",
+        "containment_sla_sec": 12,
+        "nodes": [
+          { "id": "N1", "name": "Telemetry Ingest", "role": "eBPF / OT-IT Stream" },
+          { "id": "N2", "name": "Threat Intel", "role": "IOC & MITRE ATT&CK" },
+          { "id": "N3", "name": "DLP Sandbox", "role": "PII / Geo-Data Guard" },
+          { "id": "N4", "name": "Anomaly Graph", "role": "Behavior & Drift" },
+          { "id": "N5", "name": "Policy Engine", "role": "Zero-Trust Rules" },
+          { "id": "N6", "name": "SOAR Actuator", "role": "Micro-Segmentation" }
+        ]
+      },
+      "beats": [
+        { "t": 0.0, "label": "Header & hexagonal topology scaffold" },
+        { "t": 0.7, "label": "6-node hexagonal agent activation" },
+        { "t": 2.2, "label": "Pulsing signal edges converging on AXE-Guard Orchestrator" },
+        { "t": 4.6, "label": "DLP Sandbox lock & consensus ring" },
+        { "t": 5.8, "label": "Containment < 12s verified status badge" }
+      ]
+    },
+    {
+      "id": "HF-05",
+      "slug": "arquitetura-zero-trust-6-camadas",
+      "title": "ARQUITETURA ZERO-TRUST EM 6 CAMADAS",
+      "subtitle": "Defesa em Profundidade — Ativação Sequencial do Dispositivo ao OT/SCADA",
+      "duration_sec": 8,
+      "metrics": {
+        "layers_count": 6,
+        "ot_isolation_sla_sec": 12,
+        "layers": [
+          { "index": 1, "name": "MDM", "detail": "Modo Quiosque" },
+          { "index": 2, "name": "QR + TPM 2.0", "detail": "Chip Físico" },
+          { "index": 3, "name": "OAuth 2.0", "detail": "Sessão Única" },
+          { "index": 4, "name": "Proxy DLP L7", "detail": "Mascara Segredos" },
+          { "index": 5, "name": "PAM", "detail": "Bloqueia Insiders/Terceiros" },
+          { "index": 6, "name": "OT / SCADA", "detail": "Isolamento < 12s" }
+        ]
+      },
+      "beats": [
+        { "t": 0.0, "label": "Header & 6-layer vertical defense scaffold" },
+        { "t": 0.5, "label": "Layer 1 (MDM) & Layer 2 (QR + TPM 2.0) ignition" },
+        { "t": 2.1, "label": "Layer 3 (OAuth 2.0) & Layer 4 (Proxy DLP L7) lock-in" },
+        { "t": 3.7, "label": "Layer 5 (PAM) & Layer 6 (OT / SCADA < 12s) seal" },
+        { "t": 5.8, "label": "Full 6/6 Zero-Trust perimeter verified hold" }
+      ]
+    },
+    {
+      "id": "HF-07",
+      "slug": "implantacao-90-dias-retorno-47x",
+      "title": "IMPLANTAÇÃO 90 DIAS & RETORNO 47x",
+      "subtitle": "Roadmap Executivo de Adoção e Fechamento Comercial PetroShield",
+      "duration_sec": 8,
+      "metrics": {
+        "exposure_return_multiple_y1": 47,
+        "roi_multiple": 6.4,
+        "vpl_brl_m": 80.55,
+        "payback_months": 2.3,
+        "milestones": [
+          { "phase": "D0–30", "label": "MDM & PAM" },
+          { "phase": "D31–60", "label": "DLP L7 & XR" },
+          { "phase": "D61–90", "label": "SOC Agêntico 12s" }
+        ],
+        "cta_url": "petroshield-hub.netlify.app"
+      },
+      "beats": [
+        { "t": 0.0, "label": "Header & executive closing frame" },
+        { "t": 0.4, "label": "Hero KPI counter: 47x Retorno sobre Exposição (Ano 1)" },
+        { "t": 2.0, "label": "90-day roadmap milestones cascade (D0-30, D31-60, D61-90)" },
+        { "t": 4.8, "label": "Bottom summary strip: ROI 6,4x · VPL R$ 80,55M · Payback 2,3 meses" },
+        { "t": 6.0, "label": "CTA footer lock-in: petroshield-hub.netlify.app" }
+      ]
+    },
+    {
+      "id": "HF-08",
+      "slug": "anatomia-ataques-cadeia-logistica",
+      "title": "ANATOMIA DE ATAQUES GLOBAIS À CADEIA LOGÍSTICA",
+      "subtitle": "Fornecedores & Infraestrutura Crítica — De 1 Elo Frágil à Paralisia Bilionária",
+      "duration_sec": 8,
+      "metrics": {
+        "cases": [
+          { "target": "NotPetya / Maersk", "actor": "Sandworm", "impact": "US$ 10 Bi", "vector": "Supply-chain update" },
+          { "target": "Colonial Pipeline", "actor": "DarkSide", "impact": "6 dias parada", "vector": "VPN sem 2FA" },
+          { "target": "MOVEit / Shell", "actor": "Cl0p", "impact": "Zero-Day SaaS", "vector": "Fornecedor" },
+          { "target": "Bacia de Campos / SA Exploration", "actor": "Everest · Nov/25", "impact": "90 GB / 72h · US$ 25M", "vector": "Acesso de terceiro" }
+        ],
+        "visual_punch": "1 ELO FRÁGIL NA CADEIA → PARALISIA BILIONÁRIA"
+      },
+      "beats": [
+        { "t": 0.0, "label": "Header & threat-intelligence grid lock-in" },
+        { "t": 0.5, "label": "Case 1 (NotPetya / Maersk) & Case 2 (Colonial Pipeline) impact bars" },
+        { "t": 2.4, "label": "Case 3 (MOVEit / Shell) & Case 4 (Bacia de Campos / SA Exploration) highlight" },
+        { "t": 5.2, "label": "Visual punch callout: 1 ELO FRÁGIL NA CADEIA → PARALISIA BILIONÁRIA" },
+        { "t": 6.4, "label": "Diagnostic hold" }
+      ]
+    },
+    {
+      "id": "HF-09",
+      "slug": "superficie-ataque-borda-xr-apis",
+      "title": "SUPERFÍCIE DE ATAQUE: MÓVEIS, XR & SERVIÇOS ONLINE",
+      "subtitle": "Fluxo [DISPOSITIVO] → [CAUSA / VETOR] → [CONSEQUÊNCIA] na Borda Industrial",
+      "duration_sec": 8,
+      "metrics": {
+        "xr_devices_count": 180,
+        "brasil_persistence_days": 322,
+        "tracks": [
+          { "device": "Smartphones & Tablets Offshore", "vector": "Redes móveis sem inspeção", "consequence": "Exfiltração silenciosa" },
+          { "device": "Óculos XR / Vestíveis (180 disp.)", "vector": "Voz & visão industrial sem filtro", "consequence": "Vazamento para IA pública" },
+          { "device": "Notebooks de Terceiros & VPN", "vector": "Credencial sem chip TPM", "consequence": "Movimento lateral" },
+          { "device": "Serviços Online & APIs", "vector": "Token OAuth clonado", "consequence": "Persistência média 322 dias (BR)" }
+        ],
+        "visual_punch": "PERÍMETRO DISSOLVIDO · 4 VETORES INVISÍVEIS NA BORDA"
+      },
+      "beats": [
+        { "t": 0.0, "label": "Header & 4-track attack surface scaffold" },
+        { "t": 0.5, "label": "Track 1 (Smartphones/Tablets) & Track 2 (Óculos XR 180 disp.) cascade" },
+        { "t": 2.5, "label": "Track 3 (Notebooks Terceiros/VPN) & Track 4 (APIs / 322 dias BR) cascade" },
+        { "t": 5.2, "label": "Visual punch lock-in: PERÍMETRO DISSOLVIDO · 4 VETORES INVISÍVEIS NA BORDA" },
+        { "t": 6.4, "label": "Diagnostic hold" }
+      ]
+    },
+    {
+      "id": "HF-10",
+      "slug": "diagnostico-petrobras-antifragilidade",
+      "title": "DIAGNÓSTICO PETROBRAS: VULNERABILIDADE × ANTIFRAGILIDADE",
+      "subtitle": "Contraste Split-Screen: Risco Legado (Vermelho) vs. Arcabouço PetroShield (Esmeralda)",
+      "duration_sec": 8,
+      "metrics": {
+        "layers": [
+          { "layer": "Terceiros & Borda", "legacy": "VPN estática", "petroshield": "MDM + QR/TPM 2.0 + PAM" },
+          { "layer": "Dados Sísmicos & XR", "legacy": "Prompts / arquivos expostos", "petroshield": "Proxy DLP L7 em Sandbox" },
+          { "layer": "Redes OT / SCADA", "legacy": "Movimento lateral livre", "petroshield": "Isolamento Autônomo < 12s" },
+          { "layer": "Cegueira Operacional", "legacy": "322d (BR) / 197d (Global)", "petroshield": "12 segundos (SOC Agêntico)" }
+        ],
+        "visual_punch": "DO RISCO SISTÊMICO À ANTIFRAGILIDADE OPERACIONAL"
+      },
+      "beats": [
+        { "t": 0.0, "label": "Header & split-screen Red vs. Emerald matrix" },
+        { "t": 0.5, "label": "Rows 1 & 2 contrast reveal (Terceiros & Dados Sísmicos/XR)" },
+        { "t": 2.5, "label": "Rows 3 & 4 contrast reveal (OT/SCADA & 322d -> 12s)" },
+        { "t": 5.2, "label": "Visual punch seal: DO RISCO SISTÊMICO À ANTIFRAGILIDADE OPERACIONAL" },
+        { "t": 6.4, "label": "Pre-demo transition hold" }
+      ]
+    }
+  ]
+}

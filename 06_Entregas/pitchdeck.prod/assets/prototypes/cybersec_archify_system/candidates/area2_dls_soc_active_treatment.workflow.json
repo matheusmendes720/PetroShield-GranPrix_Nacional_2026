@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Área 2: Sistema Nervoso — Alertas DLP/DLS → Enquadramento SOC & Tratamento Ativo",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "output": "PetroShield-GranPrix_Nacional_2026/design/cybersec_archify_system/renders/area2_dls_soc_active_treatment.html"
+  },
+  "lanes": [
+    { "id": "dls", "label": "Sinapse DLP / DLS" },
+    { "id": "soc", "label": "Enquadramento SOC" },
+    { "id": "active", "label": "Reflexo Ativo", "variant": "exception" },
+    { "id": "closure", "label": "Fechamento & Imunidade" }
+  ],
+  "phases": [
+    { "id": "ingest", "label": "Ingresso DLP", "fromCol": 0, "toCol": 1 },
+    { "id": "enquadramento", "label": "Enquadramento SOC", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "remediation", "label": "Defesa Ativa & Fechamento", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "groups": [
+    { "id": "soc_tiers", "label": "Camadas L1 -> L2 -> L3", "lane": "soc", "fromCol": 1, "toCol": 3, "variant": "emphasis" },
+    { "id": "live_ops", "label": "Contenção ao Vivo & HITL", "lane": "active", "fromCol": 3, "toCol": 4, "variant": "security" },
+    { "id": "close_loop", "label": "Fechamento & Memória", "lane": "closure", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["dls_in", "soc_l1", "soc_l2", "soc_l3", "hitl_tui", "live_treat", "vuln_close", "lessons"],
+  "nodes": [
+    { "id": "dls_in", "lane": "dls", "col": 0, "type": "external", "label": "Roteador DLP/DLS", "sublabel": "da Área 1 (Âmbar)", "width": 152 },
+    { "id": "soc_l1", "lane": "soc", "col": 1, "type": "backend", "label": "Triagem L1", "sublabel": "dedup + prioridade", "width": 144 },
+    { "id": "soc_l2", "lane": "soc", "col": 2, "type": "backend", "label": "Análise L2 SOC", "sublabel": "MITRE + LGPD", "tag": "enquadramento", "width": 152 },
+    { "id": "soc_l3", "lane": "soc", "col": 3, "type": "security", "label": "Plano L3", "sublabel": "seleção playbook", "width": 144 },
+    { "id": "hitl_tui", "lane": "active", "col": 3, "type": "frontend", "label": "Portão HITL TUI", "sublabel": "aprovação humana", "tag": "controle operador", "width": 152 },
+    { "id": "live_treat", "lane": "active", "col": 4, "type": "security", "label": "Tratamento Ativo", "sublabel": "isolar e conter", "width": 160 },
+    { "id": "vuln_close", "lane": "closure", "col": 4, "type": "messagebus", "label": "Fechamento Vuln", "sublabel": "pacote/WAF/patch", "tag": "escudo ativo", "width": 156 },
+    { "id": "lessons", "lane": "closure", "col": 5, "type": "database", "label": "Hunt & Lições", "sublabel": "atualiza memória", "width": 144 }
+  ],
+  "edges": [
+    { "id": "dls-to-l1", "from": "dls_in", "to": "soc_l1", "label": "alerta DLP", "variant": "emphasis" },
+    { "id": "l1-to-l2", "from": "soc_l1", "to": "soc_l2", "variant": "default" },
+    { "id": "l2-to-l3", "from": "soc_l2", "to": "soc_l3", "variant": "default" },
+    { "id": "l3-to-hitl", "from": "soc_l3", "to": "hitl_tui", "label": "aprovar?", "variant": "security" },
+    { "id": "hitl-to-live", "from": "hitl_tui", "to": "live_treat", "label": "aprovado", "variant": "emphasis" },
+    { "id": "live-to-close", "from": "live_treat", "to": "vuln_close", "label": "fechar vuln", "variant": "security" },
+    { "id": "close-to-lessons", "from": "vuln_close", "to": "lessons", "label": "verificar e aprender", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Enquadramento SOC (L1 -> L2 -> L3)",
+      "items": [
+        "Alertas DLP/DLS passam por Triagem L1, Enquadramento L2 (MITRE/LGPD) e Plano L3",
+        "Ações de contenção crítica passam pelo Portão de Aprovação Humana (HITL TUI)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Fechamento Ativo & Imunidade Adaptativa",
+      "items": [
+        "Fechamento Vuln sintetiza regras WAF/pacote e valida o bloqueio em tempo real",
+        "Hunt & Lições retroalimenta o Córtex de Memória Externa da Área 1"
+      ]
+    }
+  ]
+}

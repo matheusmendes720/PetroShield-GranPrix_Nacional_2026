@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "6e071d9d39d362d4a5f276fef23ef2fe229b4768",
+    "sourceKind": "working-tree",
+    "root": "design/cybersec_archify_system/blueprint_artifact1_membranas",
+    "url": "https://github.com/matheusmendes720/PetroShield-GranPrix_Nacional_2026",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "f082a7aa8a7b28c014ad494ee8de16eb50325aa0ddd77c1dd9fcc5d497a0876c"
+  },
+  "grouping": {
+    "depth": 2,
+    "packageBoundaries": true,
+    "groups": []
+  },
+  "excluded": {
+    "roles": [
+      "generated",
+      "test"
+    ],
+    "files": 0
+  },
+  "modules": [
+    {
+      "id": "cortex_memoria",
+      "label": "cortex_memoria",
+      "path": "cortex_memoria",
+      "files": 1,
+      "loc": 17,
+      "fanIn": 1,
+      "fanOut": 1,
+      "instability": 0.5,
+      "entry": [
+        "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts"
+      ]
+    },
+    {
+      "id": "espinha_esqueletica",
+      "label": "espinha_esqueletica",
+      "path": "espinha_esqueletica",
+      "files": 2,
+      "loc": 42,
+      "fanIn": 2,
+      "fanOut": 2,
+      "instability": 0.5,
+      "entry": [
+        "espinha_esqueletica/schema_lineage_spine.ts",
+        "espinha_esqueletica/etl_distill_backbone.ts"
+      ]
+    },
+    {
+      "id": "index",
+      "label": "index.ts",
+      "path": "",
+      "files": 1,
+      "loc": 17,
+      "fanIn": 0,
+      "fanOut": 4,
+      "instability": 1,
+      "entry": [
+        "index.ts"
+      ]
+    },
+    {
+      "id": "membrana_dlp_lgpd",
+      "label": "membrana_dlp_lgpd",
+      "path": "membrana_dlp_lgpd",
+      "files": 2,
+      "loc": 39,
+      "fanIn": 2,
+      "fanOut": 1,
+      "instability": 0.333,
+      "entry": [
+        "membrana_dlp_lgpd/dlp_policy_membrane.ts",
+        "membrana_dlp_lgpd/sensitive_data_classifier.ts"
+      ]
+    },
+    {
+      "id": "membrana_externa",
+      "label": "membrana_externa",
+      "path": "membrana_externa",
+      "files": 2,
+      "loc": 38,
+      "fanIn": 3,
+      "fanOut": 0,
+      "instability": 0,
+      "entry": [
+        "membrana_externa/packet_probe_l3_l7.ts",
+        "membrana_externa/siem_scada_bridge.ts"
+      ]
+    }
+  ],
+  "fileModules": {
+    "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts": "cortex_memoria",
+    "espinha_esqueletica/etl_distill_backbone.ts": "espinha_esqueletica",
+    "espinha_esqueletica/schema_lineage_spine.ts": "espinha_esqueletica",
+    "index.ts": "index",
+    "membrana_dlp_lgpd/dlp_policy_membrane.ts": "membrana_dlp_lgpd",
+    "membrana_dlp_lgpd/sensitive_data_classifier.ts": "membrana_dlp_lgpd",
+    "membrana_externa/packet_probe_l3_l7.ts": "membrana_externa",
+    "membrana_externa/siem_scada_bridge.ts": "membrana_externa"
+  },
+  "edges": [
+    {
+      "from": "cortex_memoria",
+      "to": "espinha_esqueletica",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts",
+          "line": 1,
+          "to": "espinha_esqueletica/schema_lineage_spine.ts"
+        }
+      ]
+    },
+    {
+      "from": "espinha_esqueletica",
+      "to": "membrana_dlp_lgpd",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "espinha_esqueletica/etl_distill_backbone.ts",
+          "line": 3,
+          "to": "membrana_dlp_lgpd/sensitive_data_classifier.ts"
+        },
+        {
+          "file": "espinha_esqueletica/etl_distill_backbone.ts",
+          "line": 4,
+          "to": "membrana_dlp_lgpd/dlp_policy_membrane.ts"
+        }
+      ]
+    },
+    {
+      "from": "espinha_esqueletica",
+      "to": "membrana_externa",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "espinha_esqueletica/etl_distill_backbone.ts",
+          "line": 1,
+          "to": "membrana_externa/packet_probe_l3_l7.ts"
+        },
+        {
+          "file": "espinha_esqueletica/etl_distill_backbone.ts",
+          "line": 2,
+          "to": "membrana_externa/siem_scada_bridge.ts"
+        }
+      ]
+    },
+    {
+      "from": "index",
+      "to": "cortex_memoria",
+      "weight": 1,
+      "kinds": {
+        "eager": 1,
+        "static": 1
+      },
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 7,
+          "to": "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts"
+        }
+      ]
+    },
+    {
+      "from": "index",
+      "to": "espinha_esqueletica",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 5,
+          "to": "espinha_esqueletica/etl_distill_backbone.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 6,
+          "to": "espinha_esqueletica/schema_lineage_spine.ts"
+        }
+      ]
+    },
+    {
+      "from": "index",
+      "to": "membrana_dlp_lgpd",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 3,
+          "to": "membrana_dlp_lgpd/sensitive_data_classifier.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 4,
+          "to": "membrana_dlp_lgpd/dlp_policy_membrane.ts"
+        }
+      ]
+    },
+    {
+      "from": "index",
+      "to": "membrana_externa",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 1,
+          "to": "membrana_externa/packet_probe_l3_l7.ts"
+        },
+        {
+          "file": "index.ts",
+          "line": 2,
+          "to": "membrana_externa/siem_scada_bridge.ts"
+        }
+      ]
+    },
+    {
+      "from": "membrana_dlp_lgpd",
+      "to": "membrana_externa",
+      "weight": 2,
+      "kinds": {
+        "eager": 2,
+        "static": 2
+      },
+      "evidence": [
+        {
+          "file": "membrana_dlp_lgpd/sensitive_data_classifier.ts",
+          "line": 1,
+          "to": "membrana_externa/packet_probe_l3_l7.ts"
+        },
+        {
+          "file": "membrana_dlp_lgpd/sensitive_data_classifier.ts",
+          "line": 2,
+          "to": "membrana_externa/siem_scada_bridge.ts"
+        }
+      ]
+    }
+  ],
+  "unresolved": {
+    "external": 0,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}

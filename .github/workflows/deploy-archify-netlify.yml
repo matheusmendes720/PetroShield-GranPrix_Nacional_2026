@@ -1,0 +1,47 @@
+name: Deploy PetroShield Tech Docs (Netlify)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "design/cybersec_archify_system/**"
+      - "design/pitch_knowledge_graph/**"
+      - "design/_redirects"
+      - "design/netlify.toml"
+      - ".github/workflows/deploy-archify-netlify.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-netlify:
+    name: Publish PetroShield Technical Docs to Netlify
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify required technical artifacts exist
+        run: |
+          test -f design/_redirects
+          test -f design/cybersec_archify_system/index.html
+          test -f design/cybersec_archify_system/renders/constelacao_3d_unificada_ptbr.html
+          test -f design/cybersec_archify_system/renders/area1_data_agentic_classification.html
+          test -f design/cybersec_archify_system/renders/area2_dls_soc_active_treatment.html
+
+      - name: Deploy to Netlify (Production)
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          npx --yes netlify-cli deploy \
+            --prod \
+            --dir="design" \
+            --message="CI/CD Deploy: PetroShield Tech Docs (${{ github.sha }})"

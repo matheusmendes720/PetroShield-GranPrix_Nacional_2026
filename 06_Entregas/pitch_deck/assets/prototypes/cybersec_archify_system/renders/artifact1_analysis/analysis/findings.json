@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "6e071d9d39d362d4a5f276fef23ef2fe229b4768",
+    "sourceKind": "working-tree",
+    "root": "design/cybersec_archify_system/blueprint_artifact1_membranas",
+    "url": "https://github.com/matheusmendes720/PetroShield-GranPrix_Nacional_2026",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "f082a7aa8a7b28c014ad494ee8de16eb50325aa0ddd77c1dd9fcc5d497a0876c"
+  },
+  "rules": [
+    "coupling/import-cycle",
+    "coupling/cycle",
+    "coupling/hub",
+    "coupling/concentration",
+    "coupling/internal-leak",
+    "complexity/function"
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "info": 0,
+    "suppressed": 0
+  },
+  "analysis": {
+    "analyzer": {
+      "name": "@archify/code-analysis",
+      "version": "0.1.0-dev.1"
+    },
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "configDigest": "84c732a1362d2dc09714b5416b0a47b9ea8b8f9c6cfe5e33473d4b4868eb4aac",
+    "ruleVersions": {
+      "complexity/function": 1,
+      "coupling/concentration": 1,
+      "coupling/cycle": 2,
+      "coupling/hub": 1,
+      "coupling/import-cycle": 3,
+      "coupling/internal-leak": 1
+    },
+    "tsProjects": [
+      {
+        "config": null,
+        "optionsDigest": "9167281fd736d5b33fbf5d47ebaf96e43bc05c1e45b269faf80a3020c23a13fd",
+        "files": [
+          "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts",
+          "espinha_esqueletica/etl_distill_backbone.ts",
+          "espinha_esqueletica/schema_lineage_spine.ts",
+          "index.ts",
+          "membrana_dlp_lgpd/dlp_policy_membrane.ts",
+          "membrana_dlp_lgpd/sensitive_data_classifier.ts",
+          "membrana_externa/packet_probe_l3_l7.ts",
+          "membrana_externa/siem_scada_bridge.ts"
+        ],
+        "members": [
+          "cortex_memoria/outer_memory_chroma_qdrant_pgvector.ts",
+          "espinha_esqueletica/etl_distill_backbone.ts",
+          "espinha_esqueletica/schema_lineage_spine.ts",
+          "index.ts",
+          "membrana_dlp_lgpd/dlp_policy_membrane.ts",
+          "membrana_dlp_lgpd/sensitive_data_classifier.ts",
+          "membrana_externa/packet_probe_l3_l7.ts",
+          "membrana_externa/siem_scada_bridge.ts"
+        ],
+        "sdkIndex": 0,
+        "sdkVersion": "5.9.3"
+      }
+    ],
+    "tsSdks": [
+      {
+        "version": "5.9.3",
+        "source": "bundled",
+        "status": "fallback",
+        "packagePath": null
+      }
+    ],
+    "coverage": {
+      "files": 8,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "parseErrors": []
+    }
+  },
+  "diagnostics": []
+}

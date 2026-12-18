@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "6e071d9d39d362d4a5f276fef23ef2fe229b4768",
+    "sourceKind": "working-tree",
+    "root": "design/cybersec_archify_system/blueprint_src",
+    "url": "https://github.com/matheusmendes720/PetroShield-GranPrix_Nacional_2026",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "f64f4f26f3e9a6ce1049c1176d589a6f06a3d5ef9edfdaf10440c80c7192914c"
+  },
+  "rules": [
+    "coupling/import-cycle",
+    "coupling/cycle",
+    "coupling/hub",
+    "coupling/concentration",
+    "coupling/internal-leak",
+    "complexity/function"
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "info": 2,
+    "suppressed": 0
+  },
+  "analysis": {
+    "analyzer": {
+      "name": "@archify/code-analysis",
+      "version": "0.1.0-dev.1"
+    },
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "configDigest": "84c732a1362d2dc09714b5416b0a47b9ea8b8f9c6cfe5e33473d4b4868eb4aac",
+    "ruleVersions": {
+      "complexity/function": 1,
+      "coupling/concentration": 1,
+      "coupling/cycle": 2,
+      "coupling/hub": 1,
+      "coupling/import-cycle": 3,
+      "coupling/internal-leak": 1
+    },
+    "tsProjects": [
+      {
+        "config": null,
+        "optionsDigest": "9167281fd736d5b33fbf5d47ebaf96e43bc05c1e45b269faf80a3020c23a13fd",
+        "files": [
+          "area1_data_architecture/etl_distill_digest.ts",
+          "area1_data_architecture/event_log_ingestor.ts",
+          "area1_data_architecture/llm_reasoning_classifier.ts",
+          "area1_data_architecture/outer_memory_router.ts",
+          "area1_data_architecture/packet_tracer.ts",
+          "area2_soc_active_defense/active_live_treatment.ts",
+          "area2_soc_active_defense/active_vuln_closer.ts",
+          "area2_soc_active_defense/dls_alert_ingestor.ts",
+          "area2_soc_active_defense/recovery_hunt_lessons.ts",
+          "area2_soc_active_defense/soc_enquadramento.ts",
+          "index.ts",
+          "observability_plane/telemetry_hub.ts"
+        ],
+        "members": [
+          "area1_data_architecture/etl_distill_digest.ts",
+          "area1_data_architecture/event_log_ingestor.ts",
+          "area1_data_architecture/llm_reasoning_classifier.ts",
+          "area1_data_architecture/outer_memory_router.ts",
+          "area1_data_architecture/packet_tracer.ts",
+          "area2_soc_active_defense/active_live_treatment.ts",
+          "area2_soc_active_defense/active_vuln_closer.ts",
+          "area2_soc_active_defense/dls_alert_ingestor.ts",
+          "area2_soc_active_defense/recovery_hunt_lessons.ts",
+          "area2_soc_active_defense/soc_enquadramento.ts",
+          "index.ts",
+          "observability_plane/telemetry_hub.ts"
+        ],
+        "sdkIndex": 0,
+        "sdkVersion": "5.9.3"
+      }
+    ],
+    "tsSdks": [
+      {
+        "version": "5.9.3",
+        "source": "bundled",
+        "status": "fallback",
+        "packagePath": null
+      }
+    ],
+    "coverage": {
+      "files": 12,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "parseErrors": []
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "COUP-91451ecce064",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "area1_data_architecture has no entry file: 2 modules import 5 of its 5 files directly (8 imports).",
+      "subject": {
+        "module": "area1_data_architecture"
+      },
+      "evidence": {
+        "entries": [],
+        "entrySource": "none",
+        "internalFiles": [
+          "area1_data_architecture/etl_distill_digest.ts",
+          "area1_data_architecture/event_log_ingestor.ts",
+          "area1_data_architecture/llm_reasoning_classifier.ts",
+          "area1_data_architecture/outer_memory_router.ts",
+          "area1_data_architecture/packet_tracer.ts"
+        ],
+        "moduleFiles": 5,
+        "consumers": [
+          "area2_soc_active_defense",
+          "index"
+        ],
+        "viaEntry": 0,
+        "totalImports": 8,
+        "files": [
+          "area2_soc_active_defense/active_vuln_closer.ts",
+          "area2_soc_active_defense/dls_alert_ingestor.ts",
+          "area2_soc_active_defense/recovery_hunt_lessons.ts",
+          "area2_soc_active_defense/soc_enquadramento.ts",
+          "index.ts"
+        ],
+        "imports": [
+          {
+            "file": "area2_soc_active_defense/active_vuln_closer.ts",
+            "line": 2,
+            "to": "area1_data_architecture/packet_tracer.ts"
+          },
+          {
+            "file": "area2_soc_active_defense/dls_alert_ingestor.ts",
+            "line": 1,
+            "to": "area1_data_architecture/llm_reasoning_classifier.ts"
+          },
+          {
+            "file": "area2_soc_active_defense/recovery_hunt_lessons.ts",
+            "line": 2,
+            "to": "area1_data_architecture/outer_memory_router.ts"
+          },
+          {
+            "file": "area2_soc_active_defense/soc_enquadramento.ts",
+            "line": 2,
+            "to": "area1_data_architecture/outer_memory_router.ts"
+          },
+          {
+            "file": "index.ts",
+            "line": 1,
+            "to": "area1_data_architecture/packet_tracer.ts"
+          },
+          {
+            "file": "index.ts",
+            "line": 5,
+            "to": "area1_data_architecture/event_log_ingestor.ts"
+          },
+          {
+            "file": "index.ts",
+            "line": 10,
+            "to": "area1_data_architecture/etl_distill_digest.ts"
+          },
+          {
+            "file": "index.ts",
+            "line": 11,
+            "to": "area1_data_architecture/llm_reasoning_classifier.ts"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "add an entry file to area1_data_architecture that re-exports what other modules use, and import from it",
+        "if deep imports are the project convention, set rules.coupling.internalLeak.entries or ignore the rule in the analysis config"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "area1_data_architecture/etl_distill_digest.ts",
+          "area1_data_architecture/event_log_ingestor.ts",
+          "area1_data_architecture/llm_reasoning_classifier.ts",
+          "area1_data_architecture/outer_memory_router.ts",
+          "area1_data_architecture/packet_tracer.ts",
+          "area2_soc_active_defense/active_vuln_closer.ts",
+          "area2_soc_active_defense/dls_alert_ingestor.ts",
+          "area2_soc_active_defense/recovery_hunt_lessons.ts",
+          "area2_soc_active_defense/soc_enquadramento.ts",
+          "index.ts"
+        ],
+        "sha256": "d73597ecff6af8f4381907c8013031af19f1b7f4b9de9b32f3fa5479b52d7e38"
+      }
+    },
+    {
+      "id": "COUP-243d6094e193",
+      "code": "coupling/internal-leak",
+      "dimension": "coupling",
+      "severity": "info",
+      "confidence": 1,
+      "message": "area2_soc_active_defense has no entry file: 1 module imports 5 of its 5 files directly (5 imports).",
+      "subject": {
+        "module": "area2_soc_active_defense"
+      },
+      "evidence": {
+        "entries": [],
+        "entrySource": "none",
+        "internalFiles": [
+          "area2_soc_active_defense/active_live_treatment.ts",
+          "area2_soc_active_defense/active_vuln_closer.ts",
+          "area2_soc_active_defense/dls_alert_ingestor.ts",
+          "area2_soc_active_defense/recovery_hunt_lessons.ts",
+          "area2_soc_active_defense/soc_enquadramento.ts"
+        ],
+        "moduleFiles": 5,
+        "consumers": [
+          "index"
+        ],
+        "viaEntry": 0,
+        "totalImports": 5,
+        "files": [
+          "index.ts"
+        ],
+        "imports": [
+          {
+            "file": "index.ts",
+            "line": 12,
+            "to": "area2_soc_active_defense/dls_alert_ingestor.ts"
+          },
+          {
+            "file": "index.ts",
+            "line": 13,
+            "to": "area2_soc_active_defense/soc_enquadramento.ts"
+          },
+          {
+            "file": "index.ts",
+            "line": 14,
+            "to": "area2_soc_active_defense/active_live_treatment.ts"
+          },
+          {
+            "file": "index.ts",
+            "line": 15,
+            "to": "area2_soc_active_defense/active_vuln_closer.ts"
+          },
+          {
+            "file": "index.ts",
+            "line": 16,
+            "to": "area2_soc_active_defense/recovery_hunt_lessons.ts"
+          }
+        ],
+        "threshold": {
+          "minFiles": 3
+        }
+      },
+      "supportedFixes": [
+        "add an entry file to area2_soc_active_defense that re-exports what other modules use, and import from it",
+        "if deep imports are the project convention, set rules.coupling.internalLeak.entries or ignore the rule in the analysis config"
+      ],
+      "evidenceDigest": {
+        "files": [
+          "area2_soc_active_defense/active_live_treatment.ts",
+          "area2_soc_active_defense/active_vuln_closer.ts",
+          "area2_soc_active_defense/dls_alert_ingestor.ts",
+          "area2_soc_active_defense/recovery_hunt_lessons.ts",
+          "area2_soc_active_defense/soc_enquadramento.ts",
+          "index.ts"
+        ],
+        "sha256": "135623e6de0ea02d897503efd28d10c1d9eb017aa95d2f41c0571a0ee57826f6"
+      }
+    }
+  ]
+}

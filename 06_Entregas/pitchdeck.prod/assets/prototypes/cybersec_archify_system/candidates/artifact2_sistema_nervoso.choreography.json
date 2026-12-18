@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "title": "O Sistema Nervoso: Live Colorful Packet Classification (DLP -> SOC -> Active Closing)",
+  "preset": "signal-flow",
+  "views": [
+    {
+      "id": "membranas",
+      "type": "architecture",
+      "input": "area1_data_agentic_classification.architecture.json"
+    },
+    {
+      "id": "nervoso",
+      "type": "workflow",
+      "input": "area2_dls_soc_active_treatment.workflow.json"
+    }
+  ],
+  "steps": [
+    {
+      "view": "membranas",
+      "title": "1. Membrana Externa: Packet Tracing (Cyan #06B6D4)",
+      "body": "Live L3-L7 packets and SIEM/OT logs cross the outer membrane into the ETL Distill & Digest spine.",
+      "focus": ["packet_tracer", "siem_logs", "etl_digest"],
+      "trace": { "edges": ["pkt-to-etl", "siem-to-etl"], "action": "parallel" }
+    },
+    {
+      "view": "membranas",
+      "title": "2. Espinha Esquelética & Córtex de Memória",
+      "body": "Digested telemetry queries self-hosted Chroma, Qdrant, and pgvector while LLM Reasoning Agents classify sensitive-data anomalies.",
+      "focus": ["etl_digest", "outer_memory", "llm_classifier", "dls_handoff"],
+      "trace": { "edges": ["etl-to-llm", "llm-to-dls"], "action": "trace" }
+    },
+    {
+      "view": "nervoso",
+      "title": "3. Sinapse DLP -> L1 Triage (Amber -> Orange)",
+      "body": "DLP alerts fire into the Nervous System: packet classification shifts from Cyan to Amber (DLP Alert) and Orange (L1 Triage).",
+      "focus": ["dls_in", "soc_l1"],
+      "trace": { "edges": ["dls-to-l1"], "action": "trace" }
+    },
+    {
+      "view": "nervoso",
+      "title": "4. Gânglios SOC: Enquadramento MITRE & LGPD (Crimson #EF4444)",
+      "body": "L2 Deep Analysis frames the incident under MITRE ATT&CK and LGPD Art. 48, escalating to L3 Response and the HITL TUI Gate (Violet #8B5CF6).",
+      "focus": ["soc_l2", "soc_l3", "hitl_tui"],
+      "trace": { "edges": ["l1-to-l2", "l2-to-l3", "l3-to-hitl"], "action": "trace" }
+    },
+    {
+      "view": "nervoso",
+      "title": "5. Reflexo Ativo & Fechamento de Vulnerabilidade (Emerald #10B981)",
+      "body": "Active Live Treatment isolates the threat while Active Vuln Closer synthesizes packet/WAF rules and feeds adaptive immunity back into Outer Memory.",
+      "focus": ["live_treat", "vuln_close", "lessons"],
+      "trace": { "edges": ["hitl-to-live", "live-to-close", "close-to-lessons"], "action": "trace" }
+    }
+  ]
+}

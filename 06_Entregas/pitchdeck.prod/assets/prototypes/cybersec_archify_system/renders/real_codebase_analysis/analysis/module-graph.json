@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "de1e639162f0e17d72b741616fd50e5374e0f5bf",
+    "sourceKind": "working-tree",
+    "root": ".",
+    "url": "https://github.com/matheusmendes720/AXE-Guard_Muilti_Agents-Shell.git",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "e2bf9465cf5bc3b403bd4b94dbdf59cb048dc07267596832b66c7a61b5629132"
+  },
+  "grouping": {
+    "depth": 2,
+    "packageBoundaries": true,
+    "groups": []
+  },
+  "excluded": {
+    "roles": [
+      "generated",
+      "test"
+    ],
+    "files": 1
+  },
+  "modules": [
+    {
+      "id": "src",
+      "label": "src",
+      "path": "src",
+      "files": 4,
+      "loc": 788,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "src/main.tsx",
+        "src/App.tsx",
+        "src/simulationData.ts"
+      ]
+    },
+    {
+      "id": "vite-config",
+      "label": "vite.config.ts",
+      "path": "",
+      "files": 1,
+      "loc": 55,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "vite.config.ts"
+      ]
+    }
+  ],
+  "fileModules": {
+    "src/App.tsx": "src",
+    "src/main.tsx": "src",
+    "src/simulationData.ts": "src",
+    "src/types.ts": "src",
+    "vite.config.ts": "vite-config"
+  },
+  "edges": [],
+  "unresolved": {
+    "external": 14,
+    "outside": 0,
+    "unknown": 1,
+    "opaque": 0
+  }
+}

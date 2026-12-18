@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "baseline": null,
+  "comparison": null,
+  "findings": {
+    "COUP-43bf0e2ca285": {
+      "status": "open"
+    },
+    "COUP-7d2b04c5d502": {
+      "status": "open"
+    }
+  },
+  "findingsSha256": "ef354535704209a57e70118154437f3ae50c30cabadb48fc5cbcacbd0db69067"
+}

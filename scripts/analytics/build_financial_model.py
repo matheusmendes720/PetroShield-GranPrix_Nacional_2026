@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import random
 import sys
 from pathlib import Path
 from typing import Any
@@ -809,12 +810,402 @@ def build_dlp_rules() -> list[dict[str, str]]:
     ]
 
 
+def _poisson_sample(rng: random.Random, lam: float) -> int:
+    """Knuth algorithm for deterministic Poisson sampling (stdlib-only)."""
+    limit = math.exp(-lam)
+    k = 0
+    p = 1.0
+    while p > limit:
+        k += 1
+        p *= rng.random()
+    return k - 1
+
+
+def _asset_daily_revenue_map() -> dict[str, dict[str, Any]]:
+    """Estimated daily revenue/outage cost (BRL) per major Petrobras asset."""
+    return {
+        "P-74": {
+            "dailyRevenueAtRiskBRL": 48_000_000,
+            "capacityNote": "~150k bpd Bacia de Campos (produção offshore + perda operacional)",
+            "criticalityWeight": 0.95,
+        },
+        "FPSO_P93": {
+            "dailyRevenueAtRiskBRL": 58_000_000,
+            "capacityNote": "~180k bpd Pré-Sal Bacia de Santos (FPSO alta vazão)",
+            "criticalityWeight": 1.00,
+        },
+        "REPLAN": {
+            "dailyRevenueAtRiskBRL": 36_000_000,
+            "capacityNote": "434k bpd maior refinaria do Brasil (margem refino + parada)",
+            "criticalityWeight": 0.90,
+        },
+        "REDUC": {
+            "dailyRevenueAtRiskBRL": 24_000_000,
+            "capacityNote": "239k bpd refinaria RJ (derivados + lubrificantes + dutos)",
+            "criticalityWeight": 0.85,
+        },
+    }
+
+
+def build_cyber_var_monte_carlo(
+    cost: dict[str, Any], assets: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """Deterministic FAIR-lite Monte Carlo (10,000 iterations, seed=2026)."""
+    rng = random.Random(2026)
+    iterations = 10_000
+
+    # Compound Poisson-Triangular FAIR-lite parameters calibrated to anchor breach (R$ 100M mode)
+    base_lambda = 0.45
+    prot_lambda = round(base_lambda * 0.22, 4)  # 78% frequency reduction via L1-L4 controls
+
+    base_losses: list[float] = []
+    prot_losses: list[float] = []
+
+    for _ in range(iterations):
+        n_base = _poisson_sample(rng, base_lambda)
+        loss_base = 0.0
+        for _ in range(n_base):
+            loss_base += rng.triangular(25_000_000.0, 260_000_000.0, 100_000_000.0)
+        base_losses.append(loss_base)
+
+        n_prot = _poisson_sample(rng, prot_lambda)
+        loss_prot = 0.0
+        for _ in range(n_prot):
+            # 12s MTTD + L7 DLP cuts residual blast radius ~85%
+            loss_prot += rng.triangular(3_500_000.0, 35_000_000.0, 14_000_000.0)
+        prot_losses.append(loss_prot)
+
+    base_losses.sort()
+    prot_losses.sort()
+
+    def _summarize(sorted_vals: list[float]) -> dict[str, Any]:
+        n = len(sorted_vals)
+        ale = round(sum(sorted_vals) / n)
+        median = round(sorted_vals[n // 2])
+        idx_95 = int(0.95 * n) - 1
+        idx_99 = int(0.99 * n) - 1
+        var_95 = round(sorted_vals[idx_95])
+        var_99 = round(sorted_vals[idx_99])
+        tail_95 = sorted_vals[idx_95:]
+        cvar_95 = round(sum(tail_95) / len(tail_95))
+        return {
+            "aleBRL": ale,
+            "aleUSD": to_usd(ale),
+            "medianLossBRL": median,
+            "medianLossUSD": to_usd(median),
+            "var95BRL": var_95,
+            "var95USD": to_usd(var_95),
+            "var99BRL": var_99,
+            "var99USD": to_usd(var_99),
+            "cvar95BRL": cvar_95,
+            "cvar95USD": to_usd(cvar_95),
+        }
+
+    baseline_stats = _summarize(base_losses)
+    protected_stats = _summarize(prot_losses)
+
+    expected_loss_reduction_brl = baseline_stats["aleBRL"] - protected_stats["aleBRL"]
+    expected_loss_reduction_pct = round(
+        (expected_loss_reduction_brl / baseline_stats["aleBRL"]) * 100, 1
+    )
+    var95_reduction_brl = baseline_stats["var95BRL"] - protected_stats["var95BRL"]
+    var95_reduction_pct = round(
+        (var95_reduction_brl / baseline_stats["var95BRL"]) * 100, 1
+    )
+    var99_reduction_brl = baseline_stats["var99BRL"] - protected_stats["var99BRL"]
+    var99_reduction_pct = round(
+        (var99_reduction_brl / baseline_stats["var99BRL"]) * 100, 1
+    )
+
+    annualized_cost_brl = cost["annualizedTcoBRL"]
+    rosi_pct = round(
+        ((expected_loss_reduction_brl - annualized_cost_brl) / annualized_cost_brl) * 100,
+        1,
+    )
+    rosi_multiple = round(expected_loss_reduction_brl / annualized_cost_brl, 2)
+
+    return {
+        "methodology": "FAIR-lite Compound Poisson-Triangular Monte Carlo (stdlib, seed=2026)",
+        "seed": 2026,
+        "iterations": iterations,
+        "assetsCovered": len(assets),
+        "baselineLambda": base_lambda,
+        "protectedLambda": prot_lambda,
+        "baseline": baseline_stats,
+        "protected": protected_stats,
+        "expectedLossReductionBRL": expected_loss_reduction_brl,
+        "expectedLossReductionUSD": to_usd(expected_loss_reduction_brl),
+        "expectedLossReductionPct": expected_loss_reduction_pct,
+        "var95ReductionBRL": var95_reduction_brl,
+        "var95ReductionUSD": to_usd(var95_reduction_brl),
+        "var95ReductionPct": var95_reduction_pct,
+        "var99ReductionBRL": var99_reduction_brl,
+        "var99ReductionUSD": to_usd(var99_reduction_brl),
+        "var99ReductionPct": var99_reduction_pct,
+        "annualizedSecurityCostBRL": annualized_cost_brl,
+        "annualizedSecurityCostUSD": to_usd(annualized_cost_brl),
+        "rosiPct": rosi_pct,
+        "rosiMultiple": rosi_multiple,
+    }
+
+
+def build_breakeven_downtime(
+    cost: dict[str, Any], assets: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """Expresses 3-year TCO and Year-1 cash outlay in equivalent prevented outage hours."""
+    rev_map = _asset_daily_revenue_map()
+    y1_cash = cost["year1TotalCashOutlayBRL"]
+    tco_3y = cost["tco3YearsBRL"]
+
+    per_asset: list[dict[str, Any]] = []
+    total_daily_rev = 0.0
+    weighted_hourly_sum = 0.0
+
+    for asset in assets:
+        aid = asset["id"]
+        meta = rev_map[aid]
+        daily_rev = meta["dailyRevenueAtRiskBRL"]
+        hourly_cost = round(daily_rev / 24.0, 2)
+        be_y1_hrs = round(y1_cash / hourly_cost, 2)
+        be_3y_hrs = round(tco_3y / hourly_cost, 2)
+
+        total_daily_rev += daily_rev
+        weighted_hourly_sum += hourly_cost * daily_rev
+
+        per_asset.append(
+            {
+                "assetId": aid,
+                "name": asset["name"],
+                "dailyRevenueAtRiskBRL": daily_rev,
+                "dailyRevenueAtRiskUSD": to_usd(daily_rev),
+                "hourlyDowntimeCostBRL": hourly_cost,
+                "hourlyDowntimeCostUSD": to_usd(hourly_cost),
+                "breakevenHoursY1": be_y1_hrs,
+                "breakevenMinutesY1": round(be_y1_hrs * 60, 1),
+                "breakevenHours3YTco": be_3y_hrs,
+                "capacityNote": meta["capacityNote"],
+            }
+        )
+
+    portfolio_weighted_hourly_brl = round(weighted_hourly_sum / total_daily_rev, 2)
+    portfolio_total_hourly_brl = round(total_daily_rev / 24.0, 2)
+
+    return {
+        "year1CashOutlayBRL": y1_cash,
+        "tco3YearsBRL": tco_3y,
+        "perAsset": per_asset,
+        "portfolioWeightedAvg": {
+            "hourlyDowntimeCostBRL": portfolio_weighted_hourly_brl,
+            "hourlyDowntimeCostUSD": to_usd(portfolio_weighted_hourly_brl),
+            "breakevenHoursY1": round(y1_cash / portfolio_weighted_hourly_brl, 2),
+            "breakevenHours3YTco": round(tco_3y / portfolio_weighted_hourly_brl, 2),
+        },
+        "portfolioSimultaneousComplex": {
+            "hourlyDowntimeCostBRL": portfolio_total_hourly_brl,
+            "hourlyDowntimeCostUSD": to_usd(portfolio_total_hourly_brl),
+            "breakevenHoursY1": round(y1_cash / portfolio_total_hourly_brl, 2),
+            "breakevenHours3YTco": round(tco_3y / portfolio_total_hourly_brl, 2),
+        },
+    }
+
+
+def build_tco_benchmark_3way(cost: dict[str, Any]) -> dict[str, Any]:
+    """3-year comparative TCO: Status Quo vs Traditional MSSP/COTS vs PetroShield."""
+    petroshield_tco_3y = cost["tco3YearsBRL"]
+    months = HORIZON_YEARS * 12
+
+    options = [
+        {
+            "id": "status_quo",
+            "label": "Status Quo (SIEM Legado + SOC Manual L1/L2 + XR Sem Monitoramento)",
+            "tco3YearsBRL": 90_000_000,
+            "tco3YearsUSD": to_usd(90_000_000),
+            "annualizedTcoBRL": 30_000_000,
+            "socFteCount": 12,
+            "socFteHoursPerMonth": 1_920,
+            "mitigatedAlertsPerMonth": 1_800,
+            "mttdLabel": "197–322 dias",
+            "xrOtCoverage": "Sem cobertura XR wearables nem DLP L7 O&G",
+        },
+        {
+            "id": "traditional_mssp_cots",
+            "label": "Suíte Enterprise MSSP / COTS Tradicional (Defender P2 + Sentinel + MSSP)",
+            "tco3YearsBRL": 45_000_000,
+            "tco3YearsUSD": to_usd(45_000_000),
+            "annualizedTcoBRL": 15_000_000,
+            "socFteCount": 6,
+            "socFteHoursPerMonth": 960,
+            "mitigatedAlertsPerMonth": 3_200,
+            "mttdLabel": "14–45 dias",
+            "xrOtCoverage": "Parcial (sem proxy semântico sísmico/SCADA nem binding TPM XR)",
+        },
+        {
+            "id": "petroshield",
+            "label": "PetroShield / AxeGuard (Camadas L1–L4 + SOC Agêntico)",
+            "tco3YearsBRL": petroshield_tco_3y,
+            "tco3YearsUSD": to_usd(petroshield_tco_3y),
+            "annualizedTcoBRL": cost["annualizedTcoBRL"],
+            "socFteCount": 2,
+            "socFteHoursPerMonth": 320,
+            "mitigatedAlertsPerMonth": 4_800,
+            "mttdLabel": "12 segundos",
+            "xrOtCoverage": "Completa (MDM Kiosk + OAuth2/TPM + DLP L7 + SOC Agêntico 24/7)",
+        },
+    ]
+
+    for opt in options:
+        total_alerts_3y = opt["mitigatedAlertsPerMonth"] * months
+        cpa_brl = round(opt["tco3YearsBRL"] / total_alerts_3y, 2)
+        opt["totalMitigatedAlerts3Y"] = total_alerts_3y
+        opt["costPerMitigatedAlertBRL"] = cpa_brl
+        opt["costPerMitigatedAlertUSD"] = to_usd(cpa_brl)
+
+    sq, mssp, ps = options[0], options[1], options[2]
+    avoidance_vs_sq = sq["tco3YearsBRL"] - ps["tco3YearsBRL"]
+    avoidance_vs_mssp = mssp["tco3YearsBRL"] - ps["tco3YearsBRL"]
+
+    return {
+        "horizonYears": HORIZON_YEARS,
+        "options": options,
+        "summary": {
+            "netCostAvoidanceVsStatusQuoBRL": avoidance_vs_sq,
+            "netCostAvoidanceVsStatusQuoUSD": to_usd(avoidance_vs_sq),
+            "netCostAvoidanceVsStatusQuoPct": round(
+                (avoidance_vs_sq / sq["tco3YearsBRL"]) * 100, 1
+            ),
+            "netCostAvoidanceVsMsspBRL": avoidance_vs_mssp,
+            "netCostAvoidanceVsMsspUSD": to_usd(avoidance_vs_mssp),
+            "netCostAvoidanceVsMsspPct": round(
+                (avoidance_vs_mssp / mssp["tco3YearsBRL"]) * 100, 1
+            ),
+            "fteHoursSavedPerMonthVsStatusQuo": sq["socFteHoursPerMonth"]
+            - ps["socFteHoursPerMonth"],
+            "fteHoursSavedPerMonthVsMssp": mssp["socFteHoursPerMonth"]
+            - ps["socFteHoursPerMonth"],
+            "costPerMitigatedAlertReductionVsStatusQuoPct": round(
+                (1 - ps["costPerMitigatedAlertBRL"] / sq["costPerMitigatedAlertBRL"])
+                * 100,
+                1,
+            ),
+            "costPerMitigatedAlertReductionVsMsspPct": round(
+                (1 - ps["costPerMitigatedAlertBRL"] / mssp["costPerMitigatedAlertBRL"])
+                * 100,
+                1,
+            ),
+        },
+    }
+
+
+def build_vendor_capital_exposure(
+    vendors: list[dict[str, Any]], assets: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """Links vendor risk scores & access levels to asset daily revenue/criticality."""
+    rev_map = _asset_daily_revenue_map()
+    asset_lookup = {a["id"]: a for a in assets}
+
+    # Mapping of vendor -> primary exposed asset, blast-radius multiplier (days eq.), and post-control residual risk
+    vendor_profile: dict[str, dict[str, Any]] = {
+        "SA_EXPLORATION": {
+            "primaryAssetId": "P-74",
+            "blastRadiusDays": 2.2,
+            "residualRiskScore": 14,
+            "controlsApplied": "OAuth2+TPM + Revogação VPN Legada + Proxy DLP L7 Sísmica",
+        },
+        "OCEANICA_ENG": {
+            "primaryAssetId": "FPSO_P93",
+            "blastRadiusDays": 2.5,
+            "residualRiskScore": 16,
+            "controlsApplied": "MDM Kiosk XR + Bloqueio Proxy Reverso + VNet Enclave",
+        },
+        "OCEANPACT": {
+            "primaryAssetId": "FPSO_P93",
+            "blastRadiusDays": 1.8,
+            "residualRiskScore": 15,
+            "controlsApplied": "Tokens Curta Duração TPM + Microsegmentação VSAT",
+        },
+        "SUBSEA_7": {
+            "primaryAssetId": "REPLAN",
+            "blastRadiusDays": 1.6,
+            "residualRiskScore": 12,
+            "controlsApplied": "Proxy DLP L7 CAD/3D + Enclave Privado Azure",
+        },
+        "VALARIS": {
+            "primaryAssetId": "REDUC",
+            "blastRadiusDays": 1.2,
+            "residualRiskScore": 10,
+            "controlsApplied": "Compliance Ativo (MDM + OAuth2/TPM) + Monitoramento SOC 12s",
+        },
+    }
+
+    rows: list[dict[str, Any]] = []
+    total_before = 0
+    total_after = 0
+
+    for v in vendors:
+        vid = v["id"]
+        prof = vendor_profile[vid]
+        aid = prof["primaryAssetId"]
+        asset_rev = rev_map[aid]["dailyRevenueAtRiskBRL"]
+        crit = rev_map[aid]["criticalityWeight"]
+        blast_days = prof["blastRadiusDays"]
+
+        exposure_before = round(asset_rev * blast_days * crit * (v["riskScore"] / 100.0))
+        exposure_after = round(
+            asset_rev * blast_days * crit * (prof["residualRiskScore"] / 100.0)
+        )
+        reduction_brl = exposure_before - exposure_after
+        reduction_pct = round((reduction_brl / exposure_before) * 100, 1)
+
+        total_before += exposure_before
+        total_after += exposure_after
+
+        rows.append(
+            {
+                "vendorId": vid,
+                "vendorName": v["name"],
+                "accessLevel": v["accessLevel"],
+                "primaryAssetId": aid,
+                "primaryAssetName": asset_lookup[aid]["name"],
+                "riskScoreBefore": v["riskScore"],
+                "riskScoreAfter": prof["residualRiskScore"],
+                "exposureBeforeBRL": exposure_before,
+                "exposureBeforeUSD": to_usd(exposure_before),
+                "exposureAfterBRL": exposure_after,
+                "exposureAfterUSD": to_usd(exposure_after),
+                "exposureReductionBRL": reduction_brl,
+                "exposureReductionUSD": to_usd(reduction_brl),
+                "exposureReductionPct": reduction_pct,
+                "controlsApplied": prof["controlsApplied"],
+            }
+        )
+
+    total_reduction = total_before - total_after
+    total_reduction_pct = round((total_reduction / total_before) * 100, 1)
+
+    return {
+        "totalExposureBeforeBRL": total_before,
+        "totalExposureBeforeUSD": to_usd(total_before),
+        "totalExposureAfterBRL": total_after,
+        "totalExposureAfterUSD": to_usd(total_after),
+        "totalExposureReductionBRL": total_reduction,
+        "totalExposureReductionUSD": to_usd(total_reduction),
+        "totalExposureReductionPct": total_reduction_pct,
+        "vendors": rows,
+    }
+
+
 def build_model() -> dict[str, Any]:
     cost = build_cost_structure()
     telemetry = build_telemetry_unit_economics(cost)
     scenarios = build_scenarios(cost)
     sensitivity = build_sensitivity_2d(cost)
     series = build_monthly_series_36m(cost, telemetry, scenarios)
+    vendors = build_petrobras_vendors()
+    assets = build_petrobras_assets()
+    cyber_var = build_cyber_var_monte_carlo(cost, assets)
+    breakeven_downtime = build_breakeven_downtime(cost, assets)
+    tco_benchmark_3way = build_tco_benchmark_3way(cost)
+    vendor_capital_exposure = build_vendor_capital_exposure(vendors, assets)
 
     exfil_gb_h = round(90.0 / 72.0, 2)
     global_mttd_days = 197
@@ -856,8 +1247,12 @@ def build_model() -> dict[str, Any]:
         "sensitivity2D": sensitivity,
         "monthlySeries36m": series,
         "historicalBreaches": build_historical_breaches(),
-        "petrobrasVendors": build_petrobras_vendors(),
-        "petrobrasAssets": build_petrobras_assets(),
+        "petrobrasVendors": vendors,
+        "petrobrasAssets": assets,
+        "cyberVarMonteCarlo": cyber_var,
+        "breakevenDowntime": breakeven_downtime,
+        "tcoBenchmark3Way": tco_benchmark_3way,
+        "vendorCapitalExposure": vendor_capital_exposure,
         "citations": build_citations(),
         "dlpRules": build_dlp_rules(),
     }
@@ -868,6 +1263,10 @@ def verify_model(model: dict[str, Any]) -> None:
     opp = model["opportunityCost"]
     base = model["scenarios"]["base"]
     tel = model["telemetryUnitEconomics"]
+    cvar = model["cyberVarMonteCarlo"]
+    bd = model["breakevenDowntime"]
+    tco3 = model["tcoBenchmark3Way"]
+    vce = model["vendorCapitalExposure"]
 
     assert cost["tco3YearsBRL"] == 18_861_856, f"Unexpected TCO: {cost['tco3YearsBRL']}"
     assert base["eal3YearsBRL"] == 120_000_000, f"Unexpected EAL 3Y: {base['eal3YearsBRL']}"
@@ -883,6 +1282,27 @@ def verify_model(model: dict[str, Any]) -> None:
     assert len(model["historicalBreaches"]) == 7
     assert len(model["petrobrasVendors"]) == 5
     assert len(model["petrobrasAssets"]) == 4
+
+    # New section invariants
+    assert cvar["iterations"] == 10_000 and cvar["seed"] == 2026
+    assert cvar["baseline"]["aleBRL"] > cvar["protected"]["aleBRL"] > 0
+    assert cvar["baseline"]["var99BRL"] >= cvar["baseline"]["var95BRL"] > 0
+    assert cvar["protected"]["var99BRL"] >= cvar["protected"]["var95BRL"] >= 0
+    assert cvar["expectedLossReductionPct"] > 90.0
+    assert cvar["rosiPct"] > 500.0
+
+    assert len(bd["perAsset"]) == 4
+    assert bd["portfolioWeightedAvg"]["breakevenHoursY1"] > 0
+    assert bd["portfolioWeightedAvg"]["breakevenHours3YTco"] > bd["portfolioWeightedAvg"]["breakevenHoursY1"]
+
+    assert len(tco3["options"]) == 3
+    assert tco3["summary"]["netCostAvoidanceVsStatusQuoBRL"] == 90_000_000 - 18_861_856
+    assert tco3["summary"]["netCostAvoidanceVsMsspBRL"] == 45_000_000 - 18_861_856
+    assert tco3["summary"]["fteHoursSavedPerMonthVsStatusQuo"] == 1_600
+
+    assert len(vce["vendors"]) == 5
+    assert vce["totalExposureBeforeBRL"] > vce["totalExposureAfterBRL"] > 0
+    assert vce["totalExposureReductionPct"] > 75.0
 
 
 def main() -> int:
@@ -911,7 +1331,16 @@ def main() -> int:
     print(f"Exposure ROI (Y1)  : {opp['exposureRoiY1']}x (~47x)")
     print(f"Exposure Window    : Global {opp['globalExposureWindowTB']} TB | BR {opp['brazilExposureWindowTB']} TB -> AxeGuard {opp['axeguardExposureWindowMB']} MB")
     print(f"Telemetry Volume   : {tel['combinedThroughput']['monthlyTB']} TB/mo ({tel['combinedThroughput']['annualTB']} TB/yr) across {tel['xrFleetTotalUnits']} XR + 4 OT sectors")
+    cvar = model["cyberVarMonteCarlo"]
+    bd = model["breakevenDowntime"]
+    tco3 = model["tcoBenchmark3Way"]
+    vce = model["vendorCapitalExposure"]
+
     print(f"Cost per TB (Y1)   : R$ {tel['unitEconomics']['axeguardCostPerTbBRL']:,.2f}/TB vs Legacy R$ {tel['unitEconomics']['legacySiemCostPerTbBRL']:,.2f}/TB (-{tel['unitEconomics']['costPerTbReductionPct']}%)")
+    print(f"Cyber-VaR (95/99%) : Base R$ {cvar['baseline']['var95BRL']:,.0f} / R$ {cvar['baseline']['var99BRL']:,.0f} -> Prot R$ {cvar['protected']['var95BRL']:,.0f} / R$ {cvar['protected']['var99BRL']:,.0f} | ROSI: {cvar['rosiPct']}% ({cvar['rosiMultiple']}x)")
+    print(f"Breakeven Downtime : Portfolio Avg Y1 {bd['portfolioWeightedAvg']['breakevenHoursY1']}h | 3Y TCO {bd['portfolioWeightedAvg']['breakevenHours3YTco']}h")
+    print(f"3-Way TCO Savings  : vs Status Quo R$ {tco3['summary']['netCostAvoidanceVsStatusQuoBRL']:,.0f} (-{tco3['summary']['netCostAvoidanceVsStatusQuoPct']}%) | vs MSSP R$ {tco3['summary']['netCostAvoidanceVsMsspBRL']:,.0f} (-{tco3['summary']['netCostAvoidanceVsMsspPct']}%)")
+    print(f"Vendor Exposure    : R$ {vce['totalExposureBeforeBRL']:,.0f} -> R$ {vce['totalExposureAfterBRL']:,.0f} (-{vce['totalExposureReductionPct']}%)")
     if args.verify:
         print("Verification       : ALL ASSERTIONS PASSED")
     return 0

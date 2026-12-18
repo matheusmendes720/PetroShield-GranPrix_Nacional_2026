@@ -1,0 +1,8 @@
+{
+  "name": "petroshield-archify-obsidian-sync",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "lz-string": "^1.5.0"
+  }
+}

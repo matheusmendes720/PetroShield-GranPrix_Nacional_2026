@@ -1,0 +1,2043 @@
+{
+  "nodes": [
+    {
+      "id": "group-m3",
+      "type": "group",
+      "x": -40,
+      "y": -60,
+      "width": 10480,
+      "height": 1000,
+      "color": "6",
+      "label": "RAIA 1 · PITCH 3 MIN (10 SLIDES · PALCO RÁPIDO)"
+    },
+    {
+      "id": "m3-s01-top",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 460,
+      "height": 175,
+      "color": "6",
+      "text": "### Slide 01 · Abertura · Hook\n**197 DIAS PARA DESCOBRIR. 12 SEGUNDOS PARA BLOQUEAR.**\n\n*Visual:* Contador gigante 197d (BR 322d) → 12s AxeGuard"
+    },
+    {
+      "id": "m3-s01-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_01.png",
+      "x": 0,
+      "y": 195,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m3-s01-bot",
+      "type": "text",
+      "x": 0,
+      "y": 475,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M3 · Slide 01)\n“Cento e noventa e sete dias. Esse é o tempo médio global para descobrir uma invasão — no Brasil, trezentos e vinte e dois dias. Tempo de sobra para um atacante sugar 5,9 terabytes sem ninguém notar.”"
+    },
+    {
+      "id": "m3-s02-top",
+      "type": "text",
+      "x": 520,
+      "y": 0,
+      "width": 460,
+      "height": 175,
+      "color": "6",
+      "text": "### Slide 02 · Problema · Supply Chain\n**62% DOS ATAQUES EM O&G ENTRAM POR FORNECEDORES**\n\n*Visual:* Cards: NotPetya $10B, Colonial 6d, SolarWinds $100M + BR (Petrobras, OceanPact, Oceânica)"
+    },
+    {
+      "id": "m3-s02-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_02.png",
+      "x": 520,
+      "y": 195,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m3-s02-bot",
+      "type": "text",
+      "x": 520,
+      "y": 475,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M3 · Slide 02)\n“No setor de energia, 62% das violações entram por um fornecedor legítimo. Foi assim no NotPetya (US$ 10B), SolarWinds (US$ 100M) e Colonial Pipeline (6 dias via VPN sem MFA). No Brasil, OceanPact e Oceânica enfrentam o mesmo vetor.”"
+    },
+    {
+      "id": "m3-s04-top",
+      "type": "text",
+      "x": 1560,
+      "y": 0,
+      "width": 460,
+      "height": 175,
+      "color": "6",
+      "text": "### Slide 04 · Caso-Âncora + XR\n**BACIA DE CAMPOS & O PARADOXO XR**\n\n*Visual:* Timeline 90 GB/72h ($15–25M) + Infográfico cyberattack_anatomy_mobile_xrvr.jpg"
+    },
+    {
+      "id": "m3-s04-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_04.png",
+      "x": 1560,
+      "y": 195,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m3-s04-bot",
+      "type": "text",
+      "x": 1560,
+      "y": 475,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M3 · Slide 04)\n“Em nov/2025, na Bacia de Campos, o grupo Everest invadiu a SA Exploration com uma senha de VPN compartilhada e exfiltrou 90 GB do pré-sal em 72h (US$ 15–25M). Com óculos XR em plataforma, multiplicamos essa superfície.”"
+    },
+    {
+      "id": "m3-s05-top",
+      "type": "text",
+      "x": 2080,
+      "y": 0,
+      "width": 460,
+      "height": 175,
+      "color": "6",
+      "text": "### Slide 05 · Respiro 1 · Vídeo Vertical\n**DO MAR À SEDE: PETROSHIELD EM 75s / 3m**\n\n*Visual:* Player Vídeo Vertical 9:16 + TOC Animado (8 takes sincronizados)"
+    },
+    {
+      "id": "m3-s05-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_05.png",
+      "x": 2080,
+      "y": 195,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m3-s05-bot",
+      "type": "text",
+      "x": 2080,
+      "y": 475,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M3 · Slide 05)\n“Antes de abrir nossos sistemas ao vivo, vejam em um minuto como o PetroShield fecha essas brechas.” → [PLAY VÍDEO VERTICAL]"
+    },
+    {
+      "id": "m3-s07-top",
+      "type": "text",
+      "x": 3120,
+      "y": 0,
+      "width": 460,
+      "height": 175,
+      "color": "6",
+      "text": "### Slide 07 · LIVE DEMO 01 · SOC-sys\n**AO VIVO: SOC-SYS · TELEMETRIA & ENTROPIA**\n\n*Visual:* Iframe direto: petroshield-hub.netlify.app/soc-sys/ (sem Home do Hub)"
+    },
+    {
+      "id": "m3-s07-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_07.png",
+      "x": 3120,
+      "y": 195,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m3-s07-bot",
+      "type": "text",
+      "x": 3120,
+      "y": 475,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M3 · Slide 07)\n“Aqui no SOC-sys — nosso Centro de Operações de Segurança — enxergamos a telemetria em tempo real, matando o ponto cego de 322 dias.”"
+    },
+    {
+      "id": "m3-s08-top",
+      "type": "text",
+      "x": 3640,
+      "y": 0,
+      "width": 460,
+      "height": 175,
+      "color": "6",
+      "text": "### Slide 08 · Arquitetura SOC + DLP\n**ARQUITETURA INTEGRADA: SOC AGÊNTICO + DLP L7**\n\n*Visual:* Infográfico agentic_dlp_soc_infographic_ptbr_v2_colorful_final.jpg"
+    },
+    {
+      "id": "m3-s08-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_08.png",
+      "x": 3640,
+      "y": 195,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m3-s08-bot",
+      "type": "text",
+      "x": 3640,
+      "y": 475,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M3 · Slide 08)\n“Por baixo do capô: MDM trava o óculos, QR Code + chip TPM prende a identidade ao hardware, e nosso Proxy DLP mascara segredos antes da IA privada.”"
+    },
+    {
+      "id": "m3-s09-top",
+      "type": "text",
+      "x": 4160,
+      "y": 0,
+      "width": 460,
+      "height": 175,
+      "color": "6",
+      "text": "### Slide 09 · LIVE DEMO 02 · AXE-Guard\n**AO VIVO: AXE-GUARD · 6 AGENTES AUTÔNOMOS**\n\n*Visual:* Iframe direto: petroshield-hub.netlify.app/axe-guard/"
+    },
+    {
+      "id": "m3-s09-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_09.png",
+      "x": 4160,
+      "y": 195,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m3-s09-bot",
+      "type": "text",
+      "x": 4160,
+      "y": 475,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M3 · Slide 09)\n“No AXE-Guard, agentes autônomos isolam redes industriais SCADA — que controlam válvulas e turbinas — em doze segundos.”"
+    },
+    {
+      "id": "m3-s11-top",
+      "type": "text",
+      "x": 5200,
+      "y": 0,
+      "width": 460,
+      "height": 175,
+      "color": "6",
+      "text": "### Slide 11 · LIVE DEMO 03 · Finance\n**AO VIVO: FINANCE-CYBERSEC · ZERO MOCK**\n\n*Visual:* Iframe direto: petroshield-hub.netlify.app/petroshield-finance/"
+    },
+    {
+      "id": "m3-s11-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_11.png",
+      "x": 5200,
+      "y": 195,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m3-s11-bot",
+      "type": "text",
+      "x": 5200,
+      "y": 475,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M3 · Slide 11)\n“E no Finance-CyberSec, com zero dados mockados: digito um segredo da Plataforma P-74, o proxy mascara na hora e atualiza o risco evitado.”"
+    },
+    {
+      "id": "m3-s14-top",
+      "type": "text",
+      "x": 6760,
+      "y": 0,
+      "width": 460,
+      "height": 175,
+      "color": "6",
+      "text": "### Slide 14 · Viabilidade · CFO SSOT\n**VIABILIDADE ECONÔMICA: ROI 6,4× · VPL R$ 80,55M**\n\n*Visual:* Infográfico viabilidade_economica_financeira.jpg + KPIs SSOT (SEM 47×!)"
+    },
+    {
+      "id": "m3-s14-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_14.png",
+      "x": 6760,
+      "y": 195,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m3-s14-bot",
+      "type": "text",
+      "x": 6760,
+      "y": 475,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M3 · Slide 14)\n“Para 180 óculos XR e 4 zonas críticas, processamos 43,92 TB/mês a R$ 9,5k/TB (-83% vs SIEM). TCO 3 anos: R$ 18,86M contra R$ 120M evitados → VPL R$ 80,55M, ROI 6,4× e payback em 2,3 meses.”"
+    },
+    {
+      "id": "m3-s16-top",
+      "type": "text",
+      "x": 7800,
+      "y": 0,
+      "width": 460,
+      "height": 175,
+      "color": "6",
+      "text": "### Slide 16 · CTA + Respiro 2 · Vídeo 2m\n**47× DE RETORNO SOBRE EXPOSIÇÃO · PILOTO 90 DIAS**\n\n*Visual:* ROI Exposição 47× (separado do 6,4×) + Player Vídeo Final 2:00 min"
+    },
+    {
+      "id": "m3-s16-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_16.png",
+      "x": 7800,
+      "y": 195,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m3-s16-bot",
+      "type": "text",
+      "x": 7800,
+      "y": 475,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M3 · Slide 16)\n“Olhando a exposição anual do 1º ano, são 47× de retorno — piloto em 90 dias e zero lock-in. De 197 dias para 12 segundos. Assistam agora à operação completa.” → [PLAY VÍDEO 2:00]"
+    },
+    {
+      "id": "group-m5",
+      "type": "group",
+      "x": -40,
+      "y": 1000,
+      "width": 10480,
+      "height": 1000,
+      "color": "5",
+      "label": "RAIA 2 · PITCH 5 MIN (13 SLIDES · BANCA PADRÃO)"
+    },
+    {
+      "id": "m5-s01-top",
+      "type": "text",
+      "x": 0,
+      "y": 1060,
+      "width": 460,
+      "height": 175,
+      "color": "5",
+      "text": "### Slide 01 · Abertura · Hook\n**197 DIAS PARA DESCOBRIR. 12 SEGUNDOS PARA BLOQUEAR.**\n\n*Visual:* Contador gigante 197d (BR 322d) → 12s AxeGuard"
+    },
+    {
+      "id": "m5-s01-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_01.png",
+      "x": 0,
+      "y": 1255,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m5-s01-bot",
+      "type": "text",
+      "x": 0,
+      "y": 1535,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M5 · Slide 01)\n“Cento e noventa e sete dias. Segundo a IBM, esse é o tempo médio global para descobrir uma invasão. No Brasil, trezentos e vinte e dois dias. Enquanto o relógio corre no escuro, o invasor já exfiltrou 5,9 TB sem disparar alarme.”"
+    },
+    {
+      "id": "m5-s02-top",
+      "type": "text",
+      "x": 520,
+      "y": 1060,
+      "width": 460,
+      "height": 175,
+      "color": "5",
+      "text": "### Slide 02 · Problema · Supply Chain\n**62% DOS ATAQUES EM O&G ENTRAM POR FORNECEDORES**\n\n*Visual:* Cards: NotPetya $10B, Colonial 6d, SolarWinds $100M + BR (Petrobras, OceanPact, Oceânica)"
+    },
+    {
+      "id": "m5-s02-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_02.png",
+      "x": 520,
+      "y": 1255,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m5-s02-bot",
+      "type": "text",
+      "x": 520,
+      "y": 1535,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M5 · Slide 02)\n“62% das violações em O&G entram por fornecedor confiável: Sandworm/NotPetya (US$ 10B), APT29/SolarWinds (US$ 100M), Norsk Hydro (US$ 70M) e DarkSide/Colonial Pipeline (6 dias via VPN sem MFA). No Brasil, OceanPact e Oceânica operam sob os mesmos vetores.”"
+    },
+    {
+      "id": "m5-s03-top",
+      "type": "text",
+      "x": 1040,
+      "y": 1060,
+      "width": 460,
+      "height": 175,
+      "color": "5",
+      "text": "### Slide 03 · Transição 1 · 5 Vetores\n**5 SUPERFÍCIES DE ATAQUE CONVERGENTES**\n\n*Visual:* 5 cards limpos: Supply Chain, Endpoint XR, OAuth, Proxy L7, Paralisia SOC"
+    },
+    {
+      "id": "m5-s03-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_03.png",
+      "x": 1040,
+      "y": 1255,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m5-s03-bot",
+      "type": "text",
+      "x": 1040,
+      "y": 1535,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M5 · Slide 03)\n“Mapeamos 5 superfícies de ataque convergentes: 1. Supply Chain · 2. Endpoint XR · 3. Roubo OAuth · 4. Proxy Camada 7 · 5. Paralisia do SOC.”"
+    },
+    {
+      "id": "m5-s04-top",
+      "type": "text",
+      "x": 1560,
+      "y": 1060,
+      "width": 460,
+      "height": 175,
+      "color": "5",
+      "text": "### Slide 04 · Caso-Âncora + XR\n**BACIA DE CAMPOS & O PARADOXO XR**\n\n*Visual:* Timeline 90 GB/72h ($15–25M) + Infográfico cyberattack_anatomy_mobile_xrvr.jpg"
+    },
+    {
+      "id": "m5-s04-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_04.png",
+      "x": 1560,
+      "y": 1255,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m5-s04-bot",
+      "type": "text",
+      "x": 1560,
+      "y": 1535,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M5 · Slide 04)\n“Em nov/2025 na Bacia de Campos, o Everest comprometeu a SA Exploration, achou a senha da VPN em texto claro e vazou 90 GB via DNS-over-HTTPS (US$ 15–25M). Com 180 óculos XR em campo, esse risco multiplica.”"
+    },
+    {
+      "id": "m5-s05-top",
+      "type": "text",
+      "x": 2080,
+      "y": 1060,
+      "width": 460,
+      "height": 175,
+      "color": "5",
+      "text": "### Slide 05 · Respiro 1 · Vídeo Vertical\n**DO MAR À SEDE: PETROSHIELD EM 75s / 3m**\n\n*Visual:* Player Vídeo Vertical 9:16 + TOC Animado (8 takes sincronizados)"
+    },
+    {
+      "id": "m5-s05-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_05.png",
+      "x": 2080,
+      "y": 1255,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m5-s05-bot",
+      "type": "text",
+      "x": 2080,
+      "y": 1535,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M5 · Slide 05)\n“Para mostrar como o PetroShield resolve isso do físico ao virtual, assistam a este resumo antes de entrarmos nos sistemas ao vivo.” → [PLAY VÍDEO VERTICAL]"
+    },
+    {
+      "id": "m5-s06-top",
+      "type": "text",
+      "x": 2600,
+      "y": 1060,
+      "width": 460,
+      "height": 175,
+      "color": "5",
+      "text": "### Slide 06 · SOC Intro · Infográficos\n**O QUE É UM SOC 24/7 — FECHANDO O PONTO CEGO**\n\n*Visual:* Infográficos soc_primer_analyst_247.jpg + aba soc_admin_panel.jpg"
+    },
+    {
+      "id": "m5-s06-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_06.png",
+      "x": 2600,
+      "y": 1255,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m5-s06-bot",
+      "type": "text",
+      "x": 2600,
+      "y": 1535,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M5 · Slide 06)\n“Um SOC 24/7 é a torre de controle de segurança. O gargalo tradicional é triagem manual tardia.”"
+    },
+    {
+      "id": "m5-s07-top",
+      "type": "text",
+      "x": 3120,
+      "y": 1060,
+      "width": 460,
+      "height": 175,
+      "color": "5",
+      "text": "### Slide 07 · LIVE DEMO 01 · SOC-sys\n**AO VIVO: SOC-SYS · TELEMETRIA & ENTROPIA**\n\n*Visual:* Iframe direto: petroshield-hub.netlify.app/soc-sys/ (sem Home do Hub)"
+    },
+    {
+      "id": "m5-s07-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_07.png",
+      "x": 3120,
+      "y": 1255,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m5-s07-bot",
+      "type": "text",
+      "x": 3120,
+      "y": 1535,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M5 · Slide 07)\n“Aqui no SOC-sys ao vivo: monitoramento contínuo de entropia de pacotes e anomalias antes que o primeiro gigabyte saia da planta.”"
+    },
+    {
+      "id": "m5-s08-top",
+      "type": "text",
+      "x": 3640,
+      "y": 1060,
+      "width": 460,
+      "height": 175,
+      "color": "5",
+      "text": "### Slide 08 · Arquitetura SOC + DLP\n**ARQUITETURA INTEGRADA: SOC AGÊNTICO + DLP L7**\n\n*Visual:* Infográfico agentic_dlp_soc_infographic_ptbr_v2_colorful_final.jpg"
+    },
+    {
+      "id": "m5-s08-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_08.png",
+      "x": 3640,
+      "y": 1255,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m5-s08-bot",
+      "type": "text",
+      "x": 3640,
+      "y": 1535,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M5 · Slide 08)\n“4 camadas COTS prontas de mercado em 90 dias: MDM modo quiosque → QR Code + chip TPM 2.0 → Proxy DLP L7 em 14ms → Enclave Privado + SOC Agêntico.”"
+    },
+    {
+      "id": "m5-s09-top",
+      "type": "text",
+      "x": 4160,
+      "y": 1060,
+      "width": 460,
+      "height": 175,
+      "color": "5",
+      "text": "### Slide 09 · LIVE DEMO 02 · AXE-Guard\n**AO VIVO: AXE-GUARD · 6 AGENTES AUTÔNOMOS**\n\n*Visual:* Iframe direto: petroshield-hub.netlify.app/axe-guard/"
+    },
+    {
+      "id": "m5-s09-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_09.png",
+      "x": 4160,
+      "y": 1255,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m5-s09-bot",
+      "type": "text",
+      "x": 4160,
+      "y": 1535,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M5 · Slide 09)\n“No AXE-Guard ao vivo: 6 agentes autônomos em LangGraph cruzando MITRE ATT&CK para isolar redes OT/SCADA em 12 segundos.”"
+    },
+    {
+      "id": "m5-s11-top",
+      "type": "text",
+      "x": 5200,
+      "y": 1060,
+      "width": 460,
+      "height": 175,
+      "color": "5",
+      "text": "### Slide 11 · LIVE DEMO 03 · Finance\n**AO VIVO: FINANCE-CYBERSEC · ZERO MOCK**\n\n*Visual:* Iframe direto: petroshield-hub.netlify.app/petroshield-finance/"
+    },
+    {
+      "id": "m5-s11-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_11.png",
+      "x": 5200,
+      "y": 1255,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m5-s11-bot",
+      "type": "text",
+      "x": 5200,
+      "y": 1535,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M5 · Slide 11)\n“No Finance-CyberSec Zero Mock: disparamos um prompt da P-74 → [ATIVO_RESTRITO] na hora e conferimos a Profit Matrix auditada em Python.”"
+    },
+    {
+      "id": "m5-s14-top",
+      "type": "text",
+      "x": 6760,
+      "y": 1060,
+      "width": 460,
+      "height": 175,
+      "color": "5",
+      "text": "### Slide 14 · Viabilidade · CFO SSOT\n**VIABILIDADE ECONÔMICA: ROI 6,4× · VPL R$ 80,55M**\n\n*Visual:* Infográfico viabilidade_economica_financeira.jpg + KPIs SSOT (SEM 47×!)"
+    },
+    {
+      "id": "m5-s14-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_14.png",
+      "x": 6760,
+      "y": 1255,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m5-s14-bot",
+      "type": "text",
+      "x": 6760,
+      "y": 1535,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M5 · Slide 14)\n“TCO 3 anos de R$ 18,86M contra R$ 120M em perdas evitadas: lucro líquido de R$ 101M, VPL de R$ 80,55M, ROI realizado de 6,4× e payback em 2,3 meses.”"
+    },
+    {
+      "id": "m5-s15-top",
+      "type": "text",
+      "x": 7280,
+      "y": 1060,
+      "width": 460,
+      "height": 175,
+      "color": "5",
+      "text": "### Slide 15 · Infra & Custos Petrobras\n**INFRAESTRUTURA REAL: 43,92 TB/MÊS · -83,2% VS SIEM**\n\n*Visual:* Infográfico infra_tech_estrutura_custos_petrobras.jpg + R$ 9.563/TB"
+    },
+    {
+      "id": "m5-s15-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_15.png",
+      "x": 7280,
+      "y": 1255,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m5-s15-bot",
+      "type": "text",
+      "x": 7280,
+      "y": 1535,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M5 · Slide 15)\n“Para 180 óculos XR + Campos, Santos, REPLAN e REDUC: 43,92 TB/mês a R$ 9.563/TB — 83,2% mais barato que SIEM legado (setup R$ 2,5M + R$ 420k/mês).”"
+    },
+    {
+      "id": "m5-s16-top",
+      "type": "text",
+      "x": 7800,
+      "y": 1060,
+      "width": 460,
+      "height": 175,
+      "color": "5",
+      "text": "### Slide 16 · CTA + Respiro 2 · Vídeo 2m\n**47× DE RETORNO SOBRE EXPOSIÇÃO · PILOTO 90 DIAS**\n\n*Visual:* ROI Exposição 47× (separado do 6,4×) + Player Vídeo Final 2:00 min"
+    },
+    {
+      "id": "m5-s16-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_16.png",
+      "x": 7800,
+      "y": 1255,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m5-s16-bot",
+      "type": "text",
+      "x": 7800,
+      "y": 1535,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M5 · Slide 16)\n“Exposição anual do 1º ano: 47× de retorno, piloto 90 dias, LGPD & ANP embarcados. De 197 dias para 12 segundos.” → [PLAY VÍDEO 2:00]"
+    },
+    {
+      "id": "group-m10",
+      "type": "group",
+      "x": -40,
+      "y": 2060,
+      "width": 10480,
+      "height": 1000,
+      "color": "4",
+      "label": "RAIA 3 · PITCH 10 MIN (20 SLIDES · COMPLETO)"
+    },
+    {
+      "id": "m10-s01-top",
+      "type": "text",
+      "x": 0,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 01 · Abertura · Hook\n**197 DIAS PARA DESCOBRIR. 12 SEGUNDOS PARA BLOQUEAR.**\n\n*Visual:* Contador gigante 197d (BR 322d) → 12s AxeGuard"
+    },
+    {
+      "id": "m10-s01-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_01.png",
+      "x": 0,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s01-bot",
+      "type": "text",
+      "x": 0,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 01)\n“Cento e noventa e sete dias. Segundo o relatório global da IBM, esse é o tempo médio para descobrir uma invasão. No Brasil, 322 dias. Enquanto o relógio corre no escuro, o invasor mapeia redes e prepara o golpe.”"
+    },
+    {
+      "id": "m10-s02-top",
+      "type": "text",
+      "x": 520,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 02 · Problema · Supply Chain\n**62% DOS ATAQUES EM O&G ENTRAM POR FORNECEDORES**\n\n*Visual:* Cards: NotPetya $10B, Colonial 6d, SolarWinds $100M + BR (Petrobras, OceanPact, Oceânica)"
+    },
+    {
+      "id": "m10-s02-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_02.png",
+      "x": 520,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s02-bot",
+      "type": "text",
+      "x": 520,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 02)\n“62% das violações em energia entram por fornecedor confiável: Sandworm/NotPetya (US$ 10B), APT29/SolarWinds (US$ 100M), Norsk Hydro (US$ 70M), DarkSide/Colonial Pipeline (6 dias via VPN sem MFA) e Cl0p/MOVEit (Shell).”"
+    },
+    {
+      "id": "m10-s03-top",
+      "type": "text",
+      "x": 1040,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 03 · Transição 1 · 5 Vetores\n**5 SUPERFÍCIES DE ATAQUE CONVERGENTES**\n\n*Visual:* 5 cards limpos: Supply Chain, Endpoint XR, OAuth, Proxy L7, Paralisia SOC"
+    },
+    {
+      "id": "m10-s03-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_03.png",
+      "x": 1040,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s03-bot",
+      "type": "text",
+      "x": 1040,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 03)\n“Cinco superfícies convergentes: 1. Supply Chain · 2. Endpoint XR · 3. Roubo de sessão OAuth · 4. Proxy Camada 7 · 5. Paralisia do SOC.”"
+    },
+    {
+      "id": "m10-s04-top",
+      "type": "text",
+      "x": 1560,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 04 · Caso-Âncora + XR\n**BACIA DE CAMPOS & O PARADOXO XR**\n\n*Visual:* Timeline 90 GB/72h ($15–25M) + Infográfico cyberattack_anatomy_mobile_xrvr.jpg"
+    },
+    {
+      "id": "m10-s04-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_04.png",
+      "x": 1560,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s04-bot",
+      "type": "text",
+      "x": 1560,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 04)\n“Nov/2025 Bacia de Campos: phishing no admin da SA Exploration → senha da VPN Petrobras em texto claro (12 func.) → 90 GB sísmicos em 72h via DNS-over-HTTPS rumo à Moldávia → descoberto em 90d na dark web (US$ 15–25M; PETR4 -1,2%).”"
+    },
+    {
+      "id": "m10-s05-top",
+      "type": "text",
+      "x": 2080,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 05 · Respiro 1 · Vídeo Vertical\n**DO MAR À SEDE: PETROSHIELD EM 75s / 3m**\n\n*Visual:* Player Vídeo Vertical 9:16 + TOC Animado (8 takes sincronizados)"
+    },
+    {
+      "id": "m10-s05-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_05.png",
+      "x": 2080,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s05-bot",
+      "type": "text",
+      "x": 2080,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 05)\n“Antes de abrir os sistemas ao vivo, vejam a jornada completa do mar à sede.” → [PLAY VÍDEO VERTICAL]"
+    },
+    {
+      "id": "m10-s06-top",
+      "type": "text",
+      "x": 2600,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 06 · SOC Intro · Infográficos\n**O QUE É UM SOC 24/7 — FECHANDO O PONTO CEGO**\n\n*Visual:* Infográficos soc_primer_analyst_247.jpg + aba soc_admin_panel.jpg"
+    },
+    {
+      "id": "m10-s06-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_06.png",
+      "x": 2600,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s06-bot",
+      "type": "text",
+      "x": 2600,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 06)\n“Um SOC 24/7 é a torre de controle de segurança. Aqui mostramos a transição da triagem humana lenta para monitoramento contínuo.”"
+    },
+    {
+      "id": "m10-s07-top",
+      "type": "text",
+      "x": 3120,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 07 · LIVE DEMO 01 · SOC-sys\n**AO VIVO: SOC-SYS · TELEMETRIA & ENTROPIA**\n\n*Visual:* Iframe direto: petroshield-hub.netlify.app/soc-sys/ (sem Home do Hub)"
+    },
+    {
+      "id": "m10-s07-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_07.png",
+      "x": 3120,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s07-bot",
+      "type": "text",
+      "x": 3120,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 07)\n“No SOC-sys ao vivo: entropia de pacotes, tráfego de rede e ciclo operacional em 8 estágios em tempo real.”"
+    },
+    {
+      "id": "m10-s08-top",
+      "type": "text",
+      "x": 3640,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 08 · Arquitetura SOC + DLP\n**ARQUITETURA INTEGRADA: SOC AGÊNTICO + DLP L7**\n\n*Visual:* Infográfico agentic_dlp_soc_infographic_ptbr_v2_colorful_final.jpg"
+    },
+    {
+      "id": "m10-s08-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_08.png",
+      "x": 3640,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s08-bot",
+      "type": "text",
+      "x": 3640,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 08)\n“Quatro camadas COTS em 90 dias sem lock-in: MDM modo quiosque + SBOM → QR Code + TPM 2.0 → Proxy DLP L7 (14ms) → Enclave Privado + SOC Agêntico.”"
+    },
+    {
+      "id": "m10-s09-top",
+      "type": "text",
+      "x": 4160,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 09 · LIVE DEMO 02 · AXE-Guard\n**AO VIVO: AXE-GUARD · 6 AGENTES AUTÔNOMOS**\n\n*Visual:* Iframe direto: petroshield-hub.netlify.app/axe-guard/"
+    },
+    {
+      "id": "m10-s09-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_09.png",
+      "x": 4160,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s09-bot",
+      "type": "text",
+      "x": 4160,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 09)\n“No AXE-Guard ao vivo: 6 agentes LangGraph isolando redes industriais OT/SCADA cruzando MITRE ATT&CK em 12 segundos.”"
+    },
+    {
+      "id": "m10-s10-top",
+      "type": "text",
+      "x": 4680,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 10 · Motor DLP · Infográficos\n**ALFÂNDEGA DE DADOS: MOTOR DLP & ORQUESTRAÇÃO**\n\n*Visual:* Infográficos axeguard_dlp_engine.jpg + aba dlp_classic_primer.jpg"
+    },
+    {
+      "id": "m10-s10-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_10.png",
+      "x": 4680,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s10-bot",
+      "type": "text",
+      "x": 4680,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 10)\n“Motor DLP em FastAPI + Regex/NLP mascara P-74, poço Tupi e credenciais em 14ms antes do Enclave Privado (retenção zero).”"
+    },
+    {
+      "id": "m10-s11-top",
+      "type": "text",
+      "x": 5200,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 11 · LIVE DEMO 03 · Finance\n**AO VIVO: FINANCE-CYBERSEC · ZERO MOCK**\n\n*Visual:* Iframe direto: petroshield-hub.netlify.app/petroshield-finance/"
+    },
+    {
+      "id": "m10-s11-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_11.png",
+      "x": 5200,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s11-bot",
+      "type": "text",
+      "x": 5200,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 11)\n“No Finance-CyberSec Zero Mock: percorrer Aba 1 (Financeira), Aba 2 (Negócio & XR — prompt P-74) e Aba 3 (Infra IT — 43,92 TB/mês).”"
+    },
+    {
+      "id": "m10-s12-top",
+      "type": "text",
+      "x": 5720,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 12 · Transição 2 · Impacto\n**ANTES × DEPOIS: ORDEM DE GRANDEZA**\n\n*Visual:* 3 comparativos gigantes: 197d→12s · 5,9 TB→4 MB · -83,2% custo/TB"
+    },
+    {
+      "id": "m10-s12-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_12.png",
+      "x": 5720,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s12-bot",
+      "type": "text",
+      "x": 5720,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 12)\n“Salto de ordem de grandeza: 197d → 12s · 5,9 TB → 4 MB · R$ 56,9k/TB → R$ 9,5k/TB (-83,2%).”"
+    },
+    {
+      "id": "m10-s13-top",
+      "type": "text",
+      "x": 6240,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 13 · Transição 3 · Negócio\n**LEAN CANVAS — ONDE O DINHEIRO ENTRA E SAI**\n\n*Visual:* Grid Lean Canvas limpo (B2B Enterprise recorrente)"
+    },
+    {
+      "id": "m10-s13-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_13.png",
+      "x": 6240,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s13-bot",
+      "type": "text",
+      "x": 6240,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 13)\n“Lean Canvas: modelo B2B Enterprise recorrente por complexo operacional Petrobras.”"
+    },
+    {
+      "id": "m10-s14-top",
+      "type": "text",
+      "x": 6760,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 14 · Viabilidade · CFO SSOT\n**VIABILIDADE ECONÔMICA: ROI 6,4× · VPL R$ 80,55M**\n\n*Visual:* Infográfico viabilidade_economica_financeira.jpg + KPIs SSOT (SEM 47×!)"
+    },
+    {
+      "id": "m10-s14-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_14.png",
+      "x": 6760,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s14-bot",
+      "type": "text",
+      "x": 6760,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 14)\n“TCO 3 anos R$ 18,86M vs R$ 120M evitados → Lucro R$ 101M, VPL R$ 80,55M, ROI 6,4×, Payback 2,3 meses. Cenário conservador ainda entrega 2,39× e payback 6m.”"
+    },
+    {
+      "id": "m10-s15-top",
+      "type": "text",
+      "x": 7280,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 15 · Infra & Custos Petrobras\n**INFRAESTRUTURA REAL: 43,92 TB/MÊS · -83,2% VS SIEM**\n\n*Visual:* Infográfico infra_tech_estrutura_custos_petrobras.jpg + R$ 9.563/TB"
+    },
+    {
+      "id": "m10-s15-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_15.png",
+      "x": 7280,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s15-bot",
+      "type": "text",
+      "x": 7280,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 15)\n“Complexo-âncora (180 XR + P-74, P-93, REPLAN, REDUC): 43,92 TB/mês (527 TB/ano) a R$ 9.563/TB (-83,2% vs SIEM legado).”"
+    },
+    {
+      "id": "m10-s16-top",
+      "type": "text",
+      "x": 7800,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 16 · CTA + Respiro 2 · Vídeo 2m\n**47× DE RETORNO SOBRE EXPOSIÇÃO · PILOTO 90 DIAS**\n\n*Visual:* ROI Exposição 47× (separado do 6,4×) + Player Vídeo Final 2:00 min"
+    },
+    {
+      "id": "m10-s16-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_16.png",
+      "x": 7800,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s16-bot",
+      "type": "text",
+      "x": 7800,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 16)\n“Exposição Ano 1: R$ 354M / R$ 7,54M = 47× de retorno. De 197 dias para 12 segundos.” → [PLAY VÍDEO 2:00]"
+    },
+    {
+      "id": "m10-s17-top",
+      "type": "text",
+      "x": 8320,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 17 · Apêndice 1 · Knowledge Graph\n**GRAFO DE CONHECIMENTO INTERATIVO**\n\n*Visual:* Iframe local: assets/prototypes/pitch_knowledge_graph/index.html"
+    },
+    {
+      "id": "m10-s17-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_17.png",
+      "x": 8320,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s17-bot",
+      "type": "text",
+      "x": 8320,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 17)\n“Apêndice 1: Grafo de Conhecimento interativo conectando tese, prova financeira e mecanismo técnico.”"
+    },
+    {
+      "id": "m10-s18-top",
+      "type": "text",
+      "x": 8840,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 18 · Apêndice 2 · Archify\n**TOPOLOGIA DE DEFESA (CYBERSEC ARCHIFY SYSTEM)**\n\n*Visual:* Iframe local: assets/prototypes/cybersec_archify_system/index.html"
+    },
+    {
+      "id": "m10-s18-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_18.png",
+      "x": 8840,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s18-bot",
+      "type": "text",
+      "x": 8840,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 18)\n“Apêndice 2: Cybersec Archify System — topologia em membranas, espinha e sistema nervoso.”"
+    },
+    {
+      "id": "m10-s19-top",
+      "type": "text",
+      "x": 9360,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 19 · Roadmap 90 Dias\n**ROADMAP DE IMPLANTAÇÃO 90 DIAS (SEM PARAR PRODUÇÃO)**\n\n*Visual:* Infográfico roadmap_implantacao_90d_petroshield.jpg"
+    },
+    {
+      "id": "m10-s19-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_19.png",
+      "x": 9360,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s19-bot",
+      "type": "text",
+      "x": 9360,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 19)\n“Roadmap 90 dias sem parar refinaria: 30d diagnóstico passivo → 30d 4 camadas → 30d operação assistida LGPD/ANP.”"
+    },
+    {
+      "id": "m10-s20-top",
+      "type": "text",
+      "x": 9880,
+      "y": 2120,
+      "width": 460,
+      "height": 175,
+      "color": "4",
+      "text": "### Slide 20 · Apêndice Final · MkDocs\n**DOCUMENTAÇÃO VIVA TECH & NEGÓCIO (/docs/)**\n\n*Visual:* Iframe direto: petroshield-hub.netlify.app/docs/"
+    },
+    {
+      "id": "m10-s20-img",
+      "type": "file",
+      "file": "assets/slide_prints/slide_20.png",
+      "x": 9880,
+      "y": 2315,
+      "width": 460,
+      "height": 260
+    },
+    {
+      "id": "m10-s20-bot",
+      "type": "text",
+      "x": 9880,
+      "y": 2595,
+      "width": 460,
+      "height": 340,
+      "text": "#### 🎙️ Fala Real (M10 · Slide 20)\n“Apêndice Final: Documentação Viva completa publicada em /docs/. Abertura para perguntas da banca.”"
+    },
+    {
+      "id": "group-m15",
+      "type": "group",
+      "x": -40,
+      "y": 3120,
+      "width": 10480,
+      "height": 480,
+      "color": "1",
+      "label": "RAIA 4 · PITCH 15 MIN — PRODUÇÃO DO ZERO (APENAS OUTLINE)"
+    },
+    {
+      "id": "m15-s01-top",
+      "type": "text",
+      "x": 0,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 01 · Abertura · Hook\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s01-bot",
+      "type": "text",
+      "x": 0,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s02-top",
+      "type": "text",
+      "x": 520,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 02 · Problema · Supply Chain\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s02-bot",
+      "type": "text",
+      "x": 520,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s03-top",
+      "type": "text",
+      "x": 1040,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 03 · Transição 1 · 5 Vetores\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s03-bot",
+      "type": "text",
+      "x": 1040,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s04-top",
+      "type": "text",
+      "x": 1560,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 04 · Caso-Âncora + XR\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s04-bot",
+      "type": "text",
+      "x": 1560,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s05-top",
+      "type": "text",
+      "x": 2080,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 05 · Respiro 1 · Vídeo Vertical\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s05-bot",
+      "type": "text",
+      "x": 2080,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s06-top",
+      "type": "text",
+      "x": 2600,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 06 · SOC Intro · Infográficos\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s06-bot",
+      "type": "text",
+      "x": 2600,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s07-top",
+      "type": "text",
+      "x": 3120,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 07 · LIVE DEMO 01 · SOC-sys\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s07-bot",
+      "type": "text",
+      "x": 3120,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s08-top",
+      "type": "text",
+      "x": 3640,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 08 · Arquitetura SOC + DLP\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s08-bot",
+      "type": "text",
+      "x": 3640,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s09-top",
+      "type": "text",
+      "x": 4160,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 09 · LIVE DEMO 02 · AXE-Guard\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s09-bot",
+      "type": "text",
+      "x": 4160,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s10-top",
+      "type": "text",
+      "x": 4680,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 10 · Motor DLP · Infográficos\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s10-bot",
+      "type": "text",
+      "x": 4680,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s11-top",
+      "type": "text",
+      "x": 5200,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 11 · LIVE DEMO 03 · Finance\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s11-bot",
+      "type": "text",
+      "x": 5200,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s12-top",
+      "type": "text",
+      "x": 5720,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 12 · Transição 2 · Impacto\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s12-bot",
+      "type": "text",
+      "x": 5720,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s13-top",
+      "type": "text",
+      "x": 6240,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 13 · Transição 3 · Negócio\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s13-bot",
+      "type": "text",
+      "x": 6240,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s14-top",
+      "type": "text",
+      "x": 6760,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 14 · Viabilidade · CFO SSOT\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s14-bot",
+      "type": "text",
+      "x": 6760,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s15-top",
+      "type": "text",
+      "x": 7280,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 15 · Infra & Custos Petrobras\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s15-bot",
+      "type": "text",
+      "x": 7280,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s16-top",
+      "type": "text",
+      "x": 7800,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 16 · CTA + Respiro 2 · Vídeo 2m\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s16-bot",
+      "type": "text",
+      "x": 7800,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s17-top",
+      "type": "text",
+      "x": 8320,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 17 · Apêndice 1 · Knowledge Graph\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s17-bot",
+      "type": "text",
+      "x": 8320,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s18-top",
+      "type": "text",
+      "x": 8840,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 18 · Apêndice 2 · Archify\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s18-bot",
+      "type": "text",
+      "x": 8840,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s19-top",
+      "type": "text",
+      "x": 9360,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 19 · Roadmap 90 Dias\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s19-bot",
+      "type": "text",
+      "x": 9360,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    },
+    {
+      "id": "m15-s20-top",
+      "type": "text",
+      "x": 9880,
+      "y": 3180,
+      "width": 460,
+      "height": 110,
+      "color": "1",
+      "text": "### Slide 20 · Apêndice Final · MkDocs\n\n*(Título / Headline de Produção: a definir do zero)*"
+    },
+    {
+      "id": "m15-s20-bot",
+      "type": "text",
+      "x": 9880,
+      "y": 3315,
+      "width": 460,
+      "height": 240,
+      "text": "#### Novo Artefato de Produção (15 min)\n- **Visual novo:** \n- **Fala / Narrativa:** \n- **Crítica das versões 3/5/10m:** "
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-m10-02",
+      "fromNode": "m10-s01-img",
+      "fromSide": "right",
+      "toNode": "m10-s02-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-03",
+      "fromNode": "m10-s02-img",
+      "fromSide": "right",
+      "toNode": "m10-s03-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-04",
+      "fromNode": "m10-s03-img",
+      "fromSide": "right",
+      "toNode": "m10-s04-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-05",
+      "fromNode": "m10-s04-img",
+      "fromSide": "right",
+      "toNode": "m10-s05-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-06",
+      "fromNode": "m10-s05-img",
+      "fromSide": "right",
+      "toNode": "m10-s06-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-07",
+      "fromNode": "m10-s06-img",
+      "fromSide": "right",
+      "toNode": "m10-s07-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-08",
+      "fromNode": "m10-s07-img",
+      "fromSide": "right",
+      "toNode": "m10-s08-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-09",
+      "fromNode": "m10-s08-img",
+      "fromSide": "right",
+      "toNode": "m10-s09-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-10",
+      "fromNode": "m10-s09-img",
+      "fromSide": "right",
+      "toNode": "m10-s10-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-11",
+      "fromNode": "m10-s10-img",
+      "fromSide": "right",
+      "toNode": "m10-s11-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-12",
+      "fromNode": "m10-s11-img",
+      "fromSide": "right",
+      "toNode": "m10-s12-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-13",
+      "fromNode": "m10-s12-img",
+      "fromSide": "right",
+      "toNode": "m10-s13-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-14",
+      "fromNode": "m10-s13-img",
+      "fromSide": "right",
+      "toNode": "m10-s14-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-15",
+      "fromNode": "m10-s14-img",
+      "fromSide": "right",
+      "toNode": "m10-s15-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-16",
+      "fromNode": "m10-s15-img",
+      "fromSide": "right",
+      "toNode": "m10-s16-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-17",
+      "fromNode": "m10-s16-img",
+      "fromSide": "right",
+      "toNode": "m10-s17-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-18",
+      "fromNode": "m10-s17-img",
+      "fromSide": "right",
+      "toNode": "m10-s18-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-19",
+      "fromNode": "m10-s18-img",
+      "fromSide": "right",
+      "toNode": "m10-s19-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m10-20",
+      "fromNode": "m10-s19-img",
+      "fromSide": "right",
+      "toNode": "m10-s20-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-01",
+      "fromNode": "m15-s01-top",
+      "fromSide": "right",
+      "toNode": "m15-s02-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-02",
+      "fromNode": "m15-s02-top",
+      "fromSide": "right",
+      "toNode": "m15-s03-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-03",
+      "fromNode": "m15-s03-top",
+      "fromSide": "right",
+      "toNode": "m15-s04-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-04",
+      "fromNode": "m15-s04-top",
+      "fromSide": "right",
+      "toNode": "m15-s05-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-05",
+      "fromNode": "m15-s05-top",
+      "fromSide": "right",
+      "toNode": "m15-s06-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-06",
+      "fromNode": "m15-s06-top",
+      "fromSide": "right",
+      "toNode": "m15-s07-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-07",
+      "fromNode": "m15-s07-top",
+      "fromSide": "right",
+      "toNode": "m15-s08-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-08",
+      "fromNode": "m15-s08-top",
+      "fromSide": "right",
+      "toNode": "m15-s09-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-09",
+      "fromNode": "m15-s09-top",
+      "fromSide": "right",
+      "toNode": "m15-s10-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-10",
+      "fromNode": "m15-s10-top",
+      "fromSide": "right",
+      "toNode": "m15-s11-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-11",
+      "fromNode": "m15-s11-top",
+      "fromSide": "right",
+      "toNode": "m15-s12-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-12",
+      "fromNode": "m15-s12-top",
+      "fromSide": "right",
+      "toNode": "m15-s13-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-13",
+      "fromNode": "m15-s13-top",
+      "fromSide": "right",
+      "toNode": "m15-s14-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-14",
+      "fromNode": "m15-s14-top",
+      "fromSide": "right",
+      "toNode": "m15-s15-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-15",
+      "fromNode": "m15-s15-top",
+      "fromSide": "right",
+      "toNode": "m15-s16-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-16",
+      "fromNode": "m15-s16-top",
+      "fromSide": "right",
+      "toNode": "m15-s17-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-17",
+      "fromNode": "m15-s17-top",
+      "fromSide": "right",
+      "toNode": "m15-s18-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-18",
+      "fromNode": "m15-s18-top",
+      "fromSide": "right",
+      "toNode": "m15-s19-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m15-outline-19",
+      "fromNode": "m15-s19-top",
+      "fromSide": "right",
+      "toNode": "m15-s20-top",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m3-01",
+      "fromNode": "m3-s01-img",
+      "fromSide": "right",
+      "toNode": "m3-s02-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m3-02",
+      "fromNode": "m3-s02-img",
+      "fromSide": "right",
+      "toNode": "m3-s04-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m3-03",
+      "fromNode": "m3-s04-img",
+      "fromSide": "right",
+      "toNode": "m3-s05-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m3-04",
+      "fromNode": "m3-s05-img",
+      "fromSide": "right",
+      "toNode": "m3-s07-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m3-05",
+      "fromNode": "m3-s07-img",
+      "fromSide": "right",
+      "toNode": "m3-s08-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m3-06",
+      "fromNode": "m3-s08-img",
+      "fromSide": "right",
+      "toNode": "m3-s09-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m3-07",
+      "fromNode": "m3-s09-img",
+      "fromSide": "right",
+      "toNode": "m3-s11-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m3-08",
+      "fromNode": "m3-s11-img",
+      "fromSide": "right",
+      "toNode": "m3-s14-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m3-09",
+      "fromNode": "m3-s14-img",
+      "fromSide": "right",
+      "toNode": "m3-s16-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m5-01",
+      "fromNode": "m5-s01-img",
+      "fromSide": "right",
+      "toNode": "m5-s02-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m5-02",
+      "fromNode": "m5-s02-img",
+      "fromSide": "right",
+      "toNode": "m5-s03-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m5-03",
+      "fromNode": "m5-s03-img",
+      "fromSide": "right",
+      "toNode": "m5-s04-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m5-04",
+      "fromNode": "m5-s04-img",
+      "fromSide": "right",
+      "toNode": "m5-s05-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m5-05",
+      "fromNode": "m5-s05-img",
+      "fromSide": "right",
+      "toNode": "m5-s06-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m5-06",
+      "fromNode": "m5-s06-img",
+      "fromSide": "right",
+      "toNode": "m5-s07-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m5-07",
+      "fromNode": "m5-s07-img",
+      "fromSide": "right",
+      "toNode": "m5-s08-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m5-08",
+      "fromNode": "m5-s08-img",
+      "fromSide": "right",
+      "toNode": "m5-s09-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m5-09",
+      "fromNode": "m5-s09-img",
+      "fromSide": "right",
+      "toNode": "m5-s11-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m5-10",
+      "fromNode": "m5-s11-img",
+      "fromSide": "right",
+      "toNode": "m5-s14-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m5-11",
+      "fromNode": "m5-s14-img",
+      "fromSide": "right",
+      "toNode": "m5-s15-img",
+      "toSide": "left"
+    },
+    {
+      "id": "e-m5-12",
+      "fromNode": "m5-s15-img",
+      "fromSide": "right",
+      "toNode": "m5-s16-img",
+      "toSide": "left"
+    }
+  ]
+}

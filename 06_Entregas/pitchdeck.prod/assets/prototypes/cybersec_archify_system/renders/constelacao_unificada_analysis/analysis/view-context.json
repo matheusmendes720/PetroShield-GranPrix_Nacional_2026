@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "mode": "standalone",
+  "ir": null,
+  "map": null,
+  "inputs": {
+    "graphSha256": "1e76af1cbae1bc8ee310c115b6b4456ed0720d2debb6cf375c20f39cc81fe34e",
+    "findingsSha256": "c447e965fe05c35d71e550a235af9efb97315cb145ebad579618773fc472c2f1"
+  },
+  "run": {
+    "locale": "en",
+    "openAnalysis": true,
+    "resume": {
+      "command": "node C:\\Users\\mathe\\.gemini\\antigravity-cli\\brain\\ef9b6bcb-f53b-4a98-aaa8-3b468487e10c\\scratch\\archify\\archify\\bin\\archify.mjs start C:\\Users\\mathe\\code_space\\work\\PetroShield-GranPrix_Nacional_2026\\design\\cybersec_archify_system\\blueprint_constelacao_unificada_ptbr --out C:\\Users\\mathe\\code_space\\work\\PetroShield-GranPrix_Nacional_2026\\design\\cybersec_archify_system\\renders\\constelacao_unificada_analysis --locale en --language ts --baseline C:\\Users\\mathe\\code_space\\work\\PetroShield-GranPrix_Nacional_2026\\design\\cybersec_archify_system\\renders\\constelacao_unificada_analysis\\baseline.json --quality standard",
+      "shell": "cmd.exe"
+    },
+    "suppressed": [],
+    "exclude": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/target/**/*.java",
+      "**/coverage/**",
+      "**/*.d.ts",
+      "**/venv/**",
+      "**/venv-*/**",
+      "**/.venv/**",
+      "**/site-packages/**",
+      "**/__pycache__/**",
+      "**/.pytest_cache/**",
+      "**/.git/**",
+      "**/_archive/**"
+    ],
+    "otherLanguages": [],
+    "boundaries": null
+  }
+}

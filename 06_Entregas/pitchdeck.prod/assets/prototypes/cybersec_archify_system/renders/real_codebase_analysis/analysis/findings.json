@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "de1e639162f0e17d72b741616fd50e5374e0f5bf",
+    "sourceKind": "working-tree",
+    "root": ".",
+    "url": "https://github.com/matheusmendes720/AXE-Guard_Muilti_Agents-Shell.git",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "e2bf9465cf5bc3b403bd4b94dbdf59cb048dc07267596832b66c7a61b5629132"
+  },
+  "rules": [
+    "coupling/import-cycle",
+    "coupling/cycle",
+    "coupling/hub",
+    "coupling/concentration",
+    "coupling/internal-leak",
+    "complexity/function"
+  ],
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "info": 0,
+    "suppressed": 0
+  },
+  "analysis": {
+    "analyzer": {
+      "name": "@archify/code-analysis",
+      "version": "0.1.0-dev.1"
+    },
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "configDigest": "84c732a1362d2dc09714b5416b0a47b9ea8b8f9c6cfe5e33473d4b4868eb4aac",
+    "ruleVersions": {
+      "complexity/function": 1,
+      "coupling/concentration": 1,
+      "coupling/cycle": 2,
+      "coupling/hub": 1,
+      "coupling/import-cycle": 3,
+      "coupling/internal-leak": 1
+    },
+    "tsProjects": [
+      {
+        "config": "tsconfig.json",
+        "optionsDigest": "1db88375c5d1ebea9e197157ddbe09eac356ba96c4a2a9027d70bba5e7519d9e",
+        "selectionDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "files": [
+          "src/App.tsx",
+          "src/__tests__/smoke.test.ts",
+          "src/main.tsx",
+          "src/simulationData.ts",
+          "src/types.ts",
+          "vite.config.ts"
+        ],
+        "members": [
+          "src/App.tsx",
+          "src/__tests__/smoke.test.ts",
+          "src/main.tsx",
+          "src/simulationData.ts",
+          "src/types.ts",
+          "vite.config.ts"
+        ],
+        "sdkIndex": 0,
+        "sdkVersion": "5.9.3"
+      }
+    ],
+    "tsSdks": [
+      {
+        "version": "5.9.3",
+        "source": "bundled",
+        "status": "fallback",
+        "packagePath": null
+      }
+    ],
+    "coverage": {
+      "files": 5,
+      "excludedRoles": [
+        "generated",
+        "test"
+      ],
+      "parseErrors": []
+    }
+  },
+  "diagnostics": []
+}
